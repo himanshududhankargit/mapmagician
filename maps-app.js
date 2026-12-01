@@ -677,7 +677,17 @@
         //       districts differ. Checked on staging (mapmagician.in + dpplans.com, Chrome):
         //       reload = no issuance and tiles 200; stale districts, another uid and a
         //       2.5 h-old jar all re-issue as before.
-        var APP_VERSION = '242';
+        // 244 = PROMOTION of 243 to live: Download Map prints saved Measure Length / Measure
+        //       Area results (line, area, vertex dots, distance and area labels) — they showed
+        //       in the capture box but were never drawn on the sheet (owner report 2026-12-01:
+        //       "pin is appearing in screenshot but not the line or the polygon"). And Download
+        //       Map refuses to open while a road / region / text / measurement is unfinished
+        //       ("You are still drawing a road — tap Done (or Cancel) first"): an unfinished
+        //       drawing also showed in the box and was missing from the sheet. Needs
+        //       maps-annotations.js with busyTool() (copied from maps1-annotations.js).
+        //       Checked on staging 243 in Chrome: full sheet carries pins, road, region, text
+        //       and both measurements; the refusal fires for text, road and measuring.
+        var APP_VERSION = '244';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();
@@ -14045,6 +14055,136 @@
             ctx.restore();
         }
 
+        // Saved Measure Length / Measure Area results onto the sheet. Like the village
+        // boundaries these are host map objects (Polyline / Polygon / vertex Markers /
+        // MeasureLabelOverlay), not tiles, so the stitch never contained them: the teal
+        // line and area showed inside the capture box and the sheet came out without
+        // them (owner report 2026-12-01: "pin is appearing in screenshot but not the
+        // line or the polygon"). Android's TileStitchExporter has always drawn its
+        // measurements. Only SAVED measurements print — startDownloadMapFlow refuses
+        // to open while one is still being drawn, so nothing half-made is dropped
+        // silently. Look mirrors rebuildSavedShapesAndLabels + .measure-label; sizes
+        // are screen px scaled by the same k as the annotations and village boundaries.
+        function _dlmapDrawMeasurements(ctx, rect, geo, fit) {
+            if (!savedMeasurements || !savedMeasurements.length) return;
+            var worldSize = 256 * Math.pow(2, rect.z);
+            function px(p) {
+                var sinY = Math.min(Math.max(Math.sin(p.lat * Math.PI / 180), -0.9999), 0.9999);
+                return {
+                    x: fit.dx + ((p.lng + 180) / 360 * worldSize - rect.left) * fit.scale,
+                    y: fit.dy + ((0.5 - Math.log((1 + sinY) / (1 - sinY)) / (4 * Math.PI)) * worldSize - rect.top) * fit.scale
+                };
+            }
+            var mapH = document.getElementById('map').clientHeight || geo.hCss;
+            var k = Math.pow(2, rect.z - geo.cz) * fit.scale * ((geo.hCss || mapH) / mapH);
+            if (!isFinite(k) || k <= 0) return;
+            var COLOR = '#008577';                       // saved-measurement teal (renderSavedMeasurement)
+            var b = rect.llBounds;
+            var shapes = [], labels = [];
+            savedMeasurements.forEach(function(m) {
+                var pts = (m.points || []).filter(function(p) {
+                    return p && isFinite(p.lat) && isFinite(p.lng);
+                });
+                var isArea = m.type === 'area' && pts.length >= 3;
+                var isLength = m.type === 'length' && pts.length >= 2;
+                if (!isArea && !isLength) return;
+                if (b) {
+                    var s = 90, n = -90, w = 180, e = -180;
+                    pts.forEach(function(p) {
+                        s = Math.min(s, p.lat); n = Math.max(n, p.lat);
+                        w = Math.min(w, p.lng); e = Math.max(e, p.lng);
+                    });
+                    if (s > b.maxLat || n < b.minLat || w > b.maxLng || e < b.minLng) return;
+                }
+                shapes.push({ pts: pts, closed: isArea });
+                if (isArea) {
+                    for (var i = 0; i < pts.length; i++) {
+                        var q = pts[(i + 1) % pts.length];
+                        labels.push({ at: getMidpoint(pts[i], q), text: formatDistance(haversineDistance(pts[i], q), 'm') });
+                    }
+                    var c = { lat: 0, lng: 0 };
+                    pts.forEach(function(p) { c.lat += p.lat; c.lng += p.lng; });
+                    c.lat /= pts.length; c.lng /= pts.length;
+                    labels.push({ at: c, text: formatArea(sphericalPolygonArea(pts), m.unit) });
+                } else {
+                    for (var j = 0; j < pts.length - 1; j++) {
+                        labels.push({ at: getMidpoint(pts[j], pts[j + 1]), text: formatDistance(haversineDistance(pts[j], pts[j + 1]), m.unit) });
+                    }
+                    labels.push({ at: pts[pts.length - 1], text: 'Total: ' + formatDistance(getTotalDistance(pts), m.unit) });
+                }
+            });
+            if (!shapes.length) return;
+            ctx.save();
+            // Same clip as every other vector pass: geometry runs past the captured
+            // area and must never paint over the margin, title block or scale bar.
+            ctx.beginPath();
+            ctx.rect(fit.dx, fit.dy, rect.w * fit.scale, rect.h * fit.scale);
+            ctx.clip();
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+            // 1. Lines and areas (screen: 3px teal stroke, area fill at 15%).
+            shapes.forEach(function(sh) {
+                ctx.beginPath();
+                sh.pts.forEach(function(p, i) {
+                    var q = px(p);
+                    if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+                });
+                if (sh.closed) {
+                    ctx.closePath();
+                    ctx.fillStyle = 'rgba(0,133,119,0.15)';
+                    ctx.fill();
+                }
+                ctx.strokeStyle = COLOR;
+                ctx.lineWidth = 3 * k;
+                ctx.stroke();
+            });
+            // 2. Vertex dots (screen: SymbolPath.CIRCLE scale 7, white 2px ring).
+            ctx.fillStyle = COLOR;
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 2 * k;
+            shapes.forEach(function(sh) {
+                sh.pts.forEach(function(p) {
+                    var q = px(p);
+                    ctx.beginPath();
+                    ctx.arc(q.x, q.y, 7 * k, 0, 2 * Math.PI);
+                    ctx.fill();
+                    ctx.stroke();
+                });
+            });
+            // 3. Distance / area labels on top, as the floatPane puts them on screen
+            //    (.measure-label: white 92% box, 11px 600 #333, 2px 6px padding,
+            //    4px corners, soft drop shadow, centred on the point).
+            var fs = 11 * k, padX = 6 * k, padY = 2 * k, r = 4 * k;
+            var family = "'Segoe UI', Roboto, Arial, sans-serif";
+            try { family = getComputedStyle(document.body).fontFamily || family; } catch (e) {}
+            ctx.font = '600 ' + fs + 'px ' + family;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            labels.forEach(function(l) {
+                var q = px(l.at);
+                var w = ctx.measureText(l.text).width + 2 * padX;
+                var h = fs * 1.3 + 2 * padY;
+                var x0 = q.x - w / 2, y0 = q.y - h / 2;
+                ctx.save();
+                ctx.shadowColor = 'rgba(0,0,0,0.25)';
+                ctx.shadowBlur = 3 * k;
+                ctx.shadowOffsetY = 1 * k;
+                ctx.fillStyle = 'rgba(255,255,255,0.92)';
+                ctx.beginPath();
+                ctx.moveTo(x0 + r, y0);
+                ctx.arcTo(x0 + w, y0, x0 + w, y0 + h, r);
+                ctx.arcTo(x0 + w, y0 + h, x0, y0 + h, r);
+                ctx.arcTo(x0, y0 + h, x0, y0, r);
+                ctx.arcTo(x0, y0, x0 + w, y0, r);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+                ctx.fillStyle = '#333333';
+                ctx.fillText(l.text, q.x, q.y);
+            });
+            ctx.restore();
+        }
+
         function _dlmapComposeFinal(tmpl, stitch, rect, caption, geo) {
             var c = document.createElement('canvas');
             c.width = DLMAP_TEMPLATE_W; c.height = DLMAP_TEMPLATE_H;
@@ -14063,6 +14203,10 @@
                 try {
                     _dlmapDrawVillageBoundaries(ctx, rect, geo, { dx: dx, dy: dy, scale: scale });
                 } catch (e) { console.error('village boundary draw failed:', e); }
+                // Saved measurements over the boundaries, under the annotations.
+                try {
+                    _dlmapDrawMeasurements(ctx, rect, geo, { dx: dx, dy: dy, scale: scale });
+                } catch (e) { console.error('measurement draw failed:', e); }
             }
             // User annotations, drawn HERE at final-sheet resolution: the artwork is
             // re-rendered for the true on-sheet size (the stitch pass blurred it
@@ -14396,10 +14540,35 @@
 
         // Set when Download Map was tapped signed out: the sign-in popup opens, and a
         // sign-in within 5 minutes walks straight into the viewfinder (onAuthStateChanged).
+        // What still holds the map, in words, or null. The Annotate module knows every
+        // tool (its own and the host's measure mode); before it has been loaded only a
+        // measurement can be in progress.
+        function _dlmapBusyTool() {
+            try {
+                if (window.mmAnnotations && typeof window.mmAnnotations.busyTool === 'function') {
+                    return window.mmAnnotations.busyTool();
+                }
+            } catch (e) {}
+            if (measureMode) return measureMode === 'area' ? 'measuring an area' : 'measuring a length';
+            return null;
+        }
+
         var _dlmapResumeAt = 0;
         function startDownloadMapFlow() {
             if (_dlmapSession && _dlmapSession.running) return;           // re-entry guard
             if (!map) return;
+            // An unfinished drawing never reaches the sheet: a road or region still being
+            // drawn (Done not tapped) is not in the annotation layer yet, and a measurement
+            // is only printed once saved — but both kept showing inside the capture box,
+            // so the download silently came out without them (2026-12-01). The measure
+            // tool's map-click listener also stayed live under the viewfinder, adding a
+            // point at every tap while framing. Same rule the Annotate tools already
+            // follow: one tool at a time, finish or cancel the first.
+            var busy = _dlmapBusyTool();
+            if (busy) {
+                _dlmapToast('You are still ' + busy + ' — tap Done (or Cancel) first');
+                return;
+            }
             // A real account is required BEFORE any framing or preview, not just at the
             // Pay button: credits, history and the delivery record are all per account,
             // and a signed-out preview read as "the download is broken" to customers.

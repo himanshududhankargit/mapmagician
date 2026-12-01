@@ -3785,6 +3785,11 @@
         refreshCapturePreview: refreshCapturePreview,
         endCapturePreview: endCapturePreview,
         drawOnSheet: drawOnSheet,
+        // What still holds the map, in words ('drawing a road', 'measuring a length',
+        // ...) or null. Download Map asks before opening the viewfinder: an unfinished
+        // drawing is not in the layer yet, so it showed in the capture box but never
+        // reached the sheet (2026-12-01).
+        busyTool: function () { return busyToolLabel(); },
         count: function () { return initDone ? layer.handles.size : 0; }
     };
     ensureInit();
