@@ -691,7 +691,9 @@
         //       Promotion copies it to maps-locks.js and keeps live's sc.src = 'maps-locks.js'.
         // 246 = On dpplans.com (a separate build with no data/ folder) the outlines are fetched from
         //       www.mapmagician.in, as LAYER_JSON_BASE does: 245 got a 404 there and drew nothing.
-        var APP_VERSION = '246';
+        // 247 = data/region-outlines.json rebuilt after the owner made Pune and PMRDA continuous (2026-12-05:
+        //       Saswad + Lonavla town plans -> PMRDA, PMRDA's Khadakwasla sheet -> Pune); new ?v= so it reloads.
+        var APP_VERSION = '247';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();
