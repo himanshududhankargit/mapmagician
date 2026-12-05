@@ -258,7 +258,7 @@
             if (!this.div) return;
             var proj = this.getProjection(), m = this.getMap();
             if (!proj || !m) return;
-            var z = Math.round(m.getZoom()), b = m.getBounds(), shown = new Set(), drawn = 0, t0 = performance.now();
+            var z = Math.round(m.getZoom()), b = m.getBounds(), shown = new Set(), need = new Set(), drawn = 0, t0 = performance.now();
             if (z <= MAX_ZOOM && b && this.regions.length) {
                 var n = Math.pow(2, z), ne = b.getNorthEast(), sw = b.getSouthWest();
                 var a = world(ne.lat(), sw.lng()), c = world(sw.lat(), ne.lng());
@@ -268,6 +268,7 @@
                     for (var ty = ty0; ty <= ty1; ty++) {
                         for (var tx = tx0; tx <= tx1; tx++) {
                             var id = z + '/' + tx + '/' + ty, cv = this.cache.get(id);
+                            need.add(id);
                             if (cv === undefined) { cv = renderTile(tx, ty, z, this.regions, this.scale); drawn++; }
                             else this.cache.delete(id);
                             this.cache.set(id, cv);                       // newest last
@@ -284,13 +285,13 @@
             }
             var kids = this.div.children;
             for (var i = kids.length - 1; i >= 0; i--) if (!shown.has(kids[i])) this.div.removeChild(kids[i]);
-            // Keep the last 48 tiles drawn (empty ones cost nothing) for panning back.
+            // Keep the tiles of this view and the last 16 others (empty ones cost nothing) for panning back.
             var it = this.cache.keys();
-            while (this.cache.size > 48) {
+            while (this.cache.size > need.size + 16) {
                 var k = it.next().value;
                 if (k === undefined) break;
+                if (need.has(k)) continue;
                 var old = this.cache.get(k);
-                if (shown.has(old)) continue;
                 this.cache.delete(k);
                 if (old) { old.width = 0; old.height = 0; }
             }
