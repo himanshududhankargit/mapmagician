@@ -689,7 +689,9 @@
         //       out; PMRDA-size regions get several small ones. Click = Unlock dialog. All of it is in
         //       maps1-locks.js + data/region-outlines.json, loaded once the plans are in (_loadLocks).
         //       Promotion copies it to maps-locks.js and keeps live's sc.src = 'maps-locks.js'.
-        var APP_VERSION = '245';
+        // 246 = On dpplans.com (a separate build with no data/ folder) the outlines are fetched from
+        //       www.mapmagician.in, as LAYER_JSON_BASE does: 245 got a 404 there and drew nothing.
+        var APP_VERSION = '246';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();

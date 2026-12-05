@@ -108,7 +108,10 @@
         if (outlines || loading) return;
         loading = true;
         var v = typeof APP_VERSION !== 'undefined' ? APP_VERSION : '';
-        fetch('data/region-outlines.json?v=' + v)
+        // dpplans.com is a separate build without data/: fetch from mapmagician.in there (it allows any
+        // origin), the same switch as LAYER_JSON_BASE in the app.
+        var base = (typeof ON_DPPLANS !== 'undefined' && ON_DPPLANS) ? 'https://www.mapmagician.in/' : '';
+        fetch(base + 'data/region-outlines.json?v=' + v)
             .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
             .then(function (doc) {
                 var t0 = performance.now(), out = {}, points = 0;
