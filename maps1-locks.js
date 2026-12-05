@@ -11,8 +11,9 @@
    every sheet in view so a small town still counts) are given their region by the site's own rule
    (findDpEntryAtPoint, as the hover tooltip); the locked ones are grouped per region into joined-up
    parts (a region running on across the view is one part; its separate towns are parts of their
-   own), and each part gets one sign on the sampled point nearest its middle, so the sign sits on
-   that region and inside the view. A sign that would overlap a bigger part's is left out. Tapping a sign opens that region's Unlock dialog (showZoomRestrictionDialog, as the floating
+   own), and each part gets one sign on the sampled point nearest its middle where the whole sign
+   fits on screen (else where it sticks out least), so the sign sits on that region and inside the
+   view. A sign that would overlap a bigger part's is left out. Tapping a sign opens that region's Unlock dialog (showZoomRestrictionDialog, as the floating
    Unlock button).
 
    Look: a solid disc in the region's colour with a white ring and a thin dark outer edge (it reads on
@@ -262,23 +263,25 @@
             if (!pid || hasPurchase(pid)) return;                                  // owned
             hits.push({ key: regionKey(pid), district: hit.district, x: p.x, y: p.y, lat: p.lat, lng: p.lng });
         });
-        // Where a whole sign fits: inside the screen, clear of the bars and the button column.
-        function fits(h) {
-            var half = signWidth(shortName(h.district.districtName)) / 2;
-            return h.x - half >= 4 && h.x + half <= W - INSET.right &&
-                h.y - DISC_CY >= INSET.top - 10 && h.y - DISC_CY + SIGN_H <= H - INSET.bottom;
+        // How far (px) the sign would stick out of the clear area: the screen, less the bars and the
+        // button column. 0 = it fits.
+        function overflow(h) {
+            var half = signWidth(shortName(h.district.districtName)) / 2, top = h.y - DISC_CY;
+            return Math.max(0, 4 - (h.x - half)) + Math.max(0, h.x + half - (W - INSET.right)) +
+                Math.max(0, INSET.top - 10 - top) + Math.max(0, top + SIGN_H - (H - INSET.bottom));
         }
-        place(parts(hits, 1.5 * Math.max(area.w / cols, area.h / rows), fits));
+        place(parts(hits, 1.5 * Math.max(area.w / cols, area.h / rows), overflow));
     }
 
     // Hits grouped per region into parts: two hits of one region closer than `link` (1.5 grid steps,
     // so grid neighbours and diagonals join) are in the same part, and so is everything joined to
     // them. A region that runs on across the view is one part with one sign, however big the screen;
     // its separate towns are parts of their own. Biggest first; each part's sign on its hit nearest
-    // the part's middle (a hit, so on the region even when the part is C-shaped) where the whole
-    // sign fits on screen. A part with no such hit (a sliver of a region at the screen's edge) gets
-    // no sign until more of it is in view: half a sign cut off by the edge helps nobody.
-    function parts(hits, link, fits) {
+    // the part's middle (a hit, so on the region even when the part is C-shaped) among the hits where
+    // the whole sign fits on screen; a part with no such hit (a sliver of a region at the screen's
+    // edge, a long name on a phone) still gets its sign, on the hit where it sticks out least: a locked
+    // region in view always shows its lock (owner 2026-12-05).
+    function parts(hits, link, overflow) {
         var parent = hits.map(function (_, i) { return i; });
         function root(i) { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; }
         for (var i = 0; i < hits.length; i++) {
@@ -297,13 +300,13 @@
             var n = g.members.length, mx = 0, my = 0;
             g.members.forEach(function (m) { mx += m.x; my += m.y; });
             mx /= n; my /= n;
-            var best = null, bd = Infinity;
+            var best = g.members[0], bd = Infinity;
             g.members.forEach(function (m) {
-                var d = Math.hypot(m.x - mx, m.y - my);
-                if (d < bd && fits(m)) { bd = d; best = m; }
+                var o = overflow(m), d = Math.hypot(m.x - mx, m.y - my) + (o > 0 ? 1e6 + o * 1e3 : 0);
+                if (d < bd) { bd = d; best = m; }
             });
             return { hit: best, size: n };
-        }).filter(function (p) { return p.hit; }).sort(function (a, b) { return b.size - a.size; });
+        }).sort(function (a, b) { return b.size - a.size; });
     }
 
     // First which signs fit (biggest part first, none overlapping), then colours for the regions
