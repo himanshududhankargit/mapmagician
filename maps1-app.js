@@ -680,11 +680,14 @@
         //       drawing also showed in the box and was missing from the sheet. Staging loads
         //       maps1-annotations.js (exposes busyTool()); promotion copies it to
         //       maps-annotations.js and keeps live's sc.src = 'maps-annotations.js'.
-        // 245 = Lock signs (owner 2026-12-05: "the lock icons for the regions which are nearby
-        //       should be contrasty and different", "design lock icon for the website first in
-        //       maps1"): a padlock with the region's name on every locked plan region in view, one
-        //       high-contrast colour per region, never two alike in view; tap = Unlock dialog.
-        //       All of it is in maps1-locks.js, loaded once the plans are in (_loadLocks).
+        // 245 = Locked regions, the iPhone app's look (owner 2026-12-05: "can we draw a smooth joining
+        //       polygon ... display the click to unlock diagonally on the region", "i need the lock to
+        //       be less intrusive than conveying pay me", then "lets try this on the website maps1"):
+        //       each locked plan region gets a smooth outline (a band of its colour inside the edge,
+        //       a faint hatch; regions that touch in contrasting colours) up to zoom 14, and a quiet
+        //       "Click to unlock" label in its colour, always wholly inside it, shrinking as you zoom
+        //       out; PMRDA-size regions get several small ones. Click = Unlock dialog. All of it is in
+        //       maps1-locks.js + data/region-outlines.json, loaded once the plans are in (_loadLocks).
         //       Promotion copies it to maps-locks.js and keeps live's sc.src = 'maps-locks.js'.
         var APP_VERSION = '245';
 
@@ -2072,7 +2075,7 @@
             return _supportLoading;
         }
 
-        // Lock signs on locked regions (maps1-locks.js, see APP_VERSION 245). Loaded once the plans
+        // Outlines + labels on locked regions (maps1-locks.js, see APP_VERSION 245). Loaded once the plans
         // are in; it watches the map and the purchase state itself. A failed load only costs the signs.
         var _locksLoading = false;
         function _loadLocks() {
@@ -3991,7 +3994,7 @@
         // map can sit at zoom 7, and "back to 13" would zoom INTO wherever it was.
         function paywallZoomBack(withBypass) {
             if (!map || map.getZoom() < MAX_FREE_ZOOM) return;
-            // A lock sign (maps1-locks.js, 245) opens this dialog for ANY locked region in view, also
+            // A lock label (maps1-locks.js, 245) opens this dialog for ANY locked region in view, also
             // while the centre is on a region this visitor owns (or a free sheet) at zoom 15+: closing
             // it must not drop them out of their own plan. Only a locked centre steps back.
             var c = map.getCenter(), hit = c ? findDpEntryAtPoint({ lat: c.lat(), lng: c.lng() }) : null;

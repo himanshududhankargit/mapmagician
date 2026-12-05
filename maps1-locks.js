@@ -1,66 +1,75 @@
-/* maps1-locks.js — lock signs on locked plan regions (staging; loaded by maps1-app.js once the
-   plans are in, as maps1-support.js / maps1-annotations.js are loaded on demand).
+/* maps1-locks.js — locked regions: smooth coloured outlines with a quiet "Click to unlock" label (staging;
+   loaded by maps1-app.js once the plans are in, as maps1-support.js / maps1-annotations.js are loaded on
+   demand).
 
-   Owner 2026-12-05: "the lock icons for the regions which are nearby should be contrasty and
-   different" → "also design lock icon for the website first in maps1". The iPhone app has had lock
-   signs since 2026-12-05 (PlanLocks.swift); this is the same idea, with the new look, for the web.
+   The iPhone app's look (PlanLocks.swift + RegionOutlines.swift, TestFlight 26) brought to the website. Owner
+   2026-12-05: "can we draw a smooth joining polygon let it be approximate but adjoining regions should joing
+   properly and display the click to unlock diagonally on the region", "i need the lock to be less intrusive
+   than conveying pay me", "different regions should have different colour and when zoomed in the text should
+   fit propertly within the view and when clocked unlock region", "Try to fit within the bounds ... still don't
+   go outside the region. So it will get small as zoom out", "Let the LABLE sharing with region. Coolour can
+   repeat but adjacent should have contrast, hatch the region that's fine, for pmrda we can have small lables
+   within view and region", then "lets try this on the website maps1". It replaces the round lock signs.
 
-   A padlock with the region's name under it on every LOCKED region in view (a plan region this
-   visitor does not own; never on a free sheet, never where there is no plan). Worked out each time
-   the map settles: points sampled over the view (a grid about 110 px apart, plus a point inside
-   every sheet in view so a small town still counts) are given their region by the site's own rule
-   (findDpEntryAtPoint, as the hover tooltip); the locked ones are grouped per region into joined-up
-   parts (a region running on across the view is one part; its separate towns are parts of their
-   own), and each part gets one sign on the sampled point nearest its middle where the whole sign
-   fits on screen (else where it sticks out least), so the sign sits on that region and inside the
-   view. A sign that would overlap a bigger part's is left out. Tapping a sign opens that region's Unlock dialog (showZoomRestrictionDialog, as the floating
-   Unlock button).
+   Outlines: data/region-outlines.json, made from d1 by the iPhone project's scripts/region_outlines.py --web
+   (the website's own overlap rule, the smallest sheet wins as in findDpEntryAtPoint; each region's colour
+   as in the app's copy, regions that touch in contrasting colours). Rebuild it when d1 gets a new paid region
+   or a region's sheets change: a region missing from it shows neither outline nor label (the plan, the
+   paywall and the Unlock button work as before). Drawn up to zoom 14 as canvas tiles in the overlay pane,
+   always above the plan tiles: inside each locked region a band of its colour along the edge, a thin dark
+   line on the edge, and a faint "/" hatch (?lockhatch=0: none, to compare).
 
-   Look: a solid disc in the region's colour with a white ring and a thin dark outer edge (it reads on
-   satellite and on every plan zone colour), the padlock and the name in dark or white ink, whichever
-   reads on that fill (at least 5:1). One colour per region, so the parts of one region read as one;
-   two regions in view never share a colour. No green: green means owned (hover tooltip, status bar).
+   Label: the region's name, then a padlock and "Click to unlock" ("Tap" on a touch screen), in the region's
+   colour with a dark halo; diagonal (rising unless the part clearly falls; flat only when that fits a quarter
+   bigger); always WHOLLY inside the region's part in view and inside the bars and the button column, 18 px
+   down to 3 px as the region gets small on screen, none below 3 px (small towns far out show only their
+   outline); one per region, on the part taking the biggest, nearest the middle; but a region covering 15 % or
+   more of the view (PMRDA round an owned Pune, or seen from inside) gets small 12 px labels spread over it, on
+   a 240 × 200 px staggered grid fixed to the map (wider on a big screen: about eight to a view). A label that would cover another is left out (biggest
+   first). Clicking a label opens that region's Unlock dialog.
 
-   Hidden while Download Map frames (body.dlmap-capturing; the export draws its own canvas from tiles,
-   so a sign can never reach the file), with the plan layer off or old maps shown, before this
-   visitor's purchases are known (no flash of locks over owned regions), and in embed / demo pages.
-   Not tappable while Measure or an Annotate tool is in use, so those taps reach the map. */
+   Hidden while Download Map frames (body.dlmap-capturing; the export draws its own canvas from the plan tiles,
+   so neither can reach the file), with the plan layer off or old maps shown, before this visitor's purchases
+   are known (no flash over owned regions), and in embed / demo pages. Labels let clicks through while Measure
+   or an Annotate tool is in use. ?lockdebug=1 logs the work to the console. */
 (function () {
     'use strict';
 
-    // Yellow, navy, red, cyan, purple, white, near-black, pink. Every pair is far apart in lightness
-    // or hue (CIE76 ΔE ≥ 47); ink is the text and padlock colour: contrast 5.1:1 (purple) to 16:1.
-    var PALETTE = [
-        { fill: '#FFD600', ink: '#212121' },
-        { fill: '#1A237E', ink: '#FFFFFF' },
-        { fill: '#D50000', ink: '#FFFFFF' },
-        { fill: '#00E5FF', ink: '#212121' },
-        { fill: '#AA00FF', ink: '#FFFFFF' },
-        { fill: '#FFFFFF', ink: '#212121' },
-        { fill: '#212121', ink: '#FFFFFF' },
-        { fill: '#FF80AB', ink: '#212121' }
-    ];
-    var CELL = 110;                // px between sampled points
-    // Kept clear: the search bar and tool chips (top), the button column (right), the status bar.
+    // Yellow, cyan, orange, white, pink, lavender, blue: RegionOutlines.rgb on the iPhone, the same order (the
+    // file's colour numbers). Light and bright for satellite and the plans' zone colours; none is green, which
+    // means owned.
+    var RGB = ['#FFEA00', '#00E5FF', '#FF9100', '#FFFFFF', '#FF4081', '#B388FF', '#448AFF'];
+    var MAX_ZOOM = 14;                   // outlines are ~100 m accurate: from 15 the plan shows the edge
+    // Kept clear: the search bar and tool chips (top), the button column (right), the status bar (bottom).
     var INSET = { top: 96, right: 64, bottom: 56, left: 16 };
-    var FONT = "600 12px 'Segoe UI', Roboto, Arial, sans-serif";
+    var SIZES = [18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5.5, 5, 4.5, 4, 3.5, 3];
+    // Spread labels: 12 px on a 240 × 200 px staggered grid (the iPhone's), widened on a big screen so a
+    // view holds about eight (a 1400 px window had 21 round an owned Pune: too busy).
+    var SPREAD_SIZE = 12, SPREAD_DX = 240, SPREAD_DY = 200, SPREAD_SHARE = 0.15, SPREAD_MAX = 8;
+    var REF = 20;                        // labels are laid out at 20 px and scaled (no tiny font sizes)
+    var FAMILY = "system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif";
+    // Material "lock" (24 × 24): the body spans x 4–20, y 1–22.
     var LOCK_PATH = 'M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 17c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z';
-    var DISC_CY = 17;              // the disc's centre in the icon: the point the sign stands on
-    var SIGN_H = DISC_CY + 15 + 3 + 18 + 2;    // disc, gap, name pill, edge
+    var HATCH = !/[?&]lockhatch=0/.test(location.search);
+    var DEBUG = /[?&]lockdebug=1/.test(location.search);
 
-    var markers = [];              // { marker, key, district, box }
-    var icons = {};                // 'key#colour' → { url, w, h }
-    var remembered = {};           // key → colour index, kept while the region is free in view
-    var anchorCache = new WeakMap();   // sheet → { lat, lng } inside it, or null
-    var projOverlay = null;
-    var generation = 0;
-    var lastSig = '';
-    var clickable = true;
+    var outlines = null;                 // key → { key, c, rings: [Float64Array x,y world 0..1], boxes, box }
+    var loading = false;
+    var locked = [];                     // [{ key, district, outline, name }], by key
+    var lockedKeys = '';
+    var layer = null;                    // the outline tiles (OverlayView)
+    var markers = [];
+    var icons = {};
+    var variantCache = {};
+    var generation = 0, lastSig = '', clickable = true;
+    var shownLabels = [];                // what refresh() last put up: { key, x, y, size, angle } (container px)
+
+    function log() { if (DEBUG) console.log.apply(console, ['[locks]'].concat([].slice.call(arguments))); }
 
     function onMap() { return typeof map !== 'undefined' && map && map.getDiv; }
 
     function ready() {
-        if (!onMap()) return false;
+        if (!onMap() || !outlines) return false;
         if (typeof isEmbedMode !== 'undefined' && isEmbedMode) return false;
         if (typeof isDemoMode !== 'undefined' && isDemoMode) return false;
         if (typeof _entitlementsKnown !== 'undefined' && !_entitlementsKnown) return false;
@@ -71,7 +80,7 @@
         return true;
     }
 
-    // Measure or an Annotate tool holds the map: the signs let taps through.
+    // Measure or an Annotate tool holds the map: the labels let clicks through.
     function busy() {
         try {
             if (typeof measureMode !== 'undefined' && measureMode) return true;
@@ -81,308 +90,681 @@
         return false;
     }
 
-    function projection() {
-        if (!projOverlay) {
-            projOverlay = new google.maps.OverlayView();
-            projOverlay.onAdd = function () {};
-            projOverlay.draw = function () {};
-            projOverlay.onRemove = function () {};
-            projOverlay.setMap(map);
-        }
-        return projOverlay.getProjection();
+    // ---- Web Mercator: x, y in 0..1 over the whole world, y down ----------------------------------------
+    function world(lat, lng) {
+        var s = Math.sin(Math.max(-85, Math.min(85, lat)) * Math.PI / 180);
+        return { x: (lng + 180) / 360, y: 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI) };
     }
 
-    function regionKey(pid) { return String(pid || '').toLowerCase().replace(/gst$/, ''); }
-
-    function shortName(name) {
-        var s = String(name || '').split('(')[0].split('/')[0].trim();
-        return s.length > 18 ? s.substring(0, 16) + '..' : s;
+    function latLngOf(x, y) {
+        var lat = (2 * Math.atan(Math.exp((0.5 - y) * 2 * Math.PI)) - Math.PI / 2) * 180 / Math.PI;
+        return new google.maps.LatLng(lat, x * 360 - 180);
     }
 
-    // A point inside the sheet: its box's centre when that is on it, else the first of a 7 × 7 grid
-    // over the box that is (null for a sheet without a usable outline).
-    function insidePoint(sheet) {
-        if (anchorCache.has(sheet)) return anchorCache.get(sheet);
-        var b = sheet.bbox, poly = sheet.polygon, out = null;
-        if (b && poly && poly.length > 2) {
-            var c = { lat: (b.minLat + b.maxLat) / 2, lng: (b.minLng + b.maxLng) / 2 };
-            if (pointInPolygon(c, poly)) out = c;
-            for (var i = 0; !out && i < 7; i++) {
-                for (var j = 0; j < 7; j++) {
-                    var p = { lat: b.minLat + (b.maxLat - b.minLat) * (i + 0.5) / 7,
-                              lng: b.minLng + (b.maxLng - b.minLng) * (j + 0.5) / 7 };
-                    if (pointInPolygon(p, poly)) { out = p; break; }
+    function disjoint(b, x0, y0, x1, y1) { return b.x1 < x0 || b.x0 > x1 || b.y1 < y0 || b.y0 > y1; }
+
+    // ---- the outline file ------------------------------------------------------------------------------
+    function load() {
+        if (outlines || loading) return;
+        loading = true;
+        var v = typeof APP_VERSION !== 'undefined' ? APP_VERSION : '';
+        fetch('data/region-outlines.json?v=' + v)
+            .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then(function (doc) {
+                var t0 = performance.now(), out = {}, points = 0;
+                Object.keys(doc.regions || {}).forEach(function (key) {
+                    var o = doc.regions[key], rings = [], boxes = [];
+                    var box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+                    (o.r || []).forEach(function (flat) {
+                        var n = flat.length >> 1;
+                        if (n < 3) return;
+                        var pts = new Float64Array(n * 2);
+                        var b = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+                        for (var i = 0; i < n; i++) {
+                            var p = world(flat[2 * i + 1] / 1e5, flat[2 * i] / 1e5);
+                            pts[2 * i] = p.x; pts[2 * i + 1] = p.y;
+                            if (p.x < b.x0) b.x0 = p.x; if (p.x > b.x1) b.x1 = p.x;
+                            if (p.y < b.y0) b.y0 = p.y; if (p.y > b.y1) b.y1 = p.y;
+                        }
+                        points += n;
+                        rings.push(pts); boxes.push(b);
+                        box.x0 = Math.min(box.x0, b.x0); box.y0 = Math.min(box.y0, b.y0);
+                        box.x1 = Math.max(box.x1, b.x1); box.y1 = Math.max(box.y1, b.y1);
+                    });
+                    if (rings.length) out[key] = { key: key, c: (o.c | 0) % RGB.length, rings: rings, boxes: boxes, box: box };
+                });
+                outlines = out;
+                log(Object.keys(out).length + ' outlines, ' + points + ' points, ' + Math.round(performance.now() - t0) + ' ms');
+                lastSig = '';
+                tick();
+            })
+            .catch(function (e) {
+                loading = false;
+                console.warn('[locks] region outlines not loaded', e);
+            });
+    }
+
+    // Each outlined region this visitor does not own, with its menu entry (for the dialog and the name).
+    function computeLocked() {
+        var list = [];
+        Object.keys(outlines).sort().forEach(function (key) {
+            var d = findDistrictByPurchaseId(key);
+            if (!d || !d.productPurchaseID || hasPurchase(d.productPurchaseID)) return;
+            var name = String(d.districtName || key).split(' (')[0].trim();
+            list.push({ key: key, district: d, outline: outlines[key], name: name });
+        });
+        return list;
+    }
+
+    // ---- the outline tiles -------------------------------------------------------------------------------
+    function rgba(hex, a) {
+        return 'rgba(' + parseInt(hex.substr(1, 2), 16) + ',' + parseInt(hex.substr(3, 2), 16) + ',' +
+               parseInt(hex.substr(5, 2), 16) + ',' + a + ')';
+    }
+
+    // One 256 px tile at `s` canvas pixels per px, as RegionOutlineLayer.tileFor on the iPhone: per region
+    // that reaches it, clipped to the region (even-odd), the hatch, then the band (a stroke twice as wide
+    // keeps its inner half), then the dark edge line over it. Null when nothing is in it.
+    function renderTile(x, y, z, regions, s) {
+        var n = Math.pow(2, z), size = Math.round(256 * s), k = size * n;
+        var x0 = x / n, y0 = y / n, x1 = (x + 1) / n, y1 = (y + 1) / n;
+        var band = 3 * s, edge = 1 * s, m = (band + edge) / k;
+        var hits = regions.filter(function (r) { return !disjoint(r.box, x0 - m, y0 - m, x1 + m, y1 + m); });
+        if (!hits.length) return null;
+        var canvas = null, ctx = null;
+        hits.forEach(function (r) {
+            var path = new Path2D(), any = false;
+            r.rings.forEach(function (pts, ri) {
+                if (disjoint(r.boxes[ri], x0 - m, y0 - m, x1 + m, y1 + m)) return;
+                path.moveTo((pts[0] - x0) * k, (pts[1] - y0) * k);
+                for (var i = 2; i < pts.length; i += 2) path.lineTo((pts[i] - x0) * k, (pts[i + 1] - y0) * k);
+                path.closePath();
+                any = true;
+            });
+            if (!any) return;
+            if (!canvas) {
+                canvas = document.createElement('canvas');
+                canvas.width = size; canvas.height = size;
+                canvas.style.position = 'absolute';
+                canvas.style.pointerEvents = 'none';
+                ctx = canvas.getContext('2d');
+            }
+            var col = RGB[r.c];
+            ctx.save();
+            ctx.clip(path, 'evenodd');
+            if (HATCH) {
+                // "/" lines X + Y = m·gap in this zoom's whole-world pixels, so they run on across tiles.
+                var gap = 12 * s, base = (x + y) * size, l = gap - (base % gap);
+                ctx.beginPath();
+                while (l < 2 * size + gap) {
+                    ctx.moveTo(l + gap, -gap);
+                    ctx.lineTo(-gap, l + gap);
+                    l += gap;
+                }
+                ctx.strokeStyle = rgba(col, 0.26);
+                ctx.lineWidth = s;
+                ctx.stroke();
+            }
+            ctx.strokeStyle = rgba(col, 0.9);
+            ctx.lineWidth = 2 * band;
+            ctx.lineJoin = 'round';
+            ctx.stroke(path);
+            ctx.restore();
+            ctx.strokeStyle = 'rgba(0,0,0,0.5)';
+            ctx.lineWidth = edge;
+            ctx.lineJoin = 'round';
+            ctx.stroke(path);
+        });
+        return canvas;
+    }
+
+    // The tiles live in the overlay pane (above every plan tile layer, which the map keeps adding as it
+    // moves). Each draw places them through the map's own projection, so they follow a zoom animation too
+    // (see VillageBoundaryOverlayClass: a cached world → screen shift drifts while the pane is scaled).
+    function makeLayer() {
+        var L = function () {
+            this.div = null;
+            this.cache = new Map();          // 'z/x/y' → canvas or null, oldest first
+            this.regions = [];
+            this.scale = Math.min(2, window.devicePixelRatio || 1);
+        };
+        L.prototype = Object.create(google.maps.OverlayView.prototype);
+        L.prototype.constructor = L;
+        L.prototype.onAdd = function () {
+            var d = document.createElement('div');
+            d.style.position = 'absolute';
+            d.style.left = '0'; d.style.top = '0';
+            d.style.pointerEvents = 'none';
+            this.div = d;
+            this.getPanes().overlayLayer.appendChild(d);
+        };
+        L.prototype.onRemove = function () {
+            if (this.div && this.div.parentNode) this.div.parentNode.removeChild(this.div);
+            this.div = null;
+            this.cache.clear();
+        };
+        L.prototype.setRegions = function (list) {
+            this.regions = list;
+            if (this.div) while (this.div.firstChild) this.div.removeChild(this.div.firstChild);
+            this.cache.clear();
+            this.draw();
+        };
+        L.prototype.draw = function () {
+            if (!this.div) return;
+            var proj = this.getProjection(), m = this.getMap();
+            if (!proj || !m) return;
+            var z = Math.round(m.getZoom()), b = m.getBounds(), shown = new Set(), drawn = 0, t0 = performance.now();
+            if (z <= MAX_ZOOM && b && this.regions.length) {
+                var n = Math.pow(2, z), ne = b.getNorthEast(), sw = b.getSouthWest();
+                var a = world(ne.lat(), sw.lng()), c = world(sw.lat(), ne.lng());
+                var tx0 = Math.max(0, Math.floor(a.x * n) - 1), tx1 = Math.min(n - 1, Math.floor(c.x * n) + 1);
+                var ty0 = Math.max(0, Math.floor(a.y * n) - 1), ty1 = Math.min(n - 1, Math.floor(c.y * n) + 1);
+                if ((tx1 - tx0 + 1) * (ty1 - ty0 + 1) <= 600) {
+                    for (var ty = ty0; ty <= ty1; ty++) {
+                        for (var tx = tx0; tx <= tx1; tx++) {
+                            var id = z + '/' + tx + '/' + ty, cv = this.cache.get(id);
+                            if (cv === undefined) { cv = renderTile(tx, ty, z, this.regions, this.scale); drawn++; }
+                            else this.cache.delete(id);
+                            this.cache.set(id, cv);                       // newest last
+                            if (!cv) continue;
+                            var p = proj.fromLatLngToDivPixel(latLngOf(tx / n, ty / n));
+                            var q = proj.fromLatLngToDivPixel(latLngOf((tx + 1) / n, (ty + 1) / n));
+                            cv.style.left = p.x + 'px'; cv.style.top = p.y + 'px';
+                            cv.style.width = (q.x - p.x) + 'px'; cv.style.height = (q.y - p.y) + 'px';
+                            if (cv.parentNode !== this.div) this.div.appendChild(cv);
+                            shown.add(cv);
+                        }
+                    }
                 }
             }
+            var kids = this.div.children;
+            for (var i = kids.length - 1; i >= 0; i--) if (!shown.has(kids[i])) this.div.removeChild(kids[i]);
+            // Keep the last 120 tiles drawn (empty ones cost nothing) for panning back.
+            var it = this.cache.keys();
+            while (this.cache.size > 120) {
+                var k = it.next().value;
+                if (k === undefined) break;
+                if (!shown.has(this.cache.get(k))) this.cache.delete(k);
+            }
+            if (drawn && DEBUG) log('tiles z' + z + ': ' + drawn + ' drawn, ' + shown.size + ' shown, ' + Math.round(performance.now() - t0) + ' ms');
+        };
+        return new L();
+    }
+
+    function showLayer(on) {
+        if (!layer) {
+            if (!on) return;
+            layer = makeLayer();
         }
-        anchorCache.set(sheet, out);
-        return out;
+        if (on && layer.getMap() !== map) layer.setMap(map);
+        if (!on && layer.getMap()) layer.setMap(null);
     }
 
-    // ---- colours -----------------------------------------------------------------------------
-    // A fixed index from the key's letters (FNV-1a, as PlanLockColours.preferred on the iPhone).
-    function preferred(key) {
-        var h = 2166136261;
-        for (var i = 0; i < key.length; i++) {
-            h ^= key.charCodeAt(i) & 0xFF;
-            h = Math.imul(h, 16777619) >>> 0;
-        }
-        return h % PALETTE.length;
+    // ---- label sizes and picture -----------------------------------------------------------------------
+    function halo(s) { return Math.min(2.5, Math.max(0.4, s * 0.19)); }
+    function margin(s) { return Math.min(4, Math.max(0.5, s * 0.25)); }
+
+    function action() {
+        var touch = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
+        return touch ? 'Tap to unlock' : 'Click to unlock';
     }
 
-    // keys: biggest part first; at[key]: where that region's signs are on screen. A region keeps its
-    // colour while no earlier one holds it; one coming into view takes its preferred colour or, when
-    // that is taken, the first free one. More regions in view than colours (zoomed far out): a
-    // region repeats the colour whose holders are furthest from it, never its neighbour's.
-    function assignColours(keys, at) {
-        var out = {}, used = {};
-        keys.forEach(function (k) {
-            var c = remembered[k];
-            if (c !== undefined && !used[c]) { out[k] = c; used[c] = true; }
-        });
-        keys.forEach(function (k) {
-            if (out[k] !== undefined) return;
-            var p = preferred(k), c = -1;
-            if (!used[p]) c = p;
-            for (var i = 0; c < 0 && i < PALETTE.length; i++) if (!used[i]) c = i;
-            if (c < 0) c = furthestColour(k, out, at);
-            out[k] = c; used[c] = true; remembered[k] = c;
-        });
-        return out;
-    }
-
-    function furthestColour(k, out, at) {
-        var best = 0, bestD = -1;
-        for (var i = 0; i < PALETTE.length; i++) {
-            var d = Infinity;
-            Object.keys(out).forEach(function (o) {
-                if (out[o] !== i) return;
-                at[o].forEach(function (q) {
-                    at[k].forEach(function (p) { d = Math.min(d, Math.hypot(p.x - q.x, p.y - q.y)); });
-                });
-            });
-            if (d > bestD) { bestD = d; best = i; }
-        }
-        return best;
-    }
-
-    // ---- the sign ------------------------------------------------------------------------------
     var measureCtx = null;
-    function textWidth(s) {
-        if (!measureCtx) { measureCtx = document.createElement('canvas').getContext('2d'); }
-        measureCtx.font = FONT;
-        return measureCtx.measureText(s).width;
+    function textWidth(text, weight, px) {
+        if (!measureCtx) measureCtx = document.createElement('canvas').getContext('2d');
+        measureCtx.font = weight + ' ' + px + 'px ' + FAMILY;
+        return measureCtx.measureText(text).width;
+    }
+
+    // The block at REF px: the name line (semibold) and the action line (padlock + medium text, 72 %).
+    function layout(name) {
+        var s2 = REF * 0.72, lockH = s2 * 0.85, lockW = lockH * 16 / 21, act = action();
+        var wa = textWidth(act, 500, s2);
+        return { w1: textWidth(name, 600, REF), w2: lockW + 0.22 * s2 + wa, s2: s2, lockH: lockH, lockW: lockW, action: act };
+    }
+
+    // Every size, biggest first: width × height of the whole block, halo included, unrotated.
+    function variants(name) {
+        if (variantCache[name]) return variantCache[name];
+        var L = layout(name);
+        var list = SIZES.map(function (s) {
+            var k = s / REF, h = halo(s);
+            return { size: s, width: Math.ceil(Math.max(L.w1, L.w2) * k + 2 * h),
+                     height: Math.ceil((1.2 * REF + 1.2 * L.s2) * k + 2 * h) };
+        });
+        variantCache[name] = list;
+        return list;
     }
 
     function esc(s) {
-        return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function signWidth(name) { return Math.max(36, Math.ceil(textWidth(name)) + 20); }
-
-    function icon(key, name, colour) {
-        var id = key + '#' + colour;
+    // The label turned by `angle` (radians, clockwise), as an SVG: text in the region's colour over a dark
+    // round-joined stroke (the halo). Returns the icon and its click outline (the turned block).
+    function icon(name, colour, v, angle) {
+        var deg = Math.round(angle * 180 / Math.PI);
+        var id = name + '|' + colour + '|' + v.size + '|' + deg;
         if (icons[id]) return icons[id];
-        var pal = PALETTE[colour];
-        var pillW = Math.ceil(textWidth(name)) + 16, pillH = 18;
-        var w = signWidth(name), h = SIGN_H;
-        var cx = w / 2, py = DISC_CY + 15 + 3, px = (w - pillW) / 2;
+        var a = deg * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+        var W = Math.ceil(Math.abs(v.width * ca) + Math.abs(v.height * sa)) + 2;
+        var H = Math.ceil(Math.abs(v.width * sa) + Math.abs(v.height * ca)) + 2;
+        var L = layout(name), k = v.size / REF;
+        var bh = v.height / k, hr = halo(v.size) / k;
+        var y1 = -bh / 2 + hr + 0.6 * REF, y2 = -bh / 2 + hr + 1.2 * REF + 0.6 * L.s2;
+        var lx = -L.w2 / 2, ink = RGB[colour], dark = 'rgba(0,0,0,0.72)';
+        var ls = L.lockH / 21;
         var svg =
-            '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' +
-            // disc: dark outer edge, white ring, solid fill
-            '<circle cx="' + cx + '" cy="' + DISC_CY + '" r="15.5" fill="rgba(0,0,0,0.55)"/>' +
-            '<circle cx="' + cx + '" cy="' + DISC_CY + '" r="14.5" fill="#FFFFFF"/>' +
-            '<circle cx="' + cx + '" cy="' + DISC_CY + '" r="12.3" fill="' + pal.fill + '"/>' +
-            '<g transform="translate(' + (cx - 8) + ' ' + (DISC_CY - 8.5) + ') scale(0.6667)">' +
-            '<path fill="' + pal.ink + '" d="' + LOCK_PATH + '"/></g>' +
-            // name pill: the same edge, ring and fill
-            '<rect x="' + (px - 1) + '" y="' + (py - 1) + '" width="' + (pillW + 2) + '" height="' + (pillH + 2) + '" rx="' + (pillH / 2 + 1) + '" fill="rgba(0,0,0,0.55)"/>' +
-            '<rect x="' + px + '" y="' + py + '" width="' + pillW + '" height="' + pillH + '" rx="' + (pillH / 2) + '" fill="#FFFFFF"/>' +
-            '<rect x="' + (px + 1.5) + '" y="' + (py + 1.5) + '" width="' + (pillW - 3) + '" height="' + (pillH - 3) + '" rx="' + (pillH / 2 - 1.5) + '" fill="' + pal.fill + '"/>' +
-            '<text x="' + cx + '" y="' + (py + pillH / 2 + 4.2) + '" text-anchor="middle" fill="' + pal.ink + '" ' +
-            'font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12" font-weight="600">' + esc(name) + '</text>' +
-            '</svg>';
-        icons[id] = { url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg), w: w, h: h };
+            '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
+            '<g transform="translate(' + (W / 2) + ' ' + (H / 2) + ') rotate(' + deg + ') scale(' + k.toFixed(4) + ')" ' +
+            'font-family="' + FAMILY.replace(/'/g, '') + '" fill="' + ink + '" stroke="' + dark + '" ' +
+            'stroke-linejoin="round" paint-order="stroke">' +
+            '<text x="0" y="' + y1.toFixed(2) + '" text-anchor="middle" dominant-baseline="central" font-size="' + REF +
+            '" font-weight="600" stroke-width="' + (2 * hr).toFixed(2) + '">' + esc(name) + '</text>' +
+            '<g transform="translate(' + lx.toFixed(2) + ' ' + (y2 - L.lockH / 2 - 0.06 * L.s2).toFixed(2) + ') scale(' + ls.toFixed(4) + ') translate(-4 -1)">' +
+            '<path d="' + LOCK_PATH + '" stroke-width="' + (2 * hr / ls).toFixed(2) + '"/></g>' +
+            '<text x="' + (lx + L.lockW + 0.22 * L.s2).toFixed(2) + '" y="' + y2.toFixed(2) + '" dominant-baseline="central" ' +
+            'font-size="' + L.s2.toFixed(2) + '" font-weight="500" stroke-width="' + (2 * hr).toFixed(2) + '">' + esc(L.action) + '</text>' +
+            '</g></svg>';
+        var shape = corners({ x: W / 2, y: H / 2 }, v.width, v.height, a)
+            .reduce(function (o, p) { o.push(Math.round(p.x), Math.round(p.y)); return o; }, []);
+        icons[id] = { url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg), w: W, h: H, shape: shape };
         return icons[id];
     }
 
-    // ---- placing -------------------------------------------------------------------------------
-    function clear() {
-        markers.forEach(function (m) { m.marker.setMap(null); });
+    // ---- where labels go (LockLabel.place on the iPhone) -------------------------------------------------
+    // regions: [{ key, rings: [Float64Array screen x,y], variants }]; area: the clear part of the view;
+    // anchor: the view's top-left in this zoom's whole-world px (the spread labels' grid is fixed to the map).
+    function place(regions, area, anchor) {
+        var middle = { x: area.x + area.w / 2, y: area.y + area.h / 2 };
+        var found = [];
+        regions.forEach(function (region) {
+            var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            region.rings.forEach(function (r) {
+                for (var i = 0; i < r.length; i += 2) {
+                    if (r[i] < minX) minX = r[i]; if (r[i] > maxX) maxX = r[i];
+                    if (r[i + 1] < minY) minY = r[i + 1]; if (r[i + 1] > maxY) maxY = r[i + 1];
+                }
+            });
+            var sx0 = Math.max(minX, area.x), sy0 = Math.max(minY, area.y);
+            var sx1 = Math.min(maxX, area.x + area.w), sy1 = Math.min(maxY, area.y + area.h);
+            if (sx1 - sx0 < 4 || sy1 - sy0 < 4) return;
+            var sub = { x: sx0, y: sy0, w: sx1 - sx0, h: sy1 - sy0 };
+            var cell = Math.min(4, Math.max(1, Math.sqrt(sub.w * sub.h / 5000)));
+            var gw = Math.ceil(sub.w / cell), gh = Math.ceil(sub.h / cell);
+            var inside = raster(region.rings, sub, cell, gw, gh);
+            var cc = components(inside, gw, gh);
+            if (!cc.comps.length) return;
+            var depth = chamfer(inside, gw, gh);
+            var covered = 0;
+            cc.comps.forEach(function (c) { covered += c.cells.length; });
+            covered *= cell * cell;
+            var vi = -1;
+            for (var i = 0; i < region.variants.length; i++) if (region.variants[i].size <= SPREAD_SIZE) { vi = i; break; }
+            if (covered >= SPREAD_SHARE * area.w * area.h && vi >= 0) {
+                var spread = spreadOut(region, vi, sub, cell, gw, gh, cc.labels, depth, anchor, area);
+                log('spread ' + region.key + ' covers ' + Math.round(covered / (area.w * area.h) * 100) + ' % of the view, ' + spread.length + ' labels');
+                if (spread.length >= 2) {
+                    spread.forEach(function (p) { found.push({ p: p, rank: region.variants[vi].size }); });
+                    return;
+                }
+            }
+            // Its biggest parts (up to six): the one taking the biggest label wins, ties to the bigger part.
+            var best = null;
+            cc.comps.slice(0, 6).forEach(function (comp) {
+                var grid = { sub: sub, cell: cell, gw: gw, gh: gh, labels: cc.labels, id: comp.id, depth: depth };
+                var p = fit(region, comp, grid, middle);
+                if (p && (!best || region.variants[p.variant].size > best.size)) best = { p: p, size: region.variants[p.variant].size };
+            });
+            if (best) found.push({ p: best.p, rank: best.size });
+        });
+        found.sort(function (a, b) { return b.rank - a.rank; });
+        var taken = [], out = [];
+        found.forEach(function (f) {
+            var p = f.p, v = p.region.variants[p.variant];
+            var box = corners(p, v.width + 2, v.height + 2, p.angle);
+            for (var i = 0; i < taken.length; i++) if (overlaps(taken[i], box)) return;
+            taken.push(box);
+            out.push(p);
+        });
+        return out;
+    }
+
+    // Offsets tried round a grid spot, nearest first: rings of 8 at 20, 40, 60 and 80 px.
+    var NUDGES = (function () {
+        var out = [[0, 0]];
+        [20, 40, 60, 80].forEach(function (r) {
+            for (var k = 0; k < 8; k++) out.push([r * Math.cos(k * Math.PI / 4), r * Math.sin(k * Math.PI / 4)]);
+        });
+        return out;
+    })();
+
+    // Small labels on a staggered grid fixed to the map, each on its spot or the nearest place round it
+    // where it lies wholly inside the region (rising diagonal first).
+    function spreadOut(region, vi, sub, cell, gw, gh, labels, depth, anchor, area) {
+        var v = region.variants[vi];
+        var grow = Math.max(1, Math.sqrt(area.w * area.h / (SPREAD_MAX * SPREAD_DX * SPREAD_DY)));
+        var DX = SPREAD_DX * grow, DY = SPREAD_DY * grow;
+        var w = v.width + 2 * margin(v.size), h = v.height + 2 * margin(v.size);
+        var angles = [-30, -22, -38, 30, 22, 38].map(function (d) { return d * Math.PI / 180; });
+        var out = [];
+        var r0 = Math.floor((sub.y + anchor.y) / DY), r1 = Math.ceil((sub.y + sub.h + anchor.y) / DY);
+        for (var r = r0; r <= r1; r++) {
+            var y = r * DY - anchor.y;
+            var shift = ((r % 2) + 2) % 2 === 0 ? 0 : DX / 2;
+            var c0 = Math.floor((sub.x + anchor.x - shift) / DX), c1 = Math.ceil((sub.x + sub.w + anchor.x - shift) / DX);
+            for (var c = c0; c <= c1; c++) {
+                var sx = c * DX + shift - anchor.x;
+                for (var t = 0; t < NUDGES.length; t++) {
+                    var px = sx + NUDGES[t][0], py = y + NUDGES[t][1];
+                    var gx = Math.floor((px - sub.x) / cell), gy = Math.floor((py - sub.y) / cell);
+                    if (gx < 0 || gy < 0 || gx >= gw || gy >= gh || labels[gy * gw + gx] === 0) continue;
+                    var grid = { sub: sub, cell: cell, gw: gw, gh: gh, labels: labels, id: labels[gy * gw + gx], depth: depth };
+                    var found = -1;
+                    for (var ai = 0; ai < angles.length; ai++) if (boxInside(px, py, w, h, angles[ai], grid)) { found = ai; break; }
+                    if (found >= 0) {
+                        out.push({ region: region, x: px, y: py, angle: angles[found], variant: vi });
+                        break;
+                    }
+                }
+            }
+        }
+        return out;
+    }
+
+    function inGrid(g, x, y) {
+        var gx = Math.floor((x - g.sub.x) / g.cell), gy = Math.floor((y - g.sub.y) / g.cell);
+        if (gx < 0 || gy < 0 || gx >= g.gw || gy >= g.gh) return false;
+        return g.labels[gy * g.gw + gx] === g.id;
+    }
+
+    function centreOf(g, i) {
+        return { x: g.sub.x + ((i % g.gw) + 0.5) * g.cell, y: g.sub.y + (Math.floor(i / g.gw) + 0.5) * g.cell };
+    }
+
+    // The biggest label that fits wholly inside the part, diagonal (±22–38°, along the part's long side), or
+    // flat when that fits a quarter bigger; of the spots for that size, the one nearest the view's middle.
+    function fit(region, comp, g, middle) {
+        var cells = comp.cells, n = cells.length, sx = 0, sy = 0, i, c;
+        for (i = 0; i < n; i++) { c = centreOf(g, cells[i]); sx += c.x; sy += c.y; }
+        var mx = sx / n, my = sy / n, cxx = 0, cyy = 0, cxy = 0;
+        for (i = 0; i < n; i++) {
+            c = centreOf(g, cells[i]);
+            cxx += (c.x - mx) * (c.x - mx); cyy += (c.y - my) * (c.y - my); cxy += (c.x - mx) * (c.y - my);
+        }
+        var axis = 0.5 * Math.atan2(2 * cxy, cxx - cyy);
+        var spread = Math.sqrt(Math.max(0, (cxx - cyy) * (cxx - cyy) + 4 * cxy * cxy));
+        var long = (cxx + cyy + spread) / Math.max(1e-6, cxx + cyy - spread);
+        var sign = axis > 15 * Math.PI / 180 && long > 1.8 ? 1 : -1;
+        var diagonal = [30, 22, 38, -30, -22, -38].map(function (d) { return sign * d * Math.PI / 180; });
+
+        // Candidate centres: the deepest cells, spread out (up to 40 px apart, at most 40).
+        var spacing = Math.min(40, Math.max(2 * g.cell, Math.sqrt(n) * g.cell / 6));
+        var sorted = Array.prototype.slice.call(cells).sort(function (a, b) { return g.depth[b] - g.depth[a]; });
+        var cand = [];
+        for (i = 0; i < sorted.length && cand.length < 40; i++) {
+            c = centreOf(g, sorted[i]);
+            var near = false;
+            for (var j = 0; j < cand.length; j++) if (Math.hypot(cand[j].x - c.x, cand[j].y - c.y) < spacing) { near = true; break; }
+            if (!near) cand.push({ x: c.x, y: c.y, depth: g.depth[sorted[i]] / 3 * g.cell });
+        }
+        function search(angles, atLeast) {
+            for (var vi = 0; vi < region.variants.length; vi++) {
+                var v = region.variants[vi];
+                if (v.size < atLeast) break;
+                var w = v.width + 2 * margin(v.size), h = v.height + 2 * margin(v.size), best = null;
+                for (var ci = 0; ci < cand.length; ci++) {
+                    var p = cand[ci];
+                    if (p.depth < h / 2 - g.cell) break;                 // deepest first: none deeper
+                    var d = Math.hypot(p.x - middle.x, p.y - middle.y);
+                    if (best && d >= best.d) continue;
+                    for (var ai = 0; ai < angles.length; ai++) {
+                        if (boxInside(p.x, p.y, w, h, angles[ai], g)) { best = { x: p.x, y: p.y, a: angles[ai], d: d }; break; }
+                    }
+                }
+                if (best) return { region: region, x: best.x, y: best.y, angle: best.a, variant: vi };
+            }
+            return null;
+        }
+        var slanted = search(diagonal, 0);
+        var slantedSize = slanted ? region.variants[slanted.variant].size : 0;
+        return search([0], slantedSize * 1.25 + 0.01) || slanted;
+    }
+
+    // Every point of the turned box (corners first, then a grid one cell apart) on the part.
+    function boxInside(cx, cy, w, h, a, g) {
+        var ux = Math.cos(a), uy = Math.sin(a);
+        function ok(u, v) { return inGrid(g, cx + u * ux - v * uy, cy + u * uy + v * ux); }
+        if (!ok(-w / 2, -h / 2) || !ok(w / 2, -h / 2) || !ok(w / 2, h / 2) || !ok(-w / 2, h / 2)) return false;
+        var nu = Math.max(1, Math.ceil(w / g.cell)), nv = Math.max(1, Math.ceil(h / g.cell));
+        for (var j = 0; j <= nv; j++) {
+            var v = -h / 2 + h * j / nv;
+            for (var i = 0; i <= nu; i++) if (!ok(-w / 2 + w * i / nu, v)) return false;
+        }
+        return true;
+    }
+
+    function corners(c, w, h, a) {
+        var ux = Math.cos(a), uy = Math.sin(a);
+        return [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].map(function (q) {
+            return { x: c.x + q[0] * ux - q[1] * uy, y: c.y + q[0] * uy + q[1] * ux };
+        });
+    }
+
+    // Two convex quadrilaterals overlap (separating axis test).
+    function overlaps(p, q) {
+        var polys = [p, q];
+        for (var k = 0; k < 2; k++) {
+            var poly = polys[k];
+            for (var i = 0; i < poly.length; i++) {
+                var a = poly[i], b = poly[(i + 1) % poly.length], nx = -(b.y - a.y), ny = b.x - a.x;
+                var pmin = Infinity, pmax = -Infinity, qmin = Infinity, qmax = -Infinity;
+                p.forEach(function (t) { var d = t.x * nx + t.y * ny; if (d < pmin) pmin = d; if (d > pmax) pmax = d; });
+                q.forEach(function (t) { var d = t.x * nx + t.y * ny; if (d < qmin) qmin = d; if (d > qmax) qmax = d; });
+                if (pmax < qmin || qmax < pmin) return false;
+            }
+        }
+        return true;
+    }
+
+    // ---- grid work ---------------------------------------------------------------------------------------
+    var rasterCanvas = null, rasterCtx = null;
+    // The region on a grid over `sub` (cell × cell px), filled even-odd: 1 inside.
+    function raster(rings, sub, cell, gw, gh) {
+        if (!rasterCanvas) {
+            rasterCanvas = document.createElement('canvas');
+            rasterCanvas.width = 64; rasterCanvas.height = 64;
+        }
+        if (rasterCanvas.width < gw || rasterCanvas.height < gh) {
+            rasterCanvas.width = Math.max(rasterCanvas.width, gw);
+            rasterCanvas.height = Math.max(rasterCanvas.height, gh);
+            rasterCtx = null;
+        }
+        if (!rasterCtx) rasterCtx = rasterCanvas.getContext('2d', { willReadFrequently: true });
+        var ctx = rasterCtx;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, gw, gh);
+        ctx.setTransform(1 / cell, 0, 0, 1 / cell, -sub.x / cell, -sub.y / cell);
+        ctx.beginPath();
+        rings.forEach(function (r) {
+            if (r.length < 6) return;
+            ctx.moveTo(r[0], r[1]);
+            for (var i = 2; i < r.length; i += 2) ctx.lineTo(r[i], r[i + 1]);
+            ctx.closePath();
+        });
+        ctx.fillStyle = '#000';
+        ctx.fill('evenodd');
+        var data = ctx.getImageData(0, 0, gw, gh).data, inside = new Uint8Array(gw * gh);
+        for (var i = 0; i < inside.length; i++) inside[i] = data[i * 4 + 3] > 127 ? 1 : 0;
+        return inside;
+    }
+
+    // Joined-up parts (4-neighbour), biggest first; labels holds each cell's part id (0 = outside).
+    function components(inside, gw, gh) {
+        var labels = new Int32Array(gw * gh), comps = [], stack = new Int32Array(gw * gh);
+        for (var start = 0; start < inside.length; start++) {
+            if (!inside[start] || labels[start]) continue;
+            var id = comps.length + 1, cells = [], top = 0;
+            labels[start] = id;
+            stack[top++] = start;
+            while (top) {
+                var i = stack[--top], x = i % gw, y = (i - x) / gw;
+                cells.push(i);
+                if (x > 0 && inside[i - 1] && !labels[i - 1]) { labels[i - 1] = id; stack[top++] = i - 1; }
+                if (x < gw - 1 && inside[i + 1] && !labels[i + 1]) { labels[i + 1] = id; stack[top++] = i + 1; }
+                if (y > 0 && inside[i - gw] && !labels[i - gw]) { labels[i - gw] = id; stack[top++] = i - gw; }
+                if (y < gh - 1 && inside[i + gw] && !labels[i + gw]) { labels[i + gw] = id; stack[top++] = i + gw; }
+            }
+            comps.push({ id: id, cells: cells });
+        }
+        comps.sort(function (a, b) { return b.cells.length - a.cells.length; });
+        return { labels: labels, comps: comps };
+    }
+
+    // Chamfer (3-4) distance of every inside cell to the nearest outside cell or the grid's edge, in thirds
+    // of a cell.
+    function chamfer(inside, gw, gh) {
+        var d = new Int32Array(gw * gh), BIG = 1 << 28, x, y, i;
+        for (i = 0; i < d.length; i++) d[i] = inside[i] ? BIG : 0;
+        function at(x, y) { return (x < 0 || y < 0 || x >= gw || y >= gh) ? 0 : d[y * gw + x]; }
+        for (y = 0; y < gh; y++) {
+            for (x = 0; x < gw; x++) {
+                i = y * gw + x;
+                if (!d[i]) continue;
+                d[i] = Math.min(d[i], at(x - 1, y) + 3, at(x, y - 1) + 3, at(x - 1, y - 1) + 4, at(x + 1, y - 1) + 4);
+            }
+        }
+        for (y = gh - 1; y >= 0; y--) {
+            for (x = gw - 1; x >= 0; x--) {
+                i = y * gw + x;
+                if (!d[i]) continue;
+                d[i] = Math.min(d[i], at(x + 1, y) + 3, at(x, y + 1) + 3, at(x + 1, y + 1) + 4, at(x - 1, y + 1) + 4);
+            }
+        }
+        return d;
+    }
+
+    // ---- the labels on the map ---------------------------------------------------------------------------
+    function clearMarkers() {
+        markers.forEach(function (m) { m.setMap(null); });
         markers = [];
+        shownLabels = [];
     }
 
     function refresh() {
         var gen = ++generation;
-        if (!ready()) { clear(); return; }
-        var proj = projection();
+        if (!ready()) { clearMarkers(); showLayer(false); return; }
+        showLayer(locked.length > 0);
+        if (!locked.length) { clearMarkers(); return; }
+        var proj = layer && layer.getProjection();
         if (!proj) { setTimeout(function () { if (gen === generation) refresh(); }, 200); return; }
         var div = map.getDiv(), W = div.clientWidth, H = div.clientHeight;
         var area = { x: INSET.left, y: INSET.top, w: W - INSET.left - INSET.right, h: H - INSET.top - INSET.bottom };
-        if (area.w < 40 || area.h < 40) { clear(); return; }
-
-        var samples = [];
-        var cols = Math.max(3, Math.round(area.w / CELL)), rows = Math.max(3, Math.round(area.h / CELL));
-        for (var r = 0; r < rows; r++) {
-            for (var c = 0; c < cols; c++) {
-                var sx = area.x + area.w * (c + 0.5) / cols, sy = area.y + area.h * (r + 0.5) / rows;
-                var ll = proj.fromContainerPixelToLatLng(new google.maps.Point(sx, sy));
-                if (ll) samples.push({ x: sx, y: sy, lat: ll.lat(), lng: ll.lng() });
-            }
-        }
-        // A point inside every sheet in view, so a town smaller than the grid still gets its sign.
-        var bounds = map.getBounds();
-        if (bounds) {
-            var ne = bounds.getNorthEast(), sw = bounds.getSouthWest();
-            var n = ne.lat(), s = sw.lat(), e = ne.lng(), wl = sw.lng();
-            var sheets = [];
-            dpLayerData.forEach(function (t) {
-                var list = t.isMerged && t.subSheets ? t.subSheets : [t];
-                list.forEach(function (sh) {
-                    var b = sh.bbox;
-                    if (b && b.maxLat >= s && b.minLat <= n && b.maxLng >= wl && b.minLng <= e) sheets.push(sh);
-                });
+        if (area.w < 60 || area.h < 60) { clearMarkers(); return; }
+        var t0 = performance.now();
+        var z = map.getZoom(), scale = 256 * Math.pow(2, z);
+        var tl = proj.fromContainerPixelToLatLng(new google.maps.Point(0, 0));
+        if (!tl) { clearMarkers(); return; }
+        var o = world(tl.lat(), tl.lng()), ox = o.x * scale, oy = o.y * scale;
+        var vx0 = ox / scale, vy0 = oy / scale, vx1 = (ox + W) / scale, vy1 = (oy + H) / scale;
+        // Each locked region in view, its rings on screen by plain arithmetic (no per-point projection).
+        var regions = [];
+        locked.forEach(function (L) {
+            var ol = L.outline;
+            if (disjoint(ol.box, vx0, vy0, vx1, vy1)) return;
+            var rings = [];
+            ol.rings.forEach(function (pts, ri) {
+                if (disjoint(ol.boxes[ri], vx0, vy0, vx1, vy1)) return;
+                var s = new Float64Array(pts.length);
+                for (var i = 0; i < pts.length; i += 2) { s[i] = pts[i] * scale - ox; s[i + 1] = pts[i + 1] * scale - oy; }
+                rings.push(s);
             });
-            if (sheets.length <= 3000) {           // all ~600 sheets: ~20 ms of lookups (2026-12-05)
-                sheets.forEach(function (sh) {
-                    var a = insidePoint(sh);
-                    if (!a) return;
-                    var pt = proj.fromLatLngToContainerPixel(new google.maps.LatLng(a.lat, a.lng));
-                    if (pt && pt.x >= area.x && pt.x <= area.x + area.w && pt.y >= area.y && pt.y <= area.y + area.h) {
-                        samples.push({ x: pt.x, y: pt.y, lat: a.lat, lng: a.lng });
-                    }
-                });
-            }
-        }
-
-        var hits = [];
-        samples.forEach(function (p) {
-            var hit = findDpEntryAtPoint({ lat: p.lat, lng: p.lng });
-            if (!hit || !hit.entry || !hit.entry.productPurchaseID) return;      // no plan / a free sheet
-            var pid = hit.district.productPurchaseID;
-            if (!pid || hasPurchase(pid)) return;                                  // owned
-            hits.push({ key: regionKey(pid), district: hit.district, x: p.x, y: p.y, lat: p.lat, lng: p.lng });
+            if (rings.length) regions.push({ key: L.key, L: L, rings: rings, variants: variants(L.name) });
         });
-        // How far (px) the sign would stick out of the clear area: the screen, less the bars and the
-        // button column. 0 = it fits.
-        function overflow(h) {
-            var half = signWidth(shortName(h.district.districtName)) / 2, top = h.y - DISC_CY;
-            return Math.max(0, 4 - (h.x - half)) + Math.max(0, h.x + half - (W - INSET.right)) +
-                Math.max(0, INSET.top - 10 - top) + Math.max(0, top + SIGN_H - (H - INSET.bottom));
-        }
-        place(parts(hits, 1.5 * Math.max(area.w / cols, area.h / rows), overflow));
-    }
-
-    // Hits grouped per region into parts: two hits of one region closer than `link` (1.5 grid steps,
-    // so grid neighbours and diagonals join) are in the same part, and so is everything joined to
-    // them. A region that runs on across the view is one part with one sign, however big the screen;
-    // its separate towns are parts of their own. Biggest first; each part's sign on its hit nearest
-    // the part's middle (a hit, so on the region even when the part is C-shaped) among the hits where
-    // the whole sign fits on screen; a part with no such hit (a sliver of a region at the screen's
-    // edge, a long name on a phone) still gets its sign, on the hit where it sticks out least: a locked
-    // region in view always shows its lock (owner 2026-12-05).
-    function parts(hits, link, overflow) {
-        var parent = hits.map(function (_, i) { return i; });
-        function root(i) { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; }
-        for (var i = 0; i < hits.length; i++) {
-            for (var j = i + 1; j < hits.length; j++) {
-                var a = hits[i], b = hits[j];
-                if (a.key === b.key && Math.hypot(a.x - b.x, a.y - b.y) < link) parent[root(j)] = root(i);
-            }
-        }
-        var byRoot = {}, groups = [];
-        hits.forEach(function (h, i) {
-            var r = root(i);
-            if (!byRoot[r]) { byRoot[r] = { members: [] }; groups.push(byRoot[r]); }
-            byRoot[r].members.push(h);
+        var placed = place(regions, area, { x: ox, y: oy });
+        clearMarkers();
+        shownLabels = placed.map(function (p) {
+            return { key: p.region.key, x: Math.round(p.x), y: Math.round(p.y),
+                     size: p.region.variants[p.variant].size, angle: Math.round(p.angle * 180 / Math.PI) };
         });
-        return groups.map(function (g) {
-            var n = g.members.length, mx = 0, my = 0;
-            g.members.forEach(function (m) { mx += m.x; my += m.y; });
-            mx /= n; my /= n;
-            var best = g.members[0], bd = Infinity;
-            g.members.forEach(function (m) {
-                var o = overflow(m), d = Math.hypot(m.x - mx, m.y - my) + (o > 0 ? 1e6 + o * 1e3 : 0);
-                if (d < bd) { bd = d; best = m; }
-            });
-            return { hit: best, size: n };
-        }).sort(function (a, b) { return b.size - a.size; });
-    }
-
-    // First which signs fit (biggest part first, none overlapping), then colours for the regions
-    // that are actually shown: a region whose sign was left out must not use up a colour.
-    function place(list) {
-        clear();
-        var taken = [], shown = [], keys = [], at = {};
-        list.forEach(function (p) {
-            var hit = p.hit;
-            var name = shortName(hit.district.districtName);
-            var w = signWidth(name);
-            var box = { x0: hit.x - w / 2 - 4, y0: hit.y - DISC_CY - 4, x1: hit.x + w / 2 + 4, y1: hit.y - DISC_CY + SIGN_H + 4 };
-            for (var i = 0; i < taken.length; i++) {
-                var t = taken[i];
-                if (box.x0 < t.x1 && box.x1 > t.x0 && box.y0 < t.y1 && box.y1 > t.y0) return;
-            }
-            taken.push(box);
-            shown.push({ hit: hit, name: name });
-            if (keys.indexOf(hit.key) < 0) { keys.push(hit.key); at[hit.key] = []; }
-            at[hit.key].push({ x: hit.x, y: hit.y });
-        });
-        var colourOf = assignColours(keys, at);
         clickable = !busy();
-        shown.forEach(function (s) {
-            var hit = s.hit;
-            var ic = icon(hit.key, s.name, colourOf[hit.key]);
+        placed.forEach(function (p) {
+            var L = p.region.L, v = p.region.variants[p.variant];
+            var ic = icon(L.name, L.outline.c, v, p.angle);
             var marker = new google.maps.Marker({
-                position: { lat: hit.lat, lng: hit.lng },
+                position: proj.fromContainerPixelToLatLng(new google.maps.Point(p.x, p.y)),
                 map: map,
                 icon: { url: ic.url, size: new google.maps.Size(ic.w, ic.h),
                         scaledSize: new google.maps.Size(ic.w, ic.h),
-                        anchor: new google.maps.Point(ic.w / 2, DISC_CY) },
-                title: 'Unlock ' + (hit.district.districtName || s.name),
-                zIndex: 900,               // under the village markers (1000)
+                        anchor: new google.maps.Point(ic.w / 2, ic.h / 2) },
+                shape: { type: 'poly', coords: ic.shape },
+                title: 'Unlock ' + (L.district.districtName || L.name),
+                zIndex: 900,                    // under the village markers (1000)
                 clickable: clickable,
                 cursor: 'pointer'
             });
-            var district = hit.district;
             marker.addListener('click', function () {
                 if (busy()) return;
-                showZoomRestrictionDialog(district);
+                showZoomRestrictionDialog(L.district);
             });
-            markers.push({ marker: marker, key: hit.key });
+            markers.push(marker);
         });
+        log(regions.length + ' regions in view, ' + placed.length + ' labels (' +
+            placed.map(function (p) { return p.region.key + ' ' + p.region.variants[p.variant].size + 'px'; }).join(', ') +
+            '), ' + Math.round(performance.now() - t0) + ' ms');
     }
 
-    // ---- triggers ------------------------------------------------------------------------------
-    // The map settling re-places the signs. Things that change without moving the map (purchases
-    // arriving or lapsing, sign-in, the plans or region names landing, the plan layer toggled,
-    // Download framing, Measure / Annotate) are caught by a cheap state signature every 700 ms.
+    // ---- triggers ----------------------------------------------------------------------------------------
+    // The map settling re-places the labels. Things that change without moving the map (purchases arriving
+    // or lapsing, sign-in, the plans or region names landing, the plan layer toggled, Download framing,
+    // Measure / Annotate) are caught by a cheap state signature every 700 ms.
     function signature() {
         var s = [];
         try { s.push(typeof _activePurchaseKeys === 'function' ? _activePurchaseKeys() : ''); } catch (e) { s.push(''); }
-        s.push(ready() ? 1 : 0, dpLayerData ? dpLayerData.length : 0,
+        s.push(ready() ? 1 : 0, outlines ? 1 : 0, dpLayerData ? dpLayerData.length : 0,
                typeof currentUser !== 'undefined' && currentUser ? currentUser.uid : '');
         return s.join('|');
     }
 
     function tick() {
         var sig = signature();
-        if (sig !== lastSig) { lastSig = sig; refresh(); return; }
+        if (sig !== lastSig) {
+            lastSig = sig;
+            if (ready()) {
+                locked = computeLocked();
+                var keys = locked.map(function (L) { return L.key; }).join(',');
+                if (keys !== lockedKeys) {
+                    lockedKeys = keys;
+                    showLayer(locked.length > 0);
+                    if (layer) layer.setRegions(locked.map(function (L) { return L.outline; }));
+                    log(locked.length + ' locked regions with outlines');
+                }
+            }
+            refresh();
+            return;
+        }
         var want = !busy();
         if (want !== clickable) {
             clickable = want;
-            markers.forEach(function (m) { m.marker.setClickable(want); });
+            markers.forEach(function (m) { m.setClickable(want); });
         }
     }
 
     function start() {
-        if (!onMap()) { setTimeout(start, 300); return; }
+        if (!onMap() || typeof google === 'undefined' || !google.maps || !google.maps.OverlayView) {
+            setTimeout(start, 300);
+            return;
+        }
         map.addListener('idle', refresh);
-        lastSig = signature();
-        refresh();
+        load();
         setInterval(tick, 700);
     }
 
-    window.mmLocks = { refresh: refresh, palette: PALETTE };
+    window.mmLocks = {
+        refresh: refresh,
+        palette: RGB,
+        labels: function () { return shownLabels.slice(); },          // for tests and the console
+        locked: function () { return locked.map(function (L) { return L.key; }); }
+    };
     start();
 })();
