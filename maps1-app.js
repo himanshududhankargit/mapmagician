@@ -680,7 +680,13 @@
         //       drawing also showed in the box and was missing from the sheet. Staging loads
         //       maps1-annotations.js (exposes busyTool()); promotion copies it to
         //       maps-annotations.js and keeps live's sc.src = 'maps-annotations.js'.
-        var APP_VERSION = '243';
+        // 245 = Lock signs (owner 2026-12-05: "the lock icons for the regions which are nearby
+        //       should be contrasty and different", "design lock icon for the website first in
+        //       maps1"): a padlock with the region's name on every locked plan region in view, one
+        //       high-contrast colour per region, never two alike in view; tap = Unlock dialog.
+        //       All of it is in maps1-locks.js, loaded once the plans are in (_loadLocks).
+        //       Promotion copies it to maps-locks.js and keeps live's sc.src = 'maps-locks.js'.
+        var APP_VERSION = '245';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();
@@ -2064,6 +2070,18 @@
                 document.head.appendChild(sc);
             });
             return _supportLoading;
+        }
+
+        // Lock signs on locked regions (maps1-locks.js, see APP_VERSION 245). Loaded once the plans
+        // are in; it watches the map and the purchase state itself. A failed load only costs the signs.
+        var _locksLoading = false;
+        function _loadLocks() {
+            if (_locksLoading || window.mmLocks || isEmbedMode || isDemoMode) return;
+            _locksLoading = true;
+            var sc = document.createElement('script');
+            sc.src = 'maps1-locks.js?v=' + APP_VERSION;
+            sc.onerror = function () { _locksLoading = false; };
+            document.head.appendChild(sc);
         }
 
         // Every support entry point still calls this, unchanged, from four places.
@@ -11416,6 +11434,7 @@
                 dpDataLoaded = true;
                 _reportDpReady(true);
                 loadTilesBasedOnViewport();
+                _loadLocks();
                 // Hand over double-buffered: the real dp overlays were just pushed
                 // above, so drop the staged ones on the NEXT frame. Tearing down first
                 // would blink the region out and back in.
