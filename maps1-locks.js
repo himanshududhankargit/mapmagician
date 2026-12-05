@@ -238,15 +238,20 @@
             this.div = d;
             this.getPanes().overlayLayer.appendChild(d);
         };
+        // A dropped tile's canvas is emptied at once (width 0): Safari counts every canvas against one
+        // memory budget and frees a detached one only slowly.
+        L.prototype.dropAll = function () {
+            this.cache.forEach(function (cv) { if (cv) { if (cv.parentNode) cv.parentNode.removeChild(cv); cv.width = 0; cv.height = 0; } });
+            this.cache.clear();
+        };
         L.prototype.onRemove = function () {
+            this.dropAll();
             if (this.div && this.div.parentNode) this.div.parentNode.removeChild(this.div);
             this.div = null;
-            this.cache.clear();
         };
         L.prototype.setRegions = function (list) {
             this.regions = list;
-            if (this.div) while (this.div.firstChild) this.div.removeChild(this.div.firstChild);
-            this.cache.clear();
+            this.dropAll();
             this.draw();
         };
         L.prototype.draw = function () {
@@ -279,12 +284,15 @@
             }
             var kids = this.div.children;
             for (var i = kids.length - 1; i >= 0; i--) if (!shown.has(kids[i])) this.div.removeChild(kids[i]);
-            // Keep the last 120 tiles drawn (empty ones cost nothing) for panning back.
+            // Keep the last 48 tiles drawn (empty ones cost nothing) for panning back.
             var it = this.cache.keys();
-            while (this.cache.size > 120) {
+            while (this.cache.size > 48) {
                 var k = it.next().value;
                 if (k === undefined) break;
-                if (!shown.has(this.cache.get(k))) this.cache.delete(k);
+                var old = this.cache.get(k);
+                if (shown.has(old)) continue;
+                this.cache.delete(k);
+                if (old) { old.width = 0; old.height = 0; }
             }
             if (drawn && DEBUG) log('tiles z' + z + ': ' + drawn + ' drawn, ' + shown.size + ' shown, ' + Math.round(performance.now() - t0) + ' ms');
         };
@@ -755,7 +763,15 @@
             setTimeout(start, 300);
             return;
         }
-        map.addListener('idle', refresh);
+        map.addListener('idle', function () { if (layer && layer.getMap()) layer.draw(); refresh(); });
+        // While the map moves, newly uncovered tiles are drawn on the next frame (the map does not always
+        // ask the overlay to draw during a drag).
+        var pending = false;
+        map.addListener('bounds_changed', function () {
+            if (pending || !layer || !layer.getMap()) return;
+            pending = true;
+            requestAnimationFrame(function () { pending = false; if (layer && layer.getMap()) layer.draw(); });
+        });
         load();
         setInterval(tick, 700);
     }
