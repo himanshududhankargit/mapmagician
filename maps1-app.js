@@ -3991,6 +3991,11 @@
         // map can sit at zoom 7, and "back to 13" would zoom INTO wherever it was.
         function paywallZoomBack(withBypass) {
             if (!map || map.getZoom() < MAX_FREE_ZOOM) return;
+            // A lock sign (maps1-locks.js, 245) opens this dialog for ANY locked region in view, also
+            // while the centre is on a region this visitor owns (or a free sheet) at zoom 15+: closing
+            // it must not drop them out of their own plan. Only a locked centre steps back.
+            var c = map.getCenter(), hit = c ? findDpEntryAtPoint({ lat: c.lat(), lng: c.lng() }) : null;
+            if (hit && (!hit.entry.productPurchaseID || hasPurchase(hit.district.productPurchaseID))) return;
             if (withBypass) {
                 zoomBypassActive = true;
                 google.maps.event.addListenerOnce(map, 'idle', () => { zoomBypassActive = false; });
@@ -4152,6 +4157,14 @@
                 showPlanConfirm({ kind: subRecoverable ? 'renew' : 'sub', regionName: district.districtName, onConfirm: subscribeNow });
             });
 
+            // A clean Cancel first: showNoDataDialog ADDS a click listener to this button (zoom back to
+            // 13) that nothing removed, so once that dialog had been seen every later paywall Cancel also
+            // zoomed out, even over a region the visitor owns (found with the lock signs, 245, which open
+            // this dialog at any zoom). Its Browse button goes too.
+            var staleCancel = document.getElementById('zoom-restrict-cancel');
+            staleCancel.parentNode.replaceChild(staleCancel.cloneNode(true), staleCancel);
+            var staleBrowse = document.getElementById('nodata-browse-btn');
+            if (staleBrowse) staleBrowse.remove();
             document.getElementById('zoom-restrict-cancel').onclick = () => {
                 overlay.classList.remove('open');
                 enableMapInteraction();
