@@ -695,7 +695,10 @@
         //       www.mapmagician.in on dpplans.com). With it the paywall fixes found on staging: Cancel no
         //       longer zooms out after a no-data dialog was seen, and closing it over an owned centre
         //       stays put. Owner tested 248 on staging (2026-12-06).
-        var APP_VERSION = '249';
+        // 251 = Promotion of staging 250: the locked-region labels say "Click to unlock" wherever a mouse or
+        //       trackpad is at hand (any-pointer: fine), "Tap to unlock" on touch only, re-drawn when a mouse is
+        //       plugged in or out (owner 2026-12-06: "Make changes to all 3 ... apple android and Web").
+        var APP_VERSION = '251';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();

@@ -320,9 +320,13 @@
     function halo(s) { return Math.min(2.5, Math.max(0.4, s * 0.19)); }
     function margin(s) { return Math.min(4, Math.max(0.5, s * 0.25)); }
 
+    // "Click to unlock" wherever a mouse or trackpad is at hand (a PC, a touch-screen laptop, an iPad with a
+    // trackpad), "Tap to unlock" on a touch-only phone or tablet (owner 2026-12-06: "should be click to unlock if
+    // it's on pc or using mouse"). The primary pointer alone said "Tap" on a touch-screen laptop. Re-drawn when
+    // a mouse is plugged in or out (mouseQuery change, in start()).
+    var mouseQuery = window.matchMedia ? window.matchMedia('(any-pointer: fine)') : null;
     function action() {
-        var touch = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
-        return touch ? 'Tap to unlock' : 'Click to unlock';
+        return !mouseQuery || mouseQuery.matches ? 'Click to unlock' : 'Tap to unlock';
     }
 
     var measureCtx = null;
@@ -854,6 +858,11 @@
         map.addListener('mousemove', onMouseMove);
         map.addListener('mouseout', onMouseOut);
         map.getDiv().addEventListener('pointerdown', notePress, true);
+        if (mouseQuery) {
+            var relabel = function () { variantCache = {}; icons = {}; refresh(); };   // new text, new sizes
+            if (mouseQuery.addEventListener) mouseQuery.addEventListener('change', relabel);
+            else if (mouseQuery.addListener) mouseQuery.addListener(relabel);
+        }
         load();
         setInterval(tick, 700);
     }
