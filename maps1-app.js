@@ -693,7 +693,9 @@
         //       www.mapmagician.in, as LAYER_JSON_BASE does: 245 got a 404 there and drew nothing.
         // 247 = data/region-outlines.json rebuilt after the owner made Pune and PMRDA continuous (2026-12-05:
         //       Saswad + Lonavla town plans -> PMRDA, PMRDA's Khadakwasla sheet -> Pune); new ?v= so it reloads.
-        var APP_VERSION = '247';
+        // 248 = A click / tap anywhere inside a locked region's drawn outline opens its Unlock dialog, as its
+        //       label does (owner 2026-12-06, the iPhone the same); a hand cursor over it on a desktop.
+        var APP_VERSION = '248';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();

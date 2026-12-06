@@ -26,7 +26,11 @@
    outline); one per region, on the part taking the biggest, nearest the middle; but a region covering 15 % or
    more of the view (PMRDA round an owned Pune, or seen from inside) gets small 12 px labels spread over it, on
    a 240 × 200 px staggered grid fixed to the map (wider on a big screen: about eight to a view). A label that would cover another is left out (biggest
-   first). Clicking a label opens that region's Unlock dialog.
+   first). Clicking a label opens that region's Unlock dialog, and so does a click anywhere inside the region's
+   drawn outline (owner 2026-12-06: "make it open on tapping the region polygon so they can just tap inside and
+   pay"; the iPhone does the same), with a pointer cursor over it on a desktop: zoom 14 and out only (where the
+   outline is drawn), not while Measure or an Annotate tool holds the map, not on a click that only closes a
+   selected measurement, and a double click still just zooms (the dialog waits 300 ms for it).
 
    Hidden while Download Map frames (body.dlmap-capturing; the export draws its own canvas from the plan tiles,
    so neither can reach the file), with the plan layer off or old maps shown, before this visitor's purchases
@@ -726,6 +730,73 @@
             '), ' + Math.round(performance.now() - t0) + ' ms');
     }
 
+    // ---- clicking inside a locked region ------------------------------------------------------------------
+    // The locked region whose drawn outline holds this point (even-odd over its rings, as drawn), or null.
+    function regionAt(latLng) {
+        if (!latLng || !ready() || !locked.length || !layer || !layer.getMap()) return null;
+        if (Math.round(map.getZoom()) > MAX_ZOOM) return null;
+        var p = world(latLng.lat(), latLng.lng());
+        for (var i = 0; i < locked.length; i++) {
+            var ol = locked[i].outline;
+            if (disjoint(ol.box, p.x, p.y, p.x, p.y)) continue;
+            var inside = false;
+            for (var r = 0; r < ol.rings.length; r++) {
+                if (disjoint(ol.boxes[r], p.x, p.y, p.x, p.y)) continue;
+                var pts = ol.rings[r], n = pts.length >> 1;
+                for (var a = 0, c = n - 1; a < n; c = a++) {
+                    var xa = pts[2 * a], ya = pts[2 * a + 1], xc = pts[2 * c], yc = pts[2 * c + 1];
+                    if ((ya > p.y) !== (yc > p.y) && p.x < (xc - xa) * (p.y - ya) / (yc - ya) + xa) inside = !inside;
+                }
+            }
+            if (inside) return locked[i];
+        }
+        return null;
+    }
+
+    // A press that begins with a saved measurement selected (or its vertex handle up) is the click that
+    // closes it (maps1-app.js clears it on the same click, before this sees it): no dialog on top.
+    var closing = false;
+    function notePress() {
+        try {
+            closing = (typeof selectedMeasureId !== 'undefined' && selectedMeasureId !== null) ||
+                      (typeof activeVertexHandle !== 'undefined' && !!activeVertexHandle);
+        } catch (e) { closing = false; }
+    }
+
+    var pendingOpen = null;
+    function cancelOpen() { if (pendingOpen) { clearTimeout(pendingOpen); pendingOpen = null; } }
+
+    function onMapClick(e) {
+        cancelOpen();
+        if (!e || !e.latLng || e.placeId || closing || busy()) return;   // a Google place keeps its own card
+        var L = regionAt(e.latLng);
+        if (!L) return;
+        log('click inside ' + L.key);
+        // A double click (zoom) sends a click first: wait for the second one, a zoom or a drag.
+        pendingOpen = setTimeout(function () {
+            pendingOpen = null;
+            if (!busy()) showZoomRestrictionDialog(L.district);
+        }, 300);
+    }
+
+    // Desktop: a pointer (hand) cursor over a locked region says it can be clicked. Left alone while a tool
+    // holds the map (it sets its own crosshair).
+    var handOn = false, hoverAt = null, hoverFrame = 0;
+    function onMouseMove(e) {
+        hoverAt = e && e.latLng;
+        if (hoverFrame) return;
+        hoverFrame = requestAnimationFrame(function () {
+            hoverFrame = 0;
+            if (busy()) { handOn = false; return; }
+            var want = !!regionAt(hoverAt);
+            if (want !== handOn) { handOn = want; map.setOptions({ draggableCursor: want ? 'pointer' : null }); }
+        });
+    }
+    function onMouseOut() {
+        if (handOn && !busy()) map.setOptions({ draggableCursor: null });
+        handOn = false;
+    }
+
     // ---- triggers ----------------------------------------------------------------------------------------
     // The map settling re-places the labels. Things that change without moving the map (purchases arriving
     // or lapsing, sign-in, the plans or region names landing, the plan layer toggled, Download framing,
@@ -776,6 +847,13 @@
             pending = true;
             requestAnimationFrame(function () { pending = false; if (layer && layer.getMap()) layer.draw(); });
         });
+        map.addListener('click', onMapClick);
+        map.addListener('dblclick', cancelOpen);
+        map.addListener('dragstart', cancelOpen);
+        map.addListener('zoom_changed', cancelOpen);
+        map.addListener('mousemove', onMouseMove);
+        map.addListener('mouseout', onMouseOut);
+        map.getDiv().addEventListener('pointerdown', notePress, true);
         load();
         setInterval(tick, 700);
     }
@@ -784,7 +862,8 @@
         refresh: refresh,
         palette: RGB,
         labels: function () { return shownLabels.slice(); },          // for tests and the console
-        locked: function () { return locked.map(function (L) { return L.key; }); }
+        locked: function () { return locked.map(function (L) { return L.key; }); },
+        regionAt: function (lat, lng) { var L = regionAt(new google.maps.LatLng(lat, lng)); return L ? L.key : null; }
     };
     start();
 })();
