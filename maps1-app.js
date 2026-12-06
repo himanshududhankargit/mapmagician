@@ -8310,7 +8310,9 @@
                 var cap = (pid && hasPurchase(pid)) ? 16 : MAX_FREE_ZOOM - 1;
                 zoomBypassActive = true;
                 map.setCenter(centre);
-                map.setZoom(Math.max(3, Math.min(cap, fit)));
+                // Never further out than 10, where the plans still draw (all of PMRDA in a phone browser is
+                // zoom 8: its outline and no plan).
+                map.setZoom(Math.min(cap, Math.max(10, fit)));
                 google.maps.event.addListenerOnce(map, 'idle', function () { zoomBypassActive = false; });
                 updateStatus('Zoomed to ' + name);
                 return true;
