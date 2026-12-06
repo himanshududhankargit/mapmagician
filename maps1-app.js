@@ -702,7 +702,11 @@
         // 251 = live maps (the promotion of 250).
         // 252 = The locked-region labels 10 % bigger in a window 600 px or more both ways (a computer), 20 % on
         //       a phone (owner 2026-12-06: "on pc check my browser its almost good but can be 10% larger").
-        var APP_VERSION = '252';
+        // 253 = live maps (the promotion of 252).
+        // 254 = A region row in the search (PMRDA (Draft), Pune (Updated 05/11/2026)) frames the region on the
+        //       map, zoom 10-13 (16 owned), centred where the plan reads that region (owner 2026-12-06: "they
+        //       show up in search but on click does not move to map"); the places list beside it on a computer.
+        var APP_VERSION = '254';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();
