@@ -695,7 +695,11 @@
         //       Saswad + Lonavla town plans -> PMRDA, PMRDA's Khadakwasla sheet -> Pune); new ?v= so it reloads.
         // 248 = A click / tap anywhere inside a locked region's drawn outline opens its Unlock dialog, as its
         //       label does (owner 2026-12-06, the iPhone the same); a hand cursor over it on a desktop.
-        var APP_VERSION = '248';
+        // 249 = live maps (the promotion of 245-248).
+        // 250 = The labels say "Click to unlock" wherever a mouse or trackpad is at hand (any-pointer: fine: a PC,
+        //       a touch-screen laptop, an iPad with a trackpad), "Tap to unlock" on touch only (owner 2026-12-06);
+        //       re-drawn when a mouse is plugged in or out.
+        var APP_VERSION = '250';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();
