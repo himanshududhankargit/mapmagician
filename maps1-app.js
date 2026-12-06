@@ -699,7 +699,10 @@
         // 250 = The labels say "Click to unlock" wherever a mouse or trackpad is at hand (any-pointer: fine: a PC,
         //       a touch-screen laptop, an iPad with a trackpad), "Tap to unlock" on touch only (owner 2026-12-06);
         //       re-drawn when a mouse is plugged in or out.
-        var APP_VERSION = '250';
+        // 251 = live maps (the promotion of 250).
+        // 252 = The locked-region labels 10 % bigger in a window 600 px or more both ways (a computer), 20 % on
+        //       a phone (owner 2026-12-06: "on pc check my browser its almost good but can be 10% larger").
+        var APP_VERSION = '252';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();
