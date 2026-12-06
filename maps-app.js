@@ -705,7 +705,11 @@
         //       frames the region on the map, zoom 10-13 (16 owned), centred where the plan reads that region
         //       (owner 2026-12-06: "they show up in search but on click does not move to map"; "yes publish to
         //       web and testflight").
-        var APP_VERSION = '255';
+        // 257 = Promotion of staging 256: Pune airport height zones (PMRDA's colour-coded zoning map round
+        //       Lohgaon and NDA) as coloured lines with CalCall's labels, part of the Village Boundary layer
+        //       and printed on Download Map (maps-zones.js; owner 2026-12-06: "funnel zone should be on all 3
+        //       platforms"; tested on staging: "Push to maps main of Web").
+        var APP_VERSION = '257';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();
@@ -2093,6 +2097,17 @@
 
         // Outlines + labels on locked regions (maps-locks.js, see APP_VERSION 245 / 249). Loaded once the plans
         // are in; it watches the map and the purchase state itself. A failed load only costs the signs.
+        // maps-zones.js: Pune airport height zones, part of the Village Boundary layer; it watches the view
+        // and fetches its 10 KB file only near Pune at zoom 10+.
+        var _zonesLoading = false;
+        function _loadZones() {
+            if (_zonesLoading || window.mmZones || isEmbedMode || isDemoMode) return;
+            _zonesLoading = true;
+            var sc = document.createElement('script');
+            sc.src = 'maps-zones.js?v=' + APP_VERSION;
+            sc.onerror = function () { _zonesLoading = false; };
+            document.head.appendChild(sc);
+        }
         var _locksLoading = false;
         function _loadLocks() {
             if (_locksLoading || window.mmLocks || isEmbedMode || isDemoMode) return;
@@ -11527,6 +11542,7 @@
                 _reportDpReady(true);
                 loadTilesBasedOnViewport();
                 _loadLocks();
+                _loadZones();
                 // Hand over double-buffered: the real dp overlays were just pushed
                 // above, so drop the staged ones on the NEXT frame. Tearing down first
                 // would blink the region out and back in.
@@ -14307,6 +14323,10 @@
                 try {
                     _dlmapDrawVillageBoundaries(ctx, rect, geo, { dx: dx, dy: dy, scale: scale });
                 } catch (e) { console.error('village boundary draw failed:', e); }
+                // The airport zones belong to the boundary layer: same switch, drawn right after it.
+                try {
+                    if (window.mmZones) window.mmZones.drawOnSheet(ctx, rect, geo, { dx: dx, dy: dy, scale: scale });
+                } catch (e) { console.error('airport zones draw failed:', e); }
                 // Saved measurements over the boundaries, under the annotations.
                 try {
                     _dlmapDrawMeasurements(ctx, rect, geo, { dx: dx, dy: dy, scale: scale });
