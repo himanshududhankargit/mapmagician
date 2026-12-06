@@ -882,7 +882,20 @@
         palette: RGB,
         labels: function () { return shownLabels.slice(); },          // for tests and the console
         locked: function () { return locked.map(function (L) { return L.key; }); },
-        regionAt: function (lat, lng) { var L = regionAt(new google.maps.LatLng(lat, lng)); return L ? L.key : null; }
+        regionAt: function (lat, lng) { var L = regionAt(new google.maps.LatLng(lat, lng)); return L ? L.key : null; },
+        // The box round a region's main piece (its biggest outline ring), { south, west, north, east }, or
+        // null: a region row in the search frames the region with it (maps1-app.js frameRegion). The main
+        // piece, not every piece: "Pune (Updated …)" also holds Baramati and Indapur, and the box round
+        // all three is mostly land outside the plan.
+        bounds: function (key) {
+            var o = outlines && outlines[key];
+            if (!o || !o.boxes.length) return null;
+            var b = o.boxes.reduce(function (best, x) {
+                return (x.x1 - x.x0) * (x.y1 - x.y0) > (best.x1 - best.x0) * (best.y1 - best.y0) ? x : best;
+            });
+            var sw = latLngOf(b.x0, b.y1), ne = latLngOf(b.x1, b.y0);
+            return { south: sw.lat(), west: sw.lng(), north: ne.lat(), east: ne.lng() };
+        }
     };
     start();
 })();

@@ -8264,6 +8264,58 @@
                 updateStatus('Zoomed to ' + name);
             }
 
+            // A region row in the search ("PMRDA (Draft)", "Pune (Updated 05/11/2026)") frames the region: the
+            // box round its outline's main piece (maps1-locks.js), else round its places. Owner 2026-12-06:
+            // "they show up in search but on click does not move to map". The map's centre stays on the
+            // region (the status and the Unlock button read the plan under the centre): when the middle of
+            // the box is another plan (PMRDA's is Pune city), it moves to the region's place nearest to it.
+            // A region not owned stops below MAX_FREE_ZOOM, so the pick never opens the paywall; one point
+            // opens like a place. sidePad: room kept free on both sides for the places panel. False when
+            // there is nothing to frame.
+            function frameRegion(item, sidePad) {
+                var pid = item.productPurchaseID || '';
+                var name = item.district || item.state || '';
+                var places = parseVillagesJSON(item.villagesJSON);
+                var b = (pid && window.mmLocks && mmLocks.bounds) ? mmLocks.bounds(pid) : null;
+                if (!b) {
+                    if (!places.length) return false;
+                    b = { south: 90, west: 180, north: -90, east: -180 };
+                    places.forEach(function (p) {
+                        b.south = Math.min(b.south, p.lat); b.north = Math.max(b.north, p.lat);
+                        b.west = Math.min(b.west, p.lng); b.east = Math.max(b.east, p.lng);
+                    });
+                }
+                var centre = { lat: (b.south + b.north) / 2, lng: (b.west + b.east) / 2 };
+                if (b.north - b.south < 0.002 && b.east - b.west < 0.002) {
+                    goToLocation(centre.lat, centre.lng, name, pid);
+                    return true;
+                }
+                var inRegion = function (p) {
+                    var hit = findDpEntryAtPoint(p);
+                    return !!hit && hit.district.productPurchaseID === pid;
+                };
+                if (pid && dpLayerData && dpLayerData.length && !inRegion(centre)) {
+                    var near = places.slice().sort(function (p, q) {
+                        return Math.hypot(p.lat - centre.lat, p.lng - centre.lng) - Math.hypot(q.lat - centre.lat, q.lng - centre.lng);
+                    }).filter(inRegion)[0];
+                    if (near) centre = { lat: near.lat, lng: near.lng };
+                }
+                // The deepest whole zoom that shows the box, Web Mercator: 256 px per world at zoom 0.
+                var y = function (lat) { var t = Math.sin(lat * Math.PI / 180); return 0.5 - Math.log((1 + t) / (1 - t)) / (4 * Math.PI); };
+                var div = map.getDiv();
+                var w = Math.max(100, div.clientWidth - 2 * (40 + (sidePad || 0)));
+                var h = Math.max(100, div.clientHeight - 220);       // the top bar and chips, the bottom bar
+                var dx = (b.east - b.west) / 360 * 256, dy = (y(b.south) - y(b.north)) * 256;
+                var fit = Math.floor(Math.log2(Math.min(w / dx, h / dy)));
+                var cap = (pid && hasPurchase(pid)) ? 16 : MAX_FREE_ZOOM - 1;
+                zoomBypassActive = true;
+                map.setCenter(centre);
+                map.setZoom(Math.max(3, Math.min(cap, fit)));
+                google.maps.event.addListenerOnce(map, 'idle', function () { zoomBypassActive = false; });
+                updateStatus('Zoomed to ' + name);
+                return true;
+            }
+
             // Expose to other outer-scope closures (e.g. renderSettingsPurchases
             // inside initUIEvents) that need to parse village JSON and pan the
             // map. Both functions are nested inside initSidebar() so they'd
@@ -8736,8 +8788,14 @@
                                 }
                             } else if (r.item) {
                                 if (r.type === 'district' && r.item.villagesJSON) {
-                                    showVillages(r.item.district || r.item.state, r.item.villagesJSON, null, r.item.productPurchaseID);
-                                    openSidebar();
+                                    // The map frames the region; on a computer its places list opens beside it
+                                    // (on a phone the panel would cover the region just framed).
+                                    const wide = window.innerWidth >= 700;
+                                    const framed = frameRegion(r.item, wide ? 320 : 0);
+                                    if (wide || !framed) {
+                                        showVillages(r.item.district || r.item.state, r.item.villagesJSON, null, r.item.productPurchaseID);
+                                        openSidebar();
+                                    }
                                 } else {
                                     openState(r.item.state);
                                 }
