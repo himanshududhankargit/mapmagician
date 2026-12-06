@@ -687,7 +687,15 @@
         //       maps-annotations.js with busyTool() (copied from maps1-annotations.js).
         //       Checked on staging 243 in Chrome: full sheet carries pins, road, region, text
         //       and both measurements; the refusal fires for text, road and measuring.
-        var APP_VERSION = '244';
+        // 249 = PROMOTION of staging 245-248 to live: locked regions get a smooth outline in their colour
+        //       (faint hatch, touching regions contrasting) up to zoom 14 and a quiet "Click to unlock"
+        //       label wholly inside; a click on the label or anywhere inside the outline opens the
+        //       region's Unlock dialog (hand cursor on a desktop). maps-locks.js = maps1-locks.js, loaded
+        //       by _loadLocks once the plans are in; outlines from data/region-outlines.json (from
+        //       www.mapmagician.in on dpplans.com). With it the paywall fixes found on staging: Cancel no
+        //       longer zooms out after a no-data dialog was seen, and closing it over an owned centre
+        //       stays put. Owner tested 248 on staging (2026-12-06).
+        var APP_VERSION = '249';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();
@@ -2071,6 +2079,18 @@
                 document.head.appendChild(sc);
             });
             return _supportLoading;
+        }
+
+        // Outlines + labels on locked regions (maps-locks.js, see APP_VERSION 245 / 249). Loaded once the plans
+        // are in; it watches the map and the purchase state itself. A failed load only costs the signs.
+        var _locksLoading = false;
+        function _loadLocks() {
+            if (_locksLoading || window.mmLocks || isEmbedMode || isDemoMode) return;
+            _locksLoading = true;
+            var sc = document.createElement('script');
+            sc.src = 'maps-locks.js?v=' + APP_VERSION;
+            sc.onerror = function () { _locksLoading = false; };
+            document.head.appendChild(sc);
         }
 
         // Every support entry point still calls this, unchanged, from four places.
@@ -3980,6 +4000,11 @@
         // map can sit at zoom 7, and "back to 13" would zoom INTO wherever it was.
         function paywallZoomBack(withBypass) {
             if (!map || map.getZoom() < MAX_FREE_ZOOM) return;
+            // A lock label (maps-locks.js, 245) opens this dialog for ANY locked region in view, also
+            // while the centre is on a region this visitor owns (or a free sheet) at zoom 15+: closing
+            // it must not drop them out of their own plan. Only a locked centre steps back.
+            var c = map.getCenter(), hit = c ? findDpEntryAtPoint({ lat: c.lat(), lng: c.lng() }) : null;
+            if (hit && (!hit.entry.productPurchaseID || hasPurchase(hit.district.productPurchaseID))) return;
             if (withBypass) {
                 zoomBypassActive = true;
                 google.maps.event.addListenerOnce(map, 'idle', () => { zoomBypassActive = false; });
@@ -4141,6 +4166,14 @@
                 showPlanConfirm({ kind: subRecoverable ? 'renew' : 'sub', regionName: district.districtName, onConfirm: subscribeNow });
             });
 
+            // A clean Cancel first: showNoDataDialog ADDS a click listener to this button (zoom back to
+            // 13) that nothing removed, so once that dialog had been seen every later paywall Cancel also
+            // zoomed out, even over a region the visitor owns (found with the lock signs, 245, which open
+            // this dialog at any zoom). Its Browse button goes too.
+            var staleCancel = document.getElementById('zoom-restrict-cancel');
+            staleCancel.parentNode.replaceChild(staleCancel.cloneNode(true), staleCancel);
+            var staleBrowse = document.getElementById('nodata-browse-btn');
+            if (staleBrowse) staleBrowse.remove();
             document.getElementById('zoom-restrict-cancel').onclick = () => {
                 overlay.classList.remove('open');
                 enableMapInteraction();
@@ -11423,6 +11456,7 @@
                 dpDataLoaded = true;
                 _reportDpReady(true);
                 loadTilesBasedOnViewport();
+                _loadLocks();
                 // Hand over double-buffered: the real dp overlays were just pushed
                 // above, so drop the staged ones on the NEXT frame. Tearing down first
                 // would blink the region out and back in.
