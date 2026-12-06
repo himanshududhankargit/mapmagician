@@ -698,7 +698,10 @@
         // 251 = Promotion of staging 250: the locked-region labels say "Click to unlock" wherever a mouse or
         //       trackpad is at hand (any-pointer: fine), "Tap to unlock" on touch only, re-drawn when a mouse is
         //       plugged in or out (owner 2026-12-06: "Make changes to all 3 ... apple android and Web").
-        var APP_VERSION = '251';
+        // 253 = Promotion of staging 252: the locked-region labels 10 % bigger in a window 600 px or more both
+        //       ways (a computer), 20 % on a phone (owner 2026-12-06: "on pc check my browser its almost good
+        //       but can be 10% larger"; "publish the to website to mains").
+        var APP_VERSION = '253';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();

@@ -65,6 +65,13 @@
     var markers = [];
     var icons = {};
     var variantCache = {};
+    // How much bigger than SIZES the labels are drawn (owner 2026-12-06: "on pc check my browser its almost
+    // good but can be 10% larger"; "about 20% larger on small screen"): 1.1 in a window 600 px or more both
+    // ways (a computer, a tablet), 1.2 on a phone. Every size grows, the spread labels' 12 and their grid with
+    // them, so the name stays above "Click / Tap to unlock" and a label that has to fit a small region still
+    // shrinks to fit. The iPhone and Android apps: 1.5 on a big screen, 1.2 on a phone.
+    var labelScale = 1.2;
+    function sizeFactor(w, h) { return Math.min(w, h) >= 600 ? 1.1 : 1.2; }
     var generation = 0, lastSig = '', clickable = true;
     var shownLabels = [];                // what refresh() last put up: { key, x, y, size, angle } (container px)
 
@@ -348,6 +355,7 @@
         if (variantCache[name]) return variantCache[name];
         var L = layout(name);
         var list = SIZES.map(function (s) {
+            s *= labelScale;
             var k = s / REF, h = halo(s);
             return { size: s, width: Math.ceil(Math.max(L.w1, L.w2) * k + 2 * h),
                      height: Math.ceil((1.2 * REF + 1.2 * L.s2) * k + 2 * h) };
@@ -420,7 +428,7 @@
             cc.comps.forEach(function (c) { covered += c.cells.length; });
             covered *= cell * cell;
             var vi = -1;
-            for (var i = 0; i < region.variants.length; i++) if (region.variants[i].size <= SPREAD_SIZE) { vi = i; break; }
+            for (var i = 0; i < region.variants.length; i++) if (region.variants[i].size <= SPREAD_SIZE * labelScale + 0.01) { vi = i; break; }
             if (covered >= SPREAD_SHARE * area.w * area.h && vi >= 0) {
                 var spread = spreadOut(region, vi, sub, cell, gw, gh, cc.labels, depth, anchor, area);
                 log('spread ' + region.key + ' covers ' + Math.round(covered / (area.w * area.h) * 100) + ' % of the view, ' + spread.length + ' labels');
@@ -464,7 +472,7 @@
     function spreadOut(region, vi, sub, cell, gw, gh, labels, depth, anchor, area) {
         var v = region.variants[vi];
         var grow = Math.max(1, Math.sqrt(area.w * area.h / (SPREAD_MAX * SPREAD_DX * SPREAD_DY)));
-        var DX = SPREAD_DX * grow, DY = SPREAD_DY * grow;
+        var DX = SPREAD_DX * grow * labelScale, DY = SPREAD_DY * grow * labelScale;
         var w = v.width + 2 * margin(v.size), h = v.height + 2 * margin(v.size);
         var angles = [-30, -22, -38, 30, 22, 38].map(function (d) { return d * Math.PI / 180; });
         var out = [];
@@ -681,6 +689,8 @@
         var div = map.getDiv(), W = div.clientWidth, H = div.clientHeight;
         var area = { x: INSET.left, y: INSET.top, w: W - INSET.left - INSET.right, h: H - INSET.top - INSET.bottom };
         if (area.w < 60 || area.h < 60) { clearMarkers(); return; }
+        var factor = sizeFactor(W, H);
+        if (factor !== labelScale) { labelScale = factor; variantCache = {}; icons = {}; }   // new sizes
         var t0 = performance.now();
         var z = map.getZoom(), scale = 256 * Math.pow(2, z);
         var tl = proj.fromContainerPixelToLatLng(new google.maps.Point(0, 0));
