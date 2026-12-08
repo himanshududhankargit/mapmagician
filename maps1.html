@@ -1409,6 +1409,18 @@
             #pd-app-hints-scroll .pd-app-icon { width:32px; height:32px; }
             #pd-app-hints-scroll .pd-play-btn { grid-column:2; justify-self:start; }
         }
+        /* 260: separate-purchase note + the iPhone / Android app cards, all visible at once (no
+           carousel: when nothing overflows, initAppHintCarousel draws no dots and never cycles). */
+        .pd-app-note { display:flex; align-items:flex-start; gap:8px; margin:0 0 10px; padding:9px 12px; background:#FFF7E3; border:1px solid #F3DC9C; border-radius:12px; font-size:12px; line-height:1.45; color:#6B4E00; text-align:left; }
+        .pd-app-note svg { flex-shrink:0; margin-top:1px; color:#B7791F; }
+        .pd-app-note strong { color:#5A3E00; font-weight:700; }
+        .pd-app-note-link { background:none; border:0; padding:0; margin:0; font:inherit; font-weight:700; color:#1F6FF2; text-decoration:underline; cursor:pointer; white-space:nowrap; }
+        .pd-app-pair { flex-wrap:wrap; overflow:visible; scroll-snap-type:none; }
+        .pd-app-pair .pd-mobile-hint { flex:1 1 100%; }
+        @media (min-width:521px) { .pd-app-pair .pd-mobile-hint { flex:1 1 calc(50% - 5px); } }
+        .pd-appstore-btn { color:#1D1D1F; border-color:#D2D2D7; }
+        .pd-appstore-btn:hover { background:#F5F5F7; }
+        #zoom-restrict-overlay.pd-video-mode .pd-app-note { display:none !important; }
         /* 229: on a phone (or any short screen) the WHOLE price dialog scrolls and only the
            Try Demo / Not now row stays pinned. Before, the header, that row and the app-store
            footer were all pinned: on live 228 they took 58% of a 390x664 iPhone and 73% of a
@@ -2543,6 +2555,10 @@
         </div>
         <div class="layer-section">
             <div class="layer-section-title">Get the App</div>
+            <a href="https://apps.apple.com/in/app/development-plans-gis/id6841358331" target="_blank" rel="noopener" data-ios-app style="display:flex;align-items:center;gap:10px;width:100%;padding:12px;border:1px solid #dadce0;border-radius:8px;background:#fff;text-decoration:none;font-size:14px;color:#333;font-family:inherit;text-align:left;margin-bottom:8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#111" aria-hidden="true" style="flex-shrink:0;"><path d="M16.37 12.62c-.02-2.24 1.83-3.32 1.91-3.37-1.04-1.52-2.66-1.73-3.24-1.75-1.38-.14-2.69.81-3.39.81-.7 0-1.78-.79-2.92-.77-1.5.02-2.89.87-3.66 2.22-1.56 2.71-.4 6.72 1.12 8.92.74 1.08 1.63 2.29 2.79 2.25 1.12-.05 1.54-.72 2.89-.72 1.35 0 1.73.72 2.91.7 1.2-.02 1.97-1.1 2.7-2.18.85-1.25 1.2-2.46 1.22-2.52-.03-.01-2.34-.9-2.33-3.59zM14.15 6.05c.62-.75 1.03-1.78.92-2.82-.89.04-1.96.59-2.6 1.34-.57.66-1.07 1.71-.94 2.73.99.08 2-.5 2.62-1.25z"/></svg>
+                iPhone &amp; iPad &mdash; App Store
+            </a>
             <a href="https://play.google.com/store/apps/details?id=com.himanshu.gis&hl=en_IN" target="_blank" rel="noopener" data-android-app style="display:flex;align-items:center;gap:10px;width:100%;padding:12px;border:1px solid #dadce0;border-radius:8px;background:#fff;text-decoration:none;font-size:14px;color:#333;font-family:inherit;text-align:left;">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="#1B5E20" style="flex-shrink:0;"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.2l2.807 1.626a1 1 0 010 1.734l-2.808 1.626L15.206 12l2.492-2.493zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
                 Android &mdash; Google Play
@@ -2720,7 +2736,7 @@
             </div>
             <h3>Sign in required</h3>
             <p id="auth-dialog-desc">Sign in with your Google account to complete the purchase.</p>
-            <div id="auth-dialog-weblabel" style="display:none;background:#fff8e1;padding:10px 12px;border-radius:8px;border-left:3px solid #f9a825;margin:-12px 0 20px;font-size:12.5px;line-height:1.45;color:#5d4037;text-align:left;">&#9888;&#65039; <strong>Web access only.</strong> Does <strong>NOT</strong> activate access on Android. Website and Android are separate platforms and require separate purchases.</div>
+            <div id="auth-dialog-weblabel" style="display:none;background:#fff8e1;padding:10px 12px;border-radius:8px;border-left:3px solid #f9a825;margin:-12px 0 20px;font-size:12.5px;line-height:1.45;color:#5d4037;text-align:left;">&#9888;&#65039; <strong>Web access only.</strong> Does <strong>NOT</strong> activate access in the iPhone or Android app. The website and each app are separate platforms and require separate purchases.</div>
             <p style="margin:-16px 0 24px;font-size:12px;color:#80868b;line-height:1.5;">We only use your Google account for secure sign-in and purchase sync. We do not send promotional messages, access your emails, or share your data.</p>
             <button class="auth-dialog-btn" id="auth-dialog-signin">
                 <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#34A853" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59A14.5 14.5 0 019.5 24c0-1.59.28-3.14.76-4.59l-7.98-6.19A23.99 23.99 0 000 24c0 3.77.87 7.35 2.56 10.78l7.97-6.19z"/><path fill="#EA4335" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
@@ -2805,6 +2821,15 @@
                     <div style="font-size:12px;color:#666;margin-top:1px;">Native Windows desktop app</div>
                 </div>
             </a>
+            <a href="https://apps.apple.com/in/app/development-plans-gis/id6841358331" target="_blank" rel="noopener" data-ios-app style="display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid #D2D2D7;border-radius:12px;background:#FAFAFC;text-decoration:none;color:#333;margin-bottom:10px;transition:background 0.15s;">
+                <div style="width:40px;height:40px;border-radius:10px;background:#1D1D1F;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.37 12.62c-.02-2.24 1.83-3.32 1.91-3.37-1.04-1.52-2.66-1.73-3.24-1.75-1.38-.14-2.69.81-3.39.81-.7 0-1.78-.79-2.92-.77-1.5.02-2.89.87-3.66 2.22-1.56 2.71-.4 6.72 1.12 8.92.74 1.08 1.63 2.29 2.79 2.25 1.12-.05 1.54-.72 2.89-.72 1.35 0 1.73.72 2.91.7 1.2-.02 1.97-1.1 2.7-2.18.85-1.25 1.2-2.46 1.22-2.52-.03-.01-2.34-.9-2.33-3.59zM14.15 6.05c.62-.75 1.03-1.78.92-2.82-.89.04-1.96.59-2.6 1.34-.57.66-1.07 1.71-.94 2.73.99.08 2-.5 2.62-1.25z"/></svg>
+                </div>
+                <div style="min-width:0;">
+                    <div style="font-weight:700;font-size:14px;color:#1D1D1F;">App Store</div>
+                    <div style="font-size:12px;color:#666;margin-top:1px;">iPhone &amp; iPad app</div>
+                </div>
+            </a>
             <a href="https://play.google.com/store/apps/details?id=com.himanshu.gis&hl=en_IN" target="_blank" rel="noopener" data-android-app style="display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid #C8E6C9;border-radius:12px;background:#F8FFF8;text-decoration:none;color:#333;margin-bottom:10px;transition:background 0.15s;">
                 <div style="width:40px;height:40px;border-radius:10px;background:#1B5E20;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.2l2.807 1.626a1 1 0 010 1.734l-2.808 1.626L15.206 12l2.492-2.493zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
@@ -2854,7 +2879,7 @@
             <div class="pd-body" style="padding:16px 16px 4px;">
                 <div id="zoom-restrict-info" style="background:#fff8e1;padding:12px 14px;border-radius:8px;border-left:3px solid #f9a825;margin:0 0 14px 0;font-size:13px;line-height:1.5;color:#5d4037;">
                     <span id="zoom-restrict-desc">Access high-resolution development plan maps directly in your browser.</span>
-                    <span id="zoom-restrict-weblabel" style="display:block;margin-top:8px;">&#9888;&#65039; <strong>Web access only.</strong> Does <strong>NOT</strong> activate access on Android. Website and Android are separate platforms and require separate purchases.</span>
+                    <span id="zoom-restrict-weblabel" style="display:block;margin-top:8px;">&#9888;&#65039; <strong>Web access only.</strong> Does <strong>NOT</strong> activate access in the iPhone or Android app. The website and each app are separate platforms and require separate purchases.</span>
                 </div>
                 <!-- Plan cards with navigation -->
                 <div class="pd-carousel-wrap" id="pd-plan-tabs">
@@ -2918,7 +2943,7 @@
                             <div class="pdr-covers-label">What this pass covers</div>
                             <ul>
                                 <li class="pdr-ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Website access for <strong id="pd-review-region-2"></strong></span></li>
-                                <li class="pdr-no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Android app &mdash; separate purchase</span></li>
+                                <li class="pdr-no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>iPhone &amp; Android apps &mdash; separate purchases</span></li>
                                 <li class="pdr-no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Other regions &mdash; each needs its own pass</span></li>
                             </ul>
                         </div>
@@ -2948,18 +2973,28 @@
             </div>
             <!-- Footer: mobile hint + support -->
             <div class="pd-footer">
-                <div class="pd-app-hints-row" id="pd-app-hints-scroll">
-                    <div class="pd-mobile-hint pd-hint-web">
-                        <span class="pd-app-icon pd-web-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00796B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
+                <!-- 260 (owner 2026-12-08: "NOW THAT WE HAVE THE IPHONE APP we can link it here ... The warning that
+                     website works on phone and iPhone is separately chargeable so be there"): the separate-purchase
+                     note, then the iPhone and Android apps side by side (Windows on computers only). -->
+                <div class="pd-app-note">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                    <span><strong>The iPhone and Android apps are separate purchases.</strong> What you buy here works on this website only &mdash; on a computer or in your phone&rsquo;s browser, with the same login. <button class="pd-app-note-link" type="button" data-mweb-open>See how</button></span>
+                </div>
+                <div class="pd-app-hints-row pd-app-pair" id="pd-app-hints-scroll">
+                    <div class="pd-mobile-hint pd-hint-ios">
+                        <picture><source srcset="AssetsGIS/image-1.webp" type="image/webp"><img class="pd-app-icon" src="AssetsGIS/image-1.png" alt="MapMagician app icon" width="36" height="36" loading="lazy" decoding="async"></picture>
                         <div class="pd-mobile-hint-text">
-                            <strong>Phone or iPhone?</strong>Use it in your phone&rsquo;s browser or install it as a web app &mdash; same login.
+                            <strong>iPhone app</strong>For iPhone &amp; iPad, with its own purchase.
                         </div>
-                        <button class="pd-play-btn pd-web-btn" type="button" data-mweb-open>See how</button>
+                        <a class="pd-play-btn pd-appstore-btn" href="https://apps.apple.com/in/app/development-plans-gis/id6841358331" target="_blank" rel="noopener" data-ios-app>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M16.37 12.62c-.02-2.24 1.83-3.32 1.91-3.37-1.04-1.52-2.66-1.73-3.24-1.75-1.38-.14-2.69.81-3.39.81-.7 0-1.78-.79-2.92-.77-1.5.02-2.89.87-3.66 2.22-1.56 2.71-.4 6.72 1.12 8.92.74 1.08 1.63 2.29 2.79 2.25 1.12-.05 1.54-.72 2.89-.72 1.35 0 1.73.72 2.91.7 1.2-.02 1.97-1.1 2.7-2.18.85-1.25 1.2-2.46 1.22-2.52-.03-.01-2.34-.9-2.33-3.59zM14.15 6.05c.62-.75 1.03-1.78.92-2.82-.89.04-1.96.59-2.6 1.34-.57.66-1.07 1.71-.94 2.73.99.08 2-.5 2.62-1.25z"/></svg>
+                            App Store
+                        </a>
                     </div>
                     <div class="pd-mobile-hint pd-hint-android">
                         <picture><source srcset="AssetsGIS/image-1.webp" type="image/webp"><img class="pd-app-icon" src="AssetsGIS/image-1.png" alt="MapMagician app icon" width="36" height="36" loading="lazy" decoding="async"></picture>
                         <div class="pd-mobile-hint-text">
-                            <strong>Prefer the Android app?</strong>A separate app with its own purchase.
+                            <strong>Android app</strong>For Android phones, with its own purchase.
                         </div>
                         <a class="pd-play-btn" href="https://play.google.com/store/apps/details?id=com.himanshu.gis&hl=en_IN" target="_blank" rel="noopener" data-android-app>
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="#1B5E20"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.2l2.807 1.626a1 1 0 010 1.734l-2.808 1.626L15.206 12l2.492-2.493zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
@@ -3094,7 +3129,7 @@
             <div style="padding:20px;">
                 <div style="background:#fff8e1;padding:12px 14px;border-radius:8px;border-left:3px solid #f9a825;margin:0 0 16px 0;font-size:13px;line-height:1.5;color:#5d4037;text-align:left;">
                     <span id="village-purchase-desc"></span>
-                    <span style="display:block;margin-top:8px;">&#9888;&#65039; <strong>Web access only.</strong> Does <strong>NOT</strong> activate access on Android. Website and Android are separate platforms and require separate purchases.</span>
+                    <span style="display:block;margin-top:8px;">&#9888;&#65039; <strong>Web access only.</strong> Does <strong>NOT</strong> activate access in the iPhone or Android app. The website and each app are separate platforms and require separate purchases.</span>
                 </div>
                 <div id="village-purchase-price" style="background:#FAFAFA;border:1px solid #E0E0E0;border-radius:12px;padding:16px;text-align:center;margin-bottom:16px;">
                     <span style="font-size:36px;font-weight:800;color:#212121;" id="village-price-amount">&#8377;--</span>
@@ -3105,18 +3140,28 @@
             </div>
             <!-- Footer: Android / Windows app hints (one-at-a-time, auto-cycles like DP dialog) -->
             <div class="pd-footer">
-                <div class="pd-app-hints-row" id="village-app-hints-scroll">
-                    <div class="pd-mobile-hint pd-hint-web">
-                        <span class="pd-app-icon pd-web-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00796B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
+                <!-- 260 (owner 2026-12-08: "NOW THAT WE HAVE THE IPHONE APP we can link it here ... The warning that
+                     website works on phone and iPhone is separately chargeable so be there"): the separate-purchase
+                     note, then the iPhone and Android apps side by side (Windows on computers only). -->
+                <div class="pd-app-note">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                    <span><strong>The iPhone and Android apps are separate purchases.</strong> What you buy here works on this website only &mdash; on a computer or in your phone&rsquo;s browser, with the same login. <button class="pd-app-note-link" type="button" data-mweb-open>See how</button></span>
+                </div>
+                <div class="pd-app-hints-row pd-app-pair" id="village-app-hints-scroll">
+                    <div class="pd-mobile-hint pd-hint-ios">
+                        <picture><source srcset="AssetsGIS/image-1.webp" type="image/webp"><img class="pd-app-icon" src="AssetsGIS/image-1.png" alt="MapMagician app icon" width="36" height="36" loading="lazy" decoding="async"></picture>
                         <div class="pd-mobile-hint-text">
-                            <strong>Phone or iPhone?</strong>Use it in your phone&rsquo;s browser or install it as a web app &mdash; same login.
+                            <strong>iPhone app</strong>For iPhone &amp; iPad, with its own purchase.
                         </div>
-                        <button class="pd-play-btn pd-web-btn" type="button" data-mweb-open>See how</button>
+                        <a class="pd-play-btn pd-appstore-btn" href="https://apps.apple.com/in/app/development-plans-gis/id6841358331" target="_blank" rel="noopener" data-ios-app>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M16.37 12.62c-.02-2.24 1.83-3.32 1.91-3.37-1.04-1.52-2.66-1.73-3.24-1.75-1.38-.14-2.69.81-3.39.81-.7 0-1.78-.79-2.92-.77-1.5.02-2.89.87-3.66 2.22-1.56 2.71-.4 6.72 1.12 8.92.74 1.08 1.63 2.29 2.79 2.25 1.12-.05 1.54-.72 2.89-.72 1.35 0 1.73.72 2.91.7 1.2-.02 1.97-1.1 2.7-2.18.85-1.25 1.2-2.46 1.22-2.52-.03-.01-2.34-.9-2.33-3.59zM14.15 6.05c.62-.75 1.03-1.78.92-2.82-.89.04-1.96.59-2.6 1.34-.57.66-1.07 1.71-.94 2.73.99.08 2-.5 2.62-1.25z"/></svg>
+                            App Store
+                        </a>
                     </div>
                     <div class="pd-mobile-hint pd-hint-android">
                         <picture><source srcset="AssetsGIS/image-1.webp" type="image/webp"><img class="pd-app-icon" src="AssetsGIS/image-1.png" alt="MapMagician app icon" width="36" height="36" loading="lazy" decoding="async"></picture>
                         <div class="pd-mobile-hint-text">
-                            <strong>Prefer the Android app?</strong>A separate app with its own purchase.
+                            <strong>Android app</strong>For Android phones, with its own purchase.
                         </div>
                         <a class="pd-play-btn" href="https://play.google.com/store/apps/details?id=com.himanshu.gis&hl=en_IN" target="_blank" rel="noopener" data-android-app>
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="#1B5E20"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.2l2.807 1.626a1 1 0 010 1.734l-2.808 1.626L15.206 12l2.492-2.493zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
@@ -3823,7 +3868,7 @@
     <!-- Main app logic — extracted to external file so the browser parses but does not
          block on it during initial document parse. defer ensures it executes in document
          order after the inline Firebase init above and before DOMContentLoaded. -->
-    <script src="maps1-app.js?v=259" defer></script>
+    <script src="maps1-app.js?v=260" defer></script>
 
     <!-- Custom right-click menu for the map (replaces native context menu) -->
     <div class="map-ctx-menu" id="map-ctx-menu">

@@ -720,7 +720,10 @@
         //       maps1-annotations.js tags it .ann-chooser + data-tool); Settings DP links no longer drawn as
         //       cards; region-mismatch / base-plan / village dialogs on the new head (blue icon tile, blue
         //       pill); confirm step's button blue; region chips one line; side-panel shadow only while open.
-        var APP_VERSION = '259';
+        // 260 = iPhone app linked (App Store): Unlock + village footers show a separate-purchase note and
+        //       the iPhone / Android app cards together; "Web access only" warnings name the iPhone app;
+        //       App Store rows in Settings > Get the App and the Install dialog.
+        var APP_VERSION = '260';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();
