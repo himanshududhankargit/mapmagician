@@ -578,9 +578,6 @@
         // 196 = The "Watch tutorial" pill now TOGGLES: while the video shows it turns
         //       green and reads "View plans". The separate "Back to plans" link above
         //       the player is gone - one control, in the pinned row that never scrolls.
-        // 197 = PROMOTION of 195-196 to live: video tutorial (youtu.be/y02IQpR2GLo) in the
-        //       unlock dialog ("Watch tutorial" pill toggling to "View plans") and in
-        //       Settings -> Support ("Video tutorial" pop-up).
         // 198 = District bounds index (districtBboxes) now loads from the CDN file
         //       data/database/d5.bin via getCachedOrFetchLayer, versioned by layer_bbox,
         //       instead of reading the RTDB node on every visit without a warm cache.
@@ -588,18 +585,10 @@
         // 199 = 198 fix: getCachedOrFetchLayer resolves null on a failed fetch instead of
         //       rejecting, so d5 unavailable now reaches the RTDB fallback (was: empty index
         //       for the whole session). Caught by blocking d5 in Edge before promotion.
-        // 200 = PROMOTION of 198-199 to live: district bounds index loads from the CDN
-        //       file data/database/d5.bin (versioned by layer_bbox) instead of the RTDB
-        //       districtBboxes node, with RTDB kept as the fallback. Checked in Edge on
-        //       staging: cold visit, warm reload, and d5 blocked.
         // 201 = Zoomed-out overview: below zoom 11 the map showed bare satellite with no
         //       sign that plans exist. One merged, blurry z8-10 pyramid of every web plan
         //       (scripts/build-overview-tiles.py, manifest data/coverage/overview.json) now
         //       draws under the plan layers. Manifest fetched only on the first zoom-out.
-        // 202 = PROMOTION of 201 to live: blurry z8-10 overview of every web plan under
-        //       the plan layers, so zooming out below 11 no longer shows bare satellite.
-        //       Checked in Chrome on staging: z10 Pune, z8 state view, z11 handover,
-        //       DP layer toggle.
         // 203 = Download Map: the free re-download ("Get" under Settings -> Downloads)
         //       worked signed out — history is per-browser localStorage and nothing on that
         //       path checked sign-in. Rows now carry the owner's email; the list and
@@ -608,24 +597,16 @@
         //       Pay); signing in from that prompt resumes straight into the viewfinder.
         //       Fix: the Pay button stayed on "Processing…" after the sign-in prompt, a
         //       cancelled checkout or a payment error (busy-off never restored the label).
-        // 204 = PROMOTION of 203 to live: Download Map needs sign-in before the viewfinder,
-        //       Downloads history is per account (Get needs sign-in), and the Pay button no
-        //       longer sticks on "Processing" after sign-in / cancelled checkout.
         // 205 = New tutorial video (Oct 2026), two cuts: a phone held upright gets the 9:16
         //       cut (youtu.be/qbSxuKb0UfE), every other screen the 16:9 cut
         //       (youtu.be/UO_Rqp_J1nw). Replaces y02IQpR2GLo in the unlock dialog's
         //       "Watch tutorial" and Settings -> "Video tutorial" (now "4 min"). The tall
         //       player is capped to the screen height. Pop-up heading follows the domain.
-        // 206 = PROMOTION of 205 to live: new tutorial video, 9:16 on portrait phones and
-        //       16:9 elsewhere. Checked on staging at 1536x864 and 390x844 (Settings pop-up
-        //       and the unlock dialog), iframe removed on close.
         // 207 = Contact Support refuses a message that says nothing (a customer sent "." on
         //       2026-10-15). Needs 10+ letters/digits (any script), 3+ letters, 4+ different
         //       characters; on Send it shows a red note under the box instead of an alert, and
         //       the Send button is never disabled. Same rule enforced by sendSupportRequest.
-        // 208 = PROMOTION of 207 to live: maps-support.js now carries the support-message
-        //       rule and its red note. Checked on staging: "." refused with the note, a real
-        //       message ("please send map") delivered with the email layout unchanged.
+        //       Staged as maps-support.js (the live page keeps maps-support.js).
         // 209 = Confirm the region before paying. A customer wanting Palghar/Vasai-Virar
         //       subscribed to Osmanabad/Dharashiv (2026-10-16) — the region was in the title,
         //       the sign-in prompt and Razorpay, and nobody read it. Subscribe / 7-Day now
@@ -637,79 +618,121 @@
         // 210 = 209 fix: with the footer hidden during the confirm step, the Try Demo / Watch
         //       tutorial / Not now row sat on the dialog's very bottom edge on phones. It now
         //       gets its own bottom padding (and the safe-area inset) and a divider above.
-        // 211 = PROMOTION of 209-210 to live: Subscribe / 7-Day open the region confirm
-        //       step (region card with the name flown in from the header, long names
-        //       fitted, "Confirm & pay" the only checkout button), Regions-list Buy badges
-        //       open the paywall. Owner tested 209 on a phone (dpplans.com/maps1); 210
-        //       fixed the bottom button row sitting on the dialog edge.
-        // 213 = PROMOTION of 212 to live: the Razorpay checkout email is locked to the signed-in
-        //       account (readonly) in all five checkouts. Owner checked it on staging.
-        // 223 = PROMOTION of the 220-222 payment speed-up only (not the rest of staging):
-        //       Razorpay checkout.js preloaded by one shared loadRazorpay(), and the order
-        //       servers woken ({ warmup: true }) when the price dialog opens. Owner tested
-        //       222 on staging: 7-day order 6-7 s -> 0.9 s, subscription -> 1.7 s.
-        // 228 = PROMOTION of 226-227 only (not the rest of staging): when the map is ready
-        //       the splash mascot glides into a slot at the left end of the search bar and
-        //       stays (#mm-badge), so it takes no map space. Decorative: no tap, one-shot
-        //       blink every 7-11 s, hidden in demo mode, reduced motion keeps the old fade.
-        //       Checked on staging 227 at 1280x800, 390x844 and 320x640.
-        // 231 = PROMOTION of 229-230 only (not the rest of staging): every Google Play link first
-        //       opens the "Works on your phone" sheet (the website works in any phone browser with
-        //       the same Google login; the Android app is a separate purchase; real captures of
-        //       the site in a phone frame, QR on a computer, "Install it as a web app" on Android,
-        //       "I still want the Android app" -> Play Store app via intent://). New "Phone or
-        //       iPhone?" hint card; iPhone gets no Android-app card. On a phone the price dialog
-        //       scrolls as a whole with only Try Demo / Not now pinned (Subscribe was hidden on
-        //       360-390px phones). Owner tested 229-230 on dpplans.com/maps1.
-        // 240 = PROMOTION of staging 232-234 (shipped there as 239) + the 2026-10-21 confirm-step
-        //       account note: a customer signed out by another device can find their way back.
-        //       Paywall header: orange "Not signed in · Sign in" pill (or "Signed out · Sign in as
-        //       r••••••@gmail.com") / calm "Signed in as <email>" chip, in place of the region line
-        //       that only repeated the title (+9px, Contact Support still fits). Signed out by
-        //       another device: "Your purchases are safe" with "Use on this phone/computer
-        //       instead" (takes the session back, no popup) or "Stay signed out" (top-bar button
-        //       turns orange). Sign-in runs through login.dpplans.com / login.mapmagician.in, so
-        //       Google says "continue to MapMagician". Confirm step: "Pass will be added to
-        //       <email> · Use a different account". Owner tested on dpplans.com/maps1 (Android).
-        // 242 = PROMOTION of 241 to live: a page load keeps the jar's CloudFront token when it
-        //       was issued to the same user under 2 h ago instead of asking getCloudFrontCookies
-        //       again (expiry unchanged at 3 h); the first purchase fetch re-issues if its
-        //       districts differ. Checked on staging (mapmagician.in + dpplans.com, Chrome):
-        //       reload = no issuance and tiles 200; stale districts, another uid and a
-        //       2.5 h-old jar all re-issue as before.
-        // 244 = PROMOTION of 243 to live: Download Map prints saved Measure Length / Measure
-        //       Area results (line, area, vertex dots, distance and area labels) — they showed
-        //       in the capture box but were never drawn on the sheet (owner report 2026-12-01:
-        //       "pin is appearing in screenshot but not the line or the polygon"). And Download
-        //       Map refuses to open while a road / region / text / measurement is unfinished
+        // 220 = Razorpay checkout.js preloaded (price dialog / alongside createOrder) by one
+        //       shared loadRazorpay(), so the payment window opens without a second wait.
+        // 221 = 220 re-keyed: 220 was pushed twice (APP_VERSION fixed on the 2nd), so
+        //       browsers that pinned the first ?v=220 kept showing 219.
+        // 222 = order servers woken ({ warmup: true }) when the price dialog opens, so the
+        //       3-4 s cold boot of createOrder / createSubscription is over before Pay.
+        // 226 = Splash handoff "Mascot keeps watch". When the map is ready the words and the
+        //       white card fade and the mascot glides from the card into a small white badge
+        //       above the left end of the bottom bar (#mm-badge), where it stays. Decorative:
+        //       no tap, pointer-events:none, z-index 990 so every bar, sheet and dialog covers
+        //       it; hidden in embed/demo, while measuring, while capturing a download and
+        //       under the new-regions sheet. Only the mascot moves (a transform). The badge's
+        //       only motion is a one-shot blink every ~9 s from a timer, never a CSS loop.
+        //       Returning visitors (no splash) get a fade-in. Reduced motion = old fade.
+        // 227 = The mascot lands in the search bar's left end instead of the bottom-left
+        //       corner, so it takes no map space on phones (owner, 2026-10-24). Its slot is
+        //       always laid out, so nothing shifts when it lands; hidden in demo mode.
+        // 229 = "Works on your phone" sheet: every Google Play link first explains that the
+        //       website works in any phone browser with the same Google login and that the
+        //       Android app is a separate purchase (real captures of this site in a phone
+        //       frame, QR on a computer); "I still want the Android app" goes on to the store.
+        //       New "Phone or iPhone?" hint card beside the Android / Windows ones. On a phone
+        //       the price dialog now scrolls as a whole with only Try Demo / Not now pinned
+        //       (the pinned footer had hidden the Subscribe buttons on 360-390px phones).
+        // 230 = The sheet shows on EVERY Google Play tap (229 skipped it after "I still want the
+        //       Android app", which read as "worked once"); on Android that link opens the Play
+        //       Store app via intent:// in the same tab instead of stacking play.google.com tabs.
+        //       "Install it as a web app" button on Android phones (browser install prompt, else
+        //       menu steps). iPhone: no Android-app card or link, no install offer.
+        // 232 = Signed-out customers can find their way back (a buyer signed in on a phone, the
+        //       computer was signed out, and its paywall gave no sign of it: "my purchase is lost").
+        //       Paywall: an orange "Not signed in · Sign in" pill in the header, in place of the
+        //       region line that only repeated the title (+9px, Contact Support still fits). Signed
+        //       out by another device: the dialog says the purchases are safe and offers "Use on this
+        //       computer instead" (takes the session back, no popup); after "Stay signed out" the
+        //       top-bar button turns orange ("Signed out · Sign in"; an orange circle with a dot on a
+        //       phone) and the pill names the account, masked. A deliberate sign-out forgets it.
+        // 233 = Google's sign-in screen names our site: authDomain is login.dpplans.com on
+        //       dpplans.com and login.mapmagician.in on mapmagician.in (maps1.html firebaseConfig),
+        //       not sodium-hour-256110.firebaseapp.com.
+        // 234 = Signed in: the paywall header shows "Signed in as <email>" (a calm chip) in place of
+        //       the repeated region line (owner's idea, 2026-11-15); a tap opens Google's account
+        //       chooser. The pill/chip is one line always, so the header height never changes.
+        // 235-238 = Google account sheet (One Tap over FedCM) instead of the sign-in window, with a
+        //       "Opening Google sign-in…" card and a ?signindebug=1 panel. REMOVED in 239 on the
+        //       owner's call (2026-11-15): unreliable (Google hides the sheet after it is closed and
+        //       doesn't tell the page; the paywall pill kept falling back to a new window).
+        // 239 = Same code as 234: Sign in = the Google sign-in window everywhere (via
+        //       login.dpplans.com / login.mapmagician.in, "continue to MapMagician").
+        // 241 = A page load no longer asks getCloudFrontCookies for a new token when the jar's
+        //       token was issued to this same user under 2 h ago (it still expires 3 h after
+        //       issue, and the 1-min tick still renews it 15 min early). The first purchase
+        //       fetch then re-issues if the token's districts differ from what the user owns.
+        //       Logs 2026-11-24: half of all web issuances repeated one under 2 h old.
+        // 243 = Download Map prints saved Measure Length / Measure Area results (line, area,
+        //       vertex dots, distance and area labels) — they showed in the capture box but
+        //       were never drawn on the sheet (owner report 2026-12-01). And Download Map
+        //       refuses to open while a road / region / text / measurement is unfinished
         //       ("You are still drawing a road — tap Done (or Cancel) first"): an unfinished
-        //       drawing also showed in the box and was missing from the sheet. Needs
-        //       maps-annotations.js with busyTool() (copied from maps1-annotations.js).
-        //       Checked on staging 243 in Chrome: full sheet carries pins, road, region, text
-        //       and both measurements; the refusal fires for text, road and measuring.
-        // 249 = PROMOTION of staging 245-248 to live: locked regions get a smooth outline in their colour
-        //       (faint hatch, touching regions contrasting) up to zoom 14 and a quiet "Click to unlock"
-        //       label wholly inside; a click on the label or anywhere inside the outline opens the
-        //       region's Unlock dialog (hand cursor on a desktop). maps-locks.js = maps1-locks.js, loaded
-        //       by _loadLocks once the plans are in; outlines from data/region-outlines.json (from
-        //       www.mapmagician.in on dpplans.com). With it the paywall fixes found on staging: Cancel no
-        //       longer zooms out after a no-data dialog was seen, and closing it over an owned centre
-        //       stays put. Owner tested 248 on staging (2026-12-06).
-        // 251 = Promotion of staging 250: the locked-region labels say "Click to unlock" wherever a mouse or
-        //       trackpad is at hand (any-pointer: fine), "Tap to unlock" on touch only, re-drawn when a mouse is
-        //       plugged in or out (owner 2026-12-06: "Make changes to all 3 ... apple android and Web").
-        // 253 = Promotion of staging 252: the locked-region labels 10 % bigger in a window 600 px or more both
-        //       ways (a computer), 20 % on a phone (owner 2026-12-06: "on pc check my browser its almost good
-        //       but can be 10% larger"; "publish the to website to mains").
-        // 255 = Promotion of staging 254: a region row in the search (PMRDA (Draft), Pune (Updated 05/11/2026))
-        //       frames the region on the map, zoom 10-13 (16 owned), centred where the plan reads that region
-        //       (owner 2026-12-06: "they show up in search but on click does not move to map"; "yes publish to
-        //       web and testflight").
-        // 257 = Promotion of staging 256: Pune airport height zones (PMRDA's colour-coded zoning map round
-        //       Lohgaon and NDA) as coloured lines with CalCall's labels, part of the Village Boundary layer
-        //       and printed on Download Map (maps-zones.js; owner 2026-12-06: "funnel zone should be on all 3
-        //       platforms"; tested on staging: "Push to maps main of Web").
-        var APP_VERSION = '257';
+        //       drawing also showed in the box and was missing from the sheet. Staging loads
+        //       maps-annotations.js (exposes busyTool()); promotion copies it to
+        //       maps-annotations.js and keeps live's sc.src = 'maps-annotations.js'.
+        // 245 = Locked regions, the iPhone app's look (owner 2026-12-05: "can we draw a smooth joining
+        //       polygon ... display the click to unlock diagonally on the region", "i need the lock to
+        //       be less intrusive than conveying pay me", then "lets try this on the website maps1"):
+        //       each locked plan region gets a smooth outline (a band of its colour inside the edge,
+        //       a faint hatch; regions that touch in contrasting colours) up to zoom 14, and a quiet
+        //       "Click to unlock" label in its colour, always wholly inside it, shrinking as you zoom
+        //       out; PMRDA-size regions get several small ones. Click = Unlock dialog. All of it is in
+        //       maps-locks.js + data/region-outlines.json, loaded once the plans are in (_loadLocks).
+        //       Promotion copies it to maps-locks.js and keeps live's sc.src = 'maps-locks.js'.
+        // 246 = On dpplans.com (a separate build with no data/ folder) the outlines are fetched from
+        //       www.mapmagician.in, as LAYER_JSON_BASE does: 245 got a 404 there and drew nothing.
+        // 247 = data/region-outlines.json rebuilt after the owner made Pune and PMRDA continuous (2026-12-05:
+        //       Saswad + Lonavla town plans -> PMRDA, PMRDA's Khadakwasla sheet -> Pune); new ?v= so it reloads.
+        // 248 = A click / tap anywhere inside a locked region's drawn outline opens its Unlock dialog, as its
+        //       label does (owner 2026-12-06, the iPhone the same); a hand cursor over it on a desktop.
+        // 249 = live maps (the promotion of 245-248).
+        // 250 = The labels say "Click to unlock" wherever a mouse or trackpad is at hand (any-pointer: fine: a PC,
+        //       a touch-screen laptop, an iPad with a trackpad), "Tap to unlock" on touch only (owner 2026-12-06);
+        //       re-drawn when a mouse is plugged in or out.
+        // 251 = live maps (the promotion of 250).
+        // 252 = The locked-region labels 10 % bigger in a window 600 px or more both ways (a computer), 20 % on
+        //       a phone (owner 2026-12-06: "on pc check my browser its almost good but can be 10% larger").
+        // 253 = live maps (the promotion of 252).
+        // 254 = A region row in the search (PMRDA (Draft), Pune (Updated 05/11/2026)) frames the region on the
+        //       map, zoom 10-13 (16 owned), centred where the plan reads that region (owner 2026-12-06: "they
+        //       show up in search but on click does not move to map"); the places list beside it on a computer.
+        // 256 = Pune airport height zones (PMRDA CCZM, lines + "P2 · 637 m" labels) on the map, part of the
+        //       Village Boundary layer and printed by Download Map: maps-zones.js, data from AWS
+        //       dpplans/0geojson_dontUnzip/pune_airport_cczm.zip (owner 2026-12-06: "funnel zone should be on
+        //       all 3 platforms"; the Android and iPhone apps the same).
+        // 258 = The apps' new theme (owner's mock-ups 2026-12-06, owner 2026-12-08: "website should be online
+        //       with those"): Look tokens in maps1.html :root; lavender region browser with white 22px cards,
+        //       green owned card + "Web Pass · N left" chip, Choose Village rows; paywall with lavender head,
+        //       white plan cards, pill buttons, bottom card on phones; white rounded-square map buttons;
+        //       neutral disclaimer (CSS only - its "I Agree" hash is unchanged), sign-in/out, support and
+        //       premium-white Settings. Look only: texts, ids, prices and flow unchanged.
+        // 259 = Theme follow-ups: Annotate chooser in the Look (coloured tool tiles, white row cards;
+        //       maps-annotations.js tags it .ann-chooser + data-tool); Settings DP links no longer drawn as
+        //       cards; region-mismatch / base-plan / village dialogs on the new head (blue icon tile, blue
+        //       pill); confirm step's button blue; region chips one line; side-panel shadow only while open.
+        // 260 = iPhone app linked (App Store): Unlock + village footers show a separate-purchase note and
+        //       the iPhone / Android app cards together; "Web access only" warnings name the iPhone app;
+        //       App Store rows in Settings > Get the App and the Install dialog.
+        // 261 = Owner 2026-12-08: no separate-purchase note row in those footers; an App Store link now
+        //       opens the "Works on your phone" sheet first, like a Play link, and the sheet names the
+        //       app that was tapped ("The iPhone app is a separate purchase" + "I still want the iPhone app").
+        // 262 = Owner 2026-12-08: those footers slide again (one card at a time on phones), Android then
+        //       iPhone; the iPhone card replaces the Windows one.
+        // 263 = "Works on your phone" sheet on dpplans.com says DPplans.com / www.dpplans.com and its QR
+        //       opens https://www.dpplans.com/maps (switch in maps1.html's ON_DPPLANS block).
+        // 264 = LIVE: promote staging 263 - the apps' new theme (258-259), iPhone app linked beside Android
+        //       (260-262), 'Works on your phone' sheet names dpplans.com there (263).
+        var APP_VERSION = '264';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();
@@ -1119,7 +1142,7 @@
         var _basemapDrawn = false;
         var _splashLifting = false;
 
-        // --- Search-bar mascot (#mm-badge, 226-228) -------------------------------
+        // --- Search-bar mascot (#mm-badge, staging 227) ----------------------------
         // The splash mascot glides into a slot at the left end of the search bar and stays.
         // It is decorative (no tap); see the #mm-badge markup comment in the HTML.
         var _mmBadgeTimer = null;
@@ -2095,7 +2118,7 @@
             return _supportLoading;
         }
 
-        // Outlines + labels on locked regions (maps-locks.js, see APP_VERSION 245 / 249). Loaded once the plans
+        // Outlines + labels on locked regions (maps-locks.js, see APP_VERSION 245). Loaded once the plans
         // are in; it watches the map and the purchase state itself. A failed load only costs the signs.
         // maps-zones.js: Pune airport height zones, part of the Village Boundary layer; it watches the view
         // and fetches its 10 KB file only near Pune at zoom 10+.
@@ -4359,8 +4382,12 @@
                 instSub.innerHTML = INSTALL_SUB;
                 instBtn.hidden = false;
             }
-            function openSheet(fromPlay, where) {
+            // 261: platform = 'ios' (an App Store link), 'android' (a Play link) or '' (data-mweb-open):
+            // the sheet's warning and its "I still want the ... app" link name that app.
+            function openSheet(fromPlay, where, platform) {
                 resetInstall();
+                ov.classList.toggle('mweb-for-ios', platform === 'ios');
+                ov.classList.toggle('mweb-for-android', platform === 'android');
                 Array.prototype.forEach.call(ov.querySelectorAll('img[data-src]'), function (im) {
                     im.src = im.getAttribute('data-src');
                     im.removeAttribute('data-src');
@@ -4371,18 +4398,18 @@
                 var ph = ov.querySelector('.mweb-phone');
                 if (ph) { ph.classList.remove('mweb-run'); void ph.offsetWidth; ph.classList.add('mweb-run'); }
                 ov.classList.add('open');
-                track('mweb_open', { source: fromPlay ? 'play_link' : 'hint_card', where: where });
+                track('mweb_open', { source: platform === 'ios' ? 'appstore_link' : (fromPlay ? 'play_link' : 'hint_card'), where: where });
             }
             function closeSheet() { ov.classList.remove('open'); }
             document.addEventListener('click', function (e) {
-                var t = e.target && e.target.closest ? e.target.closest('[data-mweb-open], a[data-android-app]') : null;
+                var t = e.target && e.target.closest ? e.target.closest('[data-mweb-open], a[data-android-app], a[data-ios-app]') : null;
                 if (!t) return;
                 var host = t.closest('.zoom-dialog-overlay, .auth-dialog-overlay');
                 var where = host ? host.id : 'settings';
-                if (t.hasAttribute('data-mweb-open')) { e.preventDefault(); openSheet(false, where); return; }
+                if (t.hasAttribute('data-mweb-open')) { e.preventDefault(); openSheet(false, where, ''); return; }
                 if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
                 e.preventDefault();
-                openSheet(true, where);
+                openSheet(true, where, t.hasAttribute('data-ios-app') ? 'ios' : 'android');
             });
             document.getElementById('mweb-close').addEventListener('click', closeSheet);
             document.getElementById('mweb-continue').addEventListener('click', function () {
@@ -4400,6 +4427,11 @@
                 } else {
                     setTimeout(closeSheet, 0);
                 }
+            });
+            var appStoreLink = document.getElementById('mweb-appstore');
+            if (appStoreLink) appStoreLink.addEventListener('click', function () {
+                track('mweb_still_iphone', {});
+                setTimeout(closeSheet, 0);
             });
             if (instBtn) instBtn.addEventListener('click', async function () {
                 var p = (typeof deferredInstallPrompt !== 'undefined') ? deferredInstallPrompt : null;
@@ -4765,9 +4797,9 @@
             try { document.getElementById('pd-review-go').focus({ preventScroll: true }); } catch (e) {}
             flyRegionName(srcRect);
         }
-        // Name the account the pass will land on. A buyer with two Google accounts paid on one
-        // and then asked, signed in on the other, why the map was locked (2026-10-21) — nothing
-        // on our side or Razorpay's said which account was buying.
+        // Name the account the pass will land on. A buyer with two Google accounts paid on
+        // patilrajlaxmi105@ and then asked, signed in as mahadevrao90@, why the map was locked
+        // (2026-10-21) — nothing on our side or Razorpay's said which account was buying.
         // Re-run on every auth change, so a switch made from here shows the new account.
         function updateReviewAccount() {
             var box = document.getElementById('pd-review-account');
@@ -7892,13 +7924,15 @@
                     var highlightTerm = regionHistory[regionHistory.length - 1].highlightTerm || '';
                     items.forEach(function(item) {
                         var isHighlighted = highlightTerm && item.name.toLowerCase().includes(highlightTerm.toLowerCase());
+                        // 258: the apps' Choose Village row (pin tile, name, chevron; the search match light blue).
                         var el = document.createElement('div');
-                        el.style.cssText = 'display:flex;align-items:center;gap:12px;padding:11px 14px;background:#fff;border-radius:10px;cursor:pointer;border:1px solid ' + (isHighlighted ? '#4CAF50' : '#eee') + ';' + (isHighlighted ? 'background:#E8F5E9;' : '');
+                        el.className = 'rb-row' + (isHighlighted ? ' hit' : '');
                         el.innerHTML =
-                            '<div style="width:38px;height:38px;border-radius:10px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#2E7D32;flex-shrink:0;">' + item.name.charAt(0) + '</div>' +
-                            '<div style="flex:1;min-width:0;">' +
-                            '<div style="font-size:13px;font-weight:600;color:#212121;">' + item.name + '</div>' +
-                            '<div style="font-size:10px;color:#999;margin-top:2px;">' + (item.sub || '') + '</div></div>';
+                            '<div class="rb-row-tile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></div>' +
+                            '<div class="rb-row-text">' +
+                            '<div class="rb-row-name">' + item.name + '</div>' +
+                            (item.sub ? '<div class="rb-row-sub">' + item.sub + '</div>' : '') + '</div>' +
+                            '<svg class="rb-row-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
                         el.addEventListener('click', function() {
                             var currentEntry = regionHistory[regionHistory.length - 1];
                             goToLocation(item.lat, item.lng, item.name, currentEntry.productPurchaseID || '');
@@ -7921,8 +7955,8 @@
                     var goCard = document.createElement('div');
                     goCard.className = 'region-card';
                     goCard.innerHTML =
-                        '<div class="region-card-placeholder" style="background:#fff;">' +
-                        '<svg width="100" height="100" viewBox="0 0 469.333 469.333" fill="#333"><path d="M234.667,149.333c-47.147,0 -85.333,38.187 -85.333,85.333S187.52,320 234.667,320S320,281.813 320,234.667S281.813,149.333 234.667,149.333zM425.387,213.333C415.573,124.373 344.96,53.76 256,43.947V0h-42.667v43.947C124.373,53.76 53.76,124.373 43.947,213.333H0V256h43.947c9.813,88.96 80.427,159.573 169.387,169.387v43.947H256v-43.947C344.96,415.573 415.573,344.96 425.387,256h43.947v-42.667H425.387L425.387,213.333zM234.667,384c-82.453,0 -149.333,-66.88 -149.333,-149.333s66.88,-149.333 149.333,-149.333S384,152.213 384,234.667S317.12,384 234.667,384z"/></svg>' +
+                        '<div class="region-card-placeholder">' +
+                        '<svg width="84" height="84" viewBox="0 0 469.333 469.333" fill="#1F6FF2"><path d="M234.667,149.333c-47.147,0 -85.333,38.187 -85.333,85.333S187.52,320 234.667,320S320,281.813 320,234.667S281.813,149.333 234.667,149.333zM425.387,213.333C415.573,124.373 344.96,53.76 256,43.947V0h-42.667v43.947C124.373,53.76 53.76,124.373 43.947,213.333H0V256h43.947c9.813,88.96 80.427,159.573 169.387,169.387v43.947H256v-43.947C344.96,415.573 415.573,344.96 425.387,256h43.947v-42.667H425.387L425.387,213.333zM234.667,384c-82.453,0 -149.333,-66.88 -149.333,-149.333s66.88,-149.333 149.333,-149.333S384,152.213 384,234.667S317.12,384 234.667,384z"/></svg>' +
                         '</div>' +
                         '<div class="region-card-body"><div class="region-card-name">Go to Location</div></div>';
                     goCard.addEventListener('click', function() {
@@ -7952,7 +7986,7 @@
                             } else {
                                 var days = calcDaysLeft(exp);
                                 var planTag = plan === 'professional' ? 'Pro' : plan === 'web' ? 'Web' : plan === 'override' ? 'Override' : '7 Day';
-                                badgeHtml = '<div class="region-card-badge purchased">' + planTag + ' Pass - ' + days + ' left</div>';
+                                badgeHtml = '<div class="region-card-badge purchased">' + planTag + ' Pass &middot; ' + days + ' left</div>';
                             }
                             card.classList.add('has-purchase');
                         } else {
@@ -8283,7 +8317,7 @@
             }
 
             // A region row in the search ("PMRDA (Draft)", "Pune (Updated 05/11/2026)") frames the region: the
-            // box round its outline's main piece (maps1-locks.js), else round its places. Owner 2026-12-06:
+            // box round its outline's main piece (maps-locks.js), else round its places. Owner 2026-12-06:
             // "they show up in search but on click does not move to map". The map's centre stays on the
             // region (the status and the Unlock button read the plan under the centre): when the middle of
             // the box is another plan (PMRDA's is Pune city), it moves to the region's place nearest to it.

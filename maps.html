@@ -195,6 +195,25 @@
     -->
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        /* Look theme (owner's app mock-ups 2026-12-06), same names as the apps' tokens:
+           Android res/values/colors_look*.xml, iOS App/Core/Look.swift + LookDialog.swift.
+           --look-*: lavender pages, region cards, paywall. --lkn-*: the neutral dialogs and Settings. */
+        :root {
+            --look-page-top:#E9EDFD; --look-page-mid:#F1F2FC; --look-page-bottom:#F6F6FB; --look-contour:#B4C0EC;
+            --look-ink:#0B0B1E; --look-ink-soft:#2A2C36; --look-muted:#6B7080; --look-faint:#9A9EAE;
+            --look-blue:#1F6FF2; --look-blue-soft:#E2EEFD; --look-tile-blue:#EEF2FD;
+            --look-button-top:#2384FD; --look-button-bottom:#0069FC;
+            --look-green:#2F9E44; --look-green-soft:#E3F4E5; --look-owned-fill:#F1FAF2; --look-owned-border:#A8E2B2;
+            --look-chevron-back:#ECEDF3; --look-chevron:#8E92A0; --look-banner:#E8EBF6; --look-row-border:#E9E9F0;
+            --look-silhouette-top:#8AA2EA; --look-silhouette-bottom:#5F62D6;
+            --look-shadow:0 6px 14px rgba(30,42,120,0.07), 0 1px 2px rgba(30,42,120,0.05);
+            --look-page:linear-gradient(180deg,#E9EDFD 0%,#F1F2FC 45%,#F6F6FB 100%);
+            --look-contours:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='420' viewBox='0 0 600 420' fill='none' stroke='%23B4C0EC' stroke-opacity='0.3' stroke-width='1.1'%3E%3Cpath d='M-20 70C90 30 180 110 300 74S500 20 620 66'/%3E%3Cpath d='M-20 108C100 70 190 150 310 112S510 60 620 104'/%3E%3Cpath d='M-20 230C120 196 230 270 350 236S540 190 620 228'/%3E%3Cpath d='M-20 268C130 236 240 312 360 276S550 232 620 268'/%3E%3Cpath d='M-20 380C110 350 220 410 340 382S530 344 620 380'/%3E%3C/svg%3E");
+            --lkn-ink:#1D1D1F; --lkn-secondary:#6E6E73; --lkn-tertiary:#8E8E93; --lkn-glyph:#3A3A3C;
+            --lkn-hairline:#E5E5EA; --lkn-fill:#F5F5F7; --lkn-tile:#F2F2F7; --lkn-chevron:#C7C7CC; --lkn-handle:#D1D1D6;
+            --lkn-accent:#0A6CF0; --lkn-accent-hover:#0859C6; --lkn-alert:#D70015; --lkn-alert-ink:#B3261E;
+            --lkn-card-shadow:0 18px 50px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.06);
+        }
         html, body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; overflow: hidden; height: 100%; width: 100%; position: fixed; touch-action: manipulation; }
         #map { height: 100vh; width: 100%; touch-action: auto; }
         /* Visually hidden but accessible to screen readers and crawlers (SEO content) */
@@ -358,15 +377,18 @@
             display: flex; flex-direction: column; gap: 8px;
             bottom: 90px;
         }
+        /* 258: the apps' map buttons (owner's FAB mock-up 2026-12-06) - white rounded squares,
+           thin line icons, a soft shadow. */
         .fab {
-            width: 48px; height: 48px; border-radius: 50%;
+            width: 48px; height: 48px; border-radius: 16px;
             border: none; background: #fff; cursor: pointer;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 12px rgba(30,42,120,0.16), 0 1px 3px rgba(0,0,0,0.10);
             display: flex; align-items: center; justify-content: center;
-            transition: background 0.15s;
+            transition: background 0.15s, transform 0.1s;
         }
-        .fab:hover { background: #f0f0f0; }
-        .fab svg { width: 24px; height: 24px; }
+        .fab:hover { background: #F4F6FE; }
+        .fab:active { transform: scale(0.95); }
+        .fab svg { width: 22px; height: 22px; stroke: var(--look-ink-soft); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
         /* Layer panel (slide-in from right) */
         .layer-panel {
@@ -424,6 +446,49 @@
             transform: translateX(16px);
         }
         .layer-toggle-label { font-size: 14px; color: #212121; }
+        /* 258: Settings + Map Layers in the apps' premium-white look (owner 2026-12-06: "premium
+           white theme for settings like ios"): flat #F5F5F7 page, large title, grey round x,
+           sentence-case section labels, white hairline rows with coloured icon tiles, Sign out in
+           red. The rows keep their inline styles in the markup; these rules win with !important. */
+        /* The shadow only while open: closed panels sit 20px off-screen and a wider shadow showed at the edge. */
+        .layer-panel { background: var(--lkn-fill); box-shadow: none; padding: 18px 16px; }
+        .layer-panel.open { box-shadow: -8px 0 30px rgba(0,0,0,0.16); }
+        #settings-panel { width: 330px; right: -350px; }
+        #settings-panel.open { right: 0; }
+        .layer-panel-header { border-bottom: none; margin-bottom: 10px; padding-bottom: 0; }
+        .layer-panel-header h3 { font-size: 24px; font-weight: 700; color: var(--lkn-ink); letter-spacing: -0.3px; }
+        .layer-panel-close { background: #E8E8ED; color: var(--lkn-secondary); font-size: 20px; }
+        .layer-panel-close:hover { background: #DEDEE3; color: var(--lkn-ink); }
+        .layer-section { margin-bottom: 20px; }
+        .layer-section-title { font-size: 13px; font-weight: 600; color: var(--lkn-secondary); text-transform: none; letter-spacing: 0; margin: 0 4px 8px; }
+        .layer-toggle input:checked + .toggle-track { background: var(--look-green); }
+        .dp-region-link { color: var(--look-blue); }
+        .dp-region-link:hover { background: var(--look-tile-blue); }
+        .dp-region-link-all { color: var(--look-blue); }
+        #settings-panel .layer-section > button, #settings-panel .layer-section > a:not(.dp-region-link),
+        #settings-signin-btn, #settings-signout-btn {
+            gap: 12px !important; padding: 10px 14px 10px 10px !important; border: 1px solid var(--lkn-hairline) !important;
+            border-radius: 14px !important; background: #fff !important; color: var(--lkn-ink) !important;
+            font-size: 15px !important; font-weight: 500; min-height: 52px; transition: background 0.15s; }
+        #settings-panel .layer-section > button:hover, #settings-panel .layer-section > a:not(.dp-region-link):hover,
+        #settings-signin-btn:hover, #settings-signout-btn:hover { background: #FAFAFC !important; }
+        #settings-panel .layer-section > button > svg, #settings-panel .layer-section > a > svg,
+        #settings-signin-btn > svg, #settings-signout-btn > svg {
+            width: 32px !important; height: 32px !important; padding: 7px; border-radius: 9px; box-sizing: border-box;
+            background: var(--lkn-tile); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+        #settings-clear-cache > svg { stroke: var(--lkn-glyph); }
+        #settings-video-tutorial > svg { background: #FDE4E6; padding: 8px 6px; }
+        #settings-contact-support > svg { background: #E3F4E5; stroke: #23803A; }
+        #settings-share-btn > svg { background: var(--look-blue-soft); stroke: var(--look-blue); }
+        #settings-install-btn > svg { background: #EEE8FD; stroke: #6D28C9; }
+        #settings-panel a[data-android-app] > svg { background: #E3F4E5; }
+        #settings-panel a[href*="microsoft"] > svg { background: var(--look-blue-soft); }
+        #settings-signin-btn > svg { background: #fff; border: 1px solid var(--lkn-hairline); }
+        #settings-signout-btn { color: var(--lkn-alert-ink) !important; }
+        #settings-signout-btn > svg { background: #FDE4E6; stroke: var(--lkn-alert); }
+        #settings-user-email { font-size: 14px !important; color: var(--lkn-ink) !important; margin: 0 4px 8px !important; }
+        #about-brand-name { color: var(--lkn-ink) !important; margin-left: 4px !important; }
+        #settings-panel .layer-section > p:not(#about-brand-name) { color: var(--lkn-secondary) !important; margin-left: 4px !important; margin-right: 4px !important; }
 
         /* Layer panel overlay (dim background) */
         .layer-overlay {
@@ -799,66 +864,85 @@
         /* Fullscreen region browser */
         .region-browser {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: #ECEFF1; z-index: 3500;
+            background: var(--look-contours) center top / 600px auto repeat, var(--look-page); z-index: 3500;
             display: none; flex-direction: column;
         }
         .region-browser.open { display: flex; }
+        /* Look (apps' home + state page, 2026-12-06): no white bar - the back button is a white
+           circle on the lavender page, the title large and bold. */
         .region-browser-header {
-            background: #fff; padding: 12px 16px; display: flex; align-items: center;
-            gap: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); flex-shrink: 0; z-index: 1;
+            background: transparent; padding: 14px 16px 4px; display: flex; align-items: center;
+            gap: 12px; flex-shrink: 0; z-index: 1; width: 100%; max-width: 982px; margin: 0 auto; box-sizing: border-box;
         }
         .region-browser-back {
-            width: 36px; height: 36px; border: none; background: none; cursor: pointer;
-            font-size: 22px; color: #333; border-radius: 50%; display: flex;
-            align-items: center; justify-content: center;
+            width: 40px; height: 40px; border: none; background: #fff; cursor: pointer;
+            font-size: 20px; color: var(--look-ink); border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; box-shadow: var(--look-shadow); flex-shrink: 0;
         }
-        .region-browser-back:hover { background: #f0f0f0; }
-        .region-browser-title { font-size: 18px; font-weight: 700; color: #212121; flex: 1; }
+        .region-browser-back:hover { background: var(--look-tile-blue); }
+        .region-browser-title { font-size: 24px; font-weight: 800; color: var(--look-ink); flex: 1; letter-spacing: -0.3px; line-height: 1.2; }
         .region-browser-search {
-            display: block; width: auto; margin: 12px 16px; padding: 12px 16px;
-            border: 1px solid #e0e0e0; border-radius: 28px; font-size: 14px;
-            outline: none; background: #fff; flex-shrink: 0;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            display: block; width: calc(100% - 32px); max-width: 950px; margin: 10px auto 6px; padding: 13px 18px 13px 46px;
+            border: 1px solid transparent; border-radius: 25px; font-size: 15px; color: var(--look-ink);
+            outline: none; flex-shrink: 0; box-shadow: var(--look-shadow); font-family: inherit;
+            background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236B7080' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 17px center;
         }
-        .region-browser-search:focus { border-color: #008577; box-shadow: 0 0 0 2px rgba(0,133,119,0.15); }
+        .region-browser-search::placeholder { color: var(--look-faint); }
+        .region-browser-search:focus { border-color: var(--look-blue); box-shadow: 0 0 0 3px rgba(31,111,242,0.14); }
         .region-browser-body {
-            flex: 1; overflow-y: auto; padding: 12px;
+            flex: 1; overflow-y: auto; padding: 12px 16px 24px;
         }
         .region-grid {
             display: grid; grid-template-columns: repeat(2, 1fr);
             gap: 12px; max-width: 600px; margin: 0 auto;
         }
         .region-card {
-            background: #fff; border-radius: 10px; overflow: hidden;
-            cursor: pointer; position: relative;
+            background: #fff; border-radius: 22px; overflow: hidden;
+            cursor: pointer; position: relative; padding: 14px 10px 12px;
             transition: transform 0.12s, box-shadow 0.12s;
-            border: 2px solid #e0e0e0;
+            border: 1.5px solid transparent; box-shadow: var(--look-shadow);
         }
-        .region-card.has-purchase { border-color: #A5D6A7; }
-        .region-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+        .region-card.has-purchase { background: var(--look-owned-fill); border-color: var(--look-owned-border); }
+        .region-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(30,42,120,0.11), 0 1px 2px rgba(30,42,120,0.05); }
         .region-card:active { transform: scale(0.97); }
         .region-card-img {
             width: 100%; aspect-ratio: 4/3; object-fit: contain; display: block;
-            background: #fff; padding: 8px;
+            background: transparent; padding: 4px;
         }
         .region-card-placeholder {
             width: 100%; aspect-ratio: 4/3; display: flex; align-items: center;
-            justify-content: center; background: #f5f5f5;
-            font-size: 36px; font-weight: 800; color: #B0BEC5;
+            justify-content: center; background: var(--look-tile-blue); border-radius: 16px;
+            font-size: 36px; font-weight: 800; color: var(--look-blue);
         }
-        .region-card-body { padding: 6px 8px 10px; text-align: center; }
+        .region-card-body { padding: 8px 2px 0; text-align: center; }
         .region-card-name {
-            font-size: 13px; font-weight: 600; color: #212121; line-height: 1.3;
+            font-size: 15px; font-weight: 600; color: var(--look-ink); line-height: 1.3;
             overflow: hidden; text-overflow: ellipsis; display: -webkit-box;
-            -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3; -webkit-box-orient: vertical;
         }
-        .region-card-sub { font-size: 10px; color: #999; margin-top: 2px; }
+        .region-card-sub { font-size: 12px; color: var(--look-muted); margin-top: 3px; }
         .region-card-badge {
-            position: absolute; top: 8px; right: 8px; font-size: 10px; font-weight: 600;
-            color: #fff; padding: 3px 10px; border-radius: 10px;
+            position: absolute; top: 9px; right: 9px; font-size: 10.5px; font-weight: 700;
+            color: #fff; padding: 3px 9px; border-radius: 11px; z-index: 1;
         }
-        .region-card-badge.purchased { background: #2196F3; }
-        .region-card-badge.buy { background: #FF9800; cursor: pointer; }
+        .region-card-badge.purchased { background: var(--look-green); }
+        .region-card-badge.buy { background: var(--look-blue-soft); color: var(--look-blue); cursor: pointer; }
+        .region-card-badge.buy::before { content: ""; display: inline-block; width: 9px; height: 10px; margin-right: 4px; vertical-align: -1px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26' fill='none' stroke='%231F6FF2' stroke-width='3' stroke-linecap='round'%3E%3Crect x='3' y='11' width='18' height='13' rx='3'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E") no-repeat center / contain; }
+        .region-card-badge.buy:hover { background: var(--look-blue); color: #fff; }
+        .region-card-badge.buy:hover::before { filter: brightness(0) invert(1); }
+        /* Villages of a region: the apps' Choose Village rows (pin tile, name, chevron). */
+        .rb-row { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 9px 12px 9px 10px; background: #fff;
+            border-radius: 16px; cursor: pointer; border: 1px solid var(--look-row-border); box-shadow: 0 1px 2px rgba(30,42,120,0.04); }
+        .rb-row:hover { background: #FAFBFF; }
+        .rb-row.hit { background: var(--look-blue-soft); border-color: #BBD3FB; }
+        .rb-row-tile { width: 36px; height: 36px; border-radius: 11px; background: var(--lkn-tile); color: var(--look-muted);
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .rb-row.hit .rb-row-tile { background: #fff; color: var(--look-blue); }
+        .rb-row-text { flex: 1; min-width: 0; }
+        .rb-row-name { font-size: 15px; font-weight: 500; color: var(--look-ink); line-height: 1.3; }
+        .rb-row-sub { font-size: 11.5px; color: var(--look-faint); margin-top: 2px; }
+        .rb-row-chev { flex-shrink: 0; color: var(--lkn-chevron); }
         @media (min-width: 600px) {
             .region-grid { grid-template-columns: repeat(3, 1fr); max-width: 750px; }
         }
@@ -945,18 +1029,39 @@
         /* Login-required dialog */
         .auth-dialog-overlay { position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.5); z-index:3000; display:none; align-items:center; justify-content:center; }
         .auth-dialog-overlay.open { display:flex; }
-        .auth-dialog { background:#fff; border-radius:28px; padding:40px 32px 32px; max-width:380px; width:90%; text-align:center; box-shadow:0 1px 3px rgba(0,0,0,0.12),0 8px 24px rgba(0,0,0,0.14); font-family:'Google Sans','Segoe UI',Roboto,Arial,sans-serif; }
-        .auth-dialog h3 { margin:0 0 8px; font-size:24px; color:#202124; font-weight:400; }
-        .auth-dialog p { margin:0 0 28px; font-size:14px; color:#5f6368; line-height:1.6; }
-        .auth-dialog-btn { display:inline-flex; align-items:center; gap:12px; padding:0 24px; height:44px; border:1px solid #dadce0; border-radius:22px; background:#fff; color:#3c4043; font-size:14px; font-weight:500; cursor:pointer; font-family:'Google Sans','Segoe UI',Roboto,Arial,sans-serif; transition:background 0.2s,box-shadow 0.2s; }
-        .auth-dialog-btn:hover { background:#f7f8f8; box-shadow:0 1px 3px rgba(60,64,67,0.3); }
+        /* 258: the apps' neutral dialog (LookNeutral, owner 2026-12-06: "professional with proper
+           fonts and neutral colours"): white card, ink title, grey secondary text, pill buttons; one
+           blue main action (.mm-primary), Cancel as a grey text button. The Google button keeps the
+           Google sign-in look (it is for signing in only). Shared by auth, sign-out, clear-measure,
+           support, install and session-expired. */
+        .auth-dialog { background:#fff; border-radius:28px; padding:34px 28px 24px; max-width:380px; width:90%; text-align:center; box-shadow:var(--lkn-card-shadow); font-family:'Segoe UI',Roboto,-apple-system,Arial,sans-serif; color:var(--lkn-ink); }
+        .auth-dialog h3 { margin:0 0 8px; font-size:22px; color:var(--lkn-ink); font-weight:600; letter-spacing:-0.2px; }
+        .auth-dialog p { margin:0 0 24px; font-size:14px; color:var(--lkn-secondary); line-height:1.55; }
+        .auth-dialog-btn { display:inline-flex; align-items:center; gap:12px; padding:0 24px; height:46px; border:1px solid var(--lkn-hairline); border-radius:23px; background:#fff; color:var(--lkn-ink); font-size:15px; font-weight:600; cursor:pointer; font-family:inherit; transition:background 0.2s,box-shadow 0.2s; }
+        .auth-dialog-btn:hover { background:var(--lkn-fill); box-shadow:none; }
         /* A disabled .auth-dialog-btn used to render identically to an enabled one, so
            "Next" (region picker) and "Send Message" (mid-send) read as clickable-but-dead. */
-        .auth-dialog-btn:disabled, .auth-dialog-btn:disabled:hover { background:#f1f3f4; color:#9aa0a6; border-color:#e8eaed; cursor:not-allowed; box-shadow:none; }
-        .auth-dialog-btn.mm-primary { background:#1a73e8; color:#fff; border-color:#1a73e8; font-weight:600; }
-        .auth-dialog-btn.mm-primary:hover { background:#1765cc; box-shadow:0 1px 3px rgba(60,64,67,0.3); }
-        .auth-dialog-cancel { display:block; margin:20px auto 0; background:none; border:none; color:#1a73e8; font-size:14px; font-weight:500; cursor:pointer; font-family:'Google Sans','Segoe UI',Roboto,Arial,sans-serif; }
-        .auth-dialog-cancel:hover { color:#174ea6; background:rgba(26,115,232,0.04); border-radius:4px; padding:4px 8px; }
+        .auth-dialog-btn:disabled, .auth-dialog-btn:disabled:hover { background:var(--lkn-fill); color:var(--lkn-tertiary); border-color:var(--lkn-fill); cursor:not-allowed; box-shadow:none; }
+        .auth-dialog-btn.mm-primary { background:var(--lkn-accent); color:#fff; border-color:var(--lkn-accent); font-weight:600; }
+        .auth-dialog-btn.mm-primary:hover { background:var(--lkn-accent-hover); border-color:var(--lkn-accent-hover); box-shadow:none; }
+        .auth-dialog-cancel { display:block; margin:14px auto 0; background:none; border:none; color:var(--lkn-secondary); font-size:15px; font-weight:500; cursor:pointer; font-family:inherit; padding:8px 16px; border-radius:18px; }
+        .auth-dialog-cancel:hover { color:var(--lkn-ink); background:var(--lkn-fill); }
+        /* Destructive confirms: red text on grey (the apps' Sign Out). */
+        #signout-dialog-confirm, #clear-measure-confirm { background:var(--lkn-fill) !important; color:var(--lkn-alert-ink) !important; border:none !important; }
+        #signout-dialog-confirm:hover, #clear-measure-confirm:hover { background:#EBEBEF !important; }
+        #signout-dialog-email { color:var(--lkn-ink) !important; font-weight:600 !important; }
+        /* Support dialog (markup injected by maps1-support.js): neutral boxes and fields, main
+           actions blue. Look only - ids, texts and the email it sends are unchanged. */
+        #support-dialog-body h3 { color:var(--lkn-ink) !important; }
+        #support-dialog-body div[style*="#fff8e1"] { background:var(--lkn-fill) !important; border-left:0 !important; border-radius:14px !important; color:var(--lkn-glyph) !important; }
+        #support-dialog-body div[style*="#e8f5e9"] { background:var(--look-owned-fill) !important; border-left:0 !important; border-radius:14px !important; color:#1E6B30 !important; }
+        #support-dialog-body input[type="text"], #support-dialog-body textarea { border:1px solid var(--lkn-hairline) !important; border-radius:12px !important; padding:10px 12px !important; font-family:inherit; }
+        #support-dialog-body input[type="text"]:focus, #support-dialog-body textarea:focus { outline:none; border-color:var(--lkn-accent) !important; box-shadow:0 0 0 3px rgba(10,108,240,0.14); }
+        #support-dialog-body label { color:var(--lkn-secondary) !important; }
+        #support-dialog-body #support-choice-billing, #support-dialog-body #support-choice-other { border-radius:18px; height:auto; padding:14px 16px; background:var(--lkn-fill); border-color:transparent; }
+        #support-dialog-body #support-choice-billing:hover, #support-dialog-body #support-choice-other:hover { background:#EBEBEF; }
+        #support-send-btn:not(:disabled), #support-billing-next:not(:disabled), #support-confusion-confirm, #support-fix-refresh, #support-success-close-btn { background:var(--lkn-accent); color:#fff; border-color:var(--lkn-accent); }
+        #support-send-btn:not(:disabled):hover, #support-billing-next:not(:disabled):hover, #support-confusion-confirm:hover, #support-fix-refresh:hover, #support-success-close-btn:hover { background:var(--lkn-accent-hover); }
 
         /* Go to Coordinates dialog */
         .coord-dialog-overlay { position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.5); z-index:3000; display:none; align-items:center; justify-content:center; }
@@ -1173,7 +1278,7 @@
         /* With the footer gone the Try Demo / Not now row is the dialog's last row: give it the
            bottom breathing room the footer used to provide (210 - it sat on the very edge). */
         #zoom-restrict-overlay.pd-reviewing .pd-dismiss-row { padding-top:10px; padding-bottom:max(16px, env(safe-area-inset-bottom, 0px)); border-top:1px solid #ECEFF1; }
-        .pd-review { --rv-hero:#0B3F37; --rv-mint:#A3E4CF; --rv-ink:#14231F; --rv-text:#3D4A46; --rv-muted:#6B7A75; --rv-teal:#0E5E52; --rv-teal-hover:#0B4E44; --rv-teal-text:#0F6B5C; --rv-line:#E3E8E6; --rv-good:#2E7D32; --rv-bad:#C62828;
+        .pd-review { --rv-hero:#1B2A6B; --rv-mint:#BFD4FF; --rv-ink:#0B0B1E; --rv-text:#2A2C36; --rv-muted:#6B7080; --rv-teal:#1F6FF2; --rv-teal-hover:#0069FC; --rv-teal-text:#1F5FD0; --rv-line:#E9E9F0; --rv-good:#2F9E44; --rv-bad:#C62828;
             margin:0 0 16px; color:var(--rv-text); text-align:left; animation:pdr-in .18s ease-out; }
         .pd-review[hidden] { display:none; }
         /* Opacity only: the name's flight measures its landing spot while this plays. */
@@ -1304,6 +1409,9 @@
             #pd-app-hints-scroll .pd-app-icon { width:32px; height:32px; }
             #pd-app-hints-scroll .pd-play-btn { grid-column:2; justify-self:start; }
         }
+        /* 260: App Store button on the iPhone app card. */
+        .pd-appstore-btn { color:#1D1D1F; border-color:#D2D2D7; }
+        .pd-appstore-btn:hover { background:#F5F5F7; }
         /* 229: on a phone (or any short screen) the WHOLE price dialog scrolls and only the
            Try Demo / Not now row stays pinned. Before, the header, that row and the app-store
            footer were all pinned: on live 228 they took 58% of a 390x664 iPhone and 73% of a
@@ -1324,6 +1432,96 @@
             .pd-try-demo { padding:8px 11px; font-size:12px; gap:5px; }
             .pd-dismiss-row .pd-cancel { padding:8px 8px; font-size:12.5px; }
         }
+        /* ---- 258 Look paywall: the apps' "Unlock Premium Maps" card (owner's mock-ups 2026-12-06) ----
+           Lavender head with ink title, grey round x, white plan cards with 22px corners, pill
+           buttons (green subscription, blue gradient pass). Look only: plans, prices, texts and
+           flow are the web's own. The confirm step takes the same blue via its --rv-* tokens. */
+        #zoom-restrict-overlay .zoom-dialog { border-radius:28px; background:#F5F6FC; box-shadow:var(--lkn-card-shadow); }
+        .pd-header { background:linear-gradient(180deg,#E9E8FD 0%,#F5F6FC 100%); color:var(--look-ink); padding:26px 24px 12px; }
+        .pd-kicker { color:var(--look-blue); opacity:1; }
+        .pd-header .pd-title { color:var(--look-ink); font-size:22px; font-weight:800; letter-spacing:-0.3px; }
+        #zoom-restrict-region { color:var(--look-muted) !important; }
+        .pd-close { top:16px; right:16px; width:32px; height:32px; background:#EAEBF5; color:#747589; font-size:20px; }
+        .pd-close:hover { background:#DCDDEB; color:var(--look-ink); }
+        .pd-signin-pill.is-in { background:#fff; color:var(--look-ink-soft); box-shadow:var(--look-shadow); }
+        .pd-signin-pill.is-in:hover { background:var(--look-tile-blue); }
+        .pd-signin-pill.is-in .pd-signin-dot { background:var(--look-green); }
+        #zoom-restrict-info { border-radius:16px !important; border-left:0 !important; }
+        .pd-plan-card { border-radius:22px; border:1.5px solid transparent; box-shadow:var(--look-shadow); padding:20px 18px 18px; }
+        .pd-plan-card-sub { border-color:var(--look-owned-border); }
+        .pd-card-badge { top:14px; right:14px; border-radius:11px; padding:3px 9px; font-size:10.5px; letter-spacing:0.3px; text-transform:none; box-shadow:none; background:var(--look-green) !important; }
+        #pd-sub-card-name { color:var(--look-green) !important; }
+        .pd-plan-card-onetime .pd-card-name { color:var(--look-blue) !important; }
+        #zoom-sub-price-amount, #zoom-price-amount { color:var(--look-ink) !important; }
+        .pd-card-subtitle { color:var(--look-muted); }
+        .pd-card-divider { background:var(--look-row-border); }
+        .pd-card-benefit { color:var(--look-ink-soft); font-size:12.5px; }
+        .pd-card-cta { border-radius:999px; padding:13px; font-size:15px; font-family:inherit; }
+        #zoom-restrict-sub-action { background:var(--look-green) !important; }
+        #zoom-restrict-action { background:linear-gradient(180deg,var(--look-button-top),var(--look-button-bottom)) !important; box-shadow:0 4px 12px rgba(0,105,252,0.25); }
+        .pd-carousel-arrow { border-color:transparent; color:var(--look-ink); box-shadow:var(--look-shadow); }
+        .pd-dot-active, .pd-app-hint-dot-active { background:var(--look-blue); }
+        .pd-try-demo { border-color:#C9DAFB; color:var(--look-blue); }
+        .pd-try-demo:hover { background:var(--look-tile-blue); }
+        .pd-watch-video { border-color:#F3C4C4; }
+        .pd-cancel { color:var(--look-muted); }
+        .pd-cancel:hover { color:var(--look-ink); }
+        .pd-footer { border-top-color:var(--look-row-border); }
+        .pd-mobile-hint { background:#fff; border-radius:16px; box-shadow:var(--look-shadow); color:var(--look-muted); }
+        .pd-mobile-hint-text strong { color:var(--look-ink); }
+        .pd-web-icon { background:var(--look-blue-soft); }
+        .pd-web-icon svg { stroke:var(--look-blue); }
+        .pd-web-btn { color:var(--look-blue); border-color:#C9DAFB; }
+        .pd-web-btn:hover { background:var(--look-tile-blue); }
+        .pd-play-btn { border-radius:999px; }
+        .pd-support { background:#EDEFF9; border-color:transparent; color:var(--look-ink-soft); padding:8px 16px; font-size:12.5px; }
+        .pd-support:hover { background:#E1E4F4; border-color:transparent; color:var(--look-ink); }
+        /* Phone: a bottom card with a grab handle, as in the apps. */
+        @media (max-width:520px) {
+            #zoom-restrict-overlay { align-items:flex-end; padding-bottom:0; }
+            #zoom-restrict-overlay .zoom-dialog { width:100%; max-width:100% !important; border-radius:28px 28px 0 0; max-height:calc(100dvh - 12px); }
+            #zoom-restrict-overlay .pd-header::before { content:""; position:absolute; top:8px; left:50%; width:40px; height:5px; margin-left:-20px; border-radius:3px; background:#C9C7DD; }
+        }
+        @media (max-width:520px), (max-height:600px) {
+            #zoom-restrict-overlay .pd-dismiss-row { background:#F5F6FC; }
+        }
+        /* The other dialogs on the same .pd-* parts (region mismatch, base plan required, village
+           plan, no data): white icon tile with a blue glyph on the lavender head, blue pill main button. */
+        #region-mismatch-overlay .zoom-dialog, #baseplan-required-overlay .zoom-dialog, #village-purchase-overlay .zoom-dialog { border-radius:28px !important; box-shadow:var(--lkn-card-shadow); }
+        .pd-header-icon { background:#fff; border-radius:15px; width:48px; height:48px; box-shadow:var(--look-shadow); }
+        .pd-header-icon svg path { fill:var(--look-blue); }
+        .pd-cta { border-radius:999px; background:linear-gradient(180deg,var(--look-button-top),var(--look-button-bottom)); box-shadow:0 4px 12px rgba(0,105,252,0.25); font-family:inherit; }
+        .pd-cta:hover { background:var(--look-button-bottom); }
+        .pd-feat svg { fill:var(--look-green); }
+        .pd-desc { color:var(--look-muted); }
+        .pdr-go { border-radius:999px; background:linear-gradient(180deg,var(--look-button-top),var(--look-button-bottom)); box-shadow:0 4px 12px rgba(0,105,252,0.25); }
+        .pdr-go:hover { background:var(--look-button-bottom); }
+        .pd-review button:focus-visible { outline-color:rgba(31,111,242,0.45); }
+        .pdr-hero button:focus-visible { outline-color:rgba(191,212,255,0.85); }
+        /* ---- 258 Annotate chooser in the apps' Look ("Annotate this Map" mock-up 2026-12-06):
+           soft sheet, white row cards, each tool on its own coloured tile, green "Last used".
+           Scoped to .ann-chooser (set by maps1-annotations.js openSheet); other .ann-sheet panels unchanged. */
+        .ann-sheet.ann-chooser { background:#FBFBFD; border-radius:28px 28px 0 0; padding:18px 16px calc(16px + env(safe-area-inset-bottom)); }
+        .ann-scrim .ann-sheet.ann-chooser { border-radius:28px; border:none; box-shadow:var(--lkn-card-shadow); }
+        .ann-sheet.ann-chooser h3 { font-size:22px; font-weight:800; color:var(--look-ink); letter-spacing:-0.3px; margin:4px 6px 2px; }
+        .ann-sheet.ann-chooser .ann-sub { font-size:13.5px; color:var(--look-muted); margin:0 6px 6px; }
+        .ann-sheet.ann-chooser .ann-section { font-size:12px; font-weight:700; letter-spacing:.09em; color:var(--look-muted); margin:16px 6px 8px; }
+        .ann-sheet.ann-chooser .ann-row { background:#fff; border:1px solid var(--look-row-border); border-radius:18px; padding:12px 14px 12px 12px; margin-bottom:10px; gap:14px; color:var(--look-ink); font-size:16px; font-weight:600; }
+        .ann-sheet.ann-chooser .ann-row:hover, .ann-sheet.ann-chooser .ann-row:active { background:#FAFBFF; }
+        .ann-sheet.ann-chooser .ann-row > div > div:last-child { font-size:13px !important; font-weight:400; color:var(--look-muted) !important; margin-top:1px; }
+        .ann-sheet.ann-chooser .ann-row .ann-ic { width:48px; height:48px; flex:0 0 48px; border-radius:15px; font-size:22px; background:var(--lkn-tile); }
+        .ann-sheet.ann-chooser .ann-row[data-tool="marker"] .ann-ic { background:#FDE4E6; }
+        .ann-sheet.ann-chooser .ann-row[data-tool="text"] .ann-ic { background:#E1E6FD; }
+        .ann-sheet.ann-chooser .ann-row[data-tool="area"] .ann-ic { background:#E5F4E8; }
+        .ann-sheet.ann-chooser .ann-row[data-tool="road"] .ann-ic { background:#FCF0E0; }
+        .ann-sheet.ann-chooser .ann-row[data-tool="measure_area"] .ann-ic { background:#E0F5F3; }
+        .ann-sheet.ann-chooser .ann-row[data-tool="measure_length"] .ann-ic { background:#EEE8FD; }
+        .ann-sheet.ann-chooser .ann-row[data-tool="mine"] .ann-ic { background:#FFF4D6; }
+        .ann-sheet.ann-chooser .ann-row .ann-badge { display:inline-block; background:var(--look-green-soft); color:var(--look-green); border-radius:10px; padding:3px 9px; font-size:11px; font-weight:700; text-transform:lowercase; }
+        .ann-sheet.ann-chooser .ann-row .ann-badge::first-letter { text-transform:uppercase; }
+        .ann-sheet.ann-chooser .ann-footnote { font-size:12px; color:var(--look-faint); margin:6px 6px 0; }
+        /* Region chips: one line, ellipsis (a subscription's "renews in N days" wrapped over the map). */
+        .region-card-badge { max-width:calc(100% - 18px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; box-sizing:border-box; }
         #mweb-overlay { z-index:4100; }
         #mweb-overlay .zoom-dialog { position:relative; max-width:680px; width:calc(100% - 24px); margin:auto; text-align:left; }
         .mweb-x { position:absolute; top:10px; right:10px; z-index:5; width:32px; height:32px; border:none; border-radius:50%; background:rgba(255,255,255,0.92); color:#455A64; font-size:20px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; box-shadow:0 1px 4px rgba(0,0,0,0.18); }
@@ -1357,6 +1555,12 @@
         .mweb-go:hover { background:#0B4E44; }
         .mweb-play { align-self:center; display:inline-flex; align-items:center; gap:7px; margin-top:-4px; padding:6px 8px; font-size:13px; font-weight:600; color:#1B5E20; text-decoration:none; }
         .mweb-play:hover { text-decoration:underline; }
+        /* 261: the sheet names the app whose store link was tapped (mweb-for-ios / mweb-for-android). */
+        .mweb-play-ios { align-self:center; display:inline-flex; align-items:center; gap:7px; margin-top:-4px; padding:6px 8px; font-size:13px; font-weight:600; color:#1D1D1F; text-decoration:none; }
+        .mweb-play-ios:hover { text-decoration:underline; }
+        #mweb-overlay:not(.mweb-for-ios) .mweb-play-ios, #mweb-overlay.mweb-for-ios .mweb-play,
+        #mweb-overlay:not(.mweb-for-ios) .mweb-w-ios, #mweb-overlay:not(.mweb-for-android) .mweb-w-android,
+        #mweb-overlay.mweb-for-ios .mweb-w-both, #mweb-overlay.mweb-for-android .mweb-w-both { display:none !important; }
         /* Copy for a phone vs a computer, and for "came from a Play link" vs "from the card". */
         #mweb-overlay.mweb-on-phone .mweb-pc, #mweb-overlay:not(.mweb-on-phone) .mweb-ph,
         #mweb-overlay.mweb-from-play .mweb-k-web, #mweb-overlay:not(.mweb-from-play) .mweb-k-play { display:none !important; }
@@ -1425,44 +1629,58 @@
         @keyframes dp-progress-sweep { 0% { left:-40%; } 100% { left:100%; } }
         #dp-progress-bar.indeterminate { width:40% !important; animation:dp-progress-sweep 1.1s ease-in-out infinite; transition:none; }
 
-        /* First-visit disclaimer */
-        .disclaimer-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:20000; display:flex; align-items:center; justify-content:center; padding:16px; box-sizing:border-box; }
-        .disclaimer-box { background:#fff; border-radius:14px; max-width:540px; width:100%; max-height:90vh; display:flex; flex-direction:column; box-shadow:0 8px 32px rgba(0,0,0,0.3); }
-        .disclaimer-title { font-size:18px; font-weight:800; color:#C62828; text-align:center; padding:20px 24px 14px; letter-spacing:0.5px; }
-        .disclaimer-body { padding:0 24px 16px; font-size:14px; color:#333; line-height:1.6; overflow-y:auto; flex:1; }
+        /* First-visit disclaimer - 258: the apps' neutral disclaimer card (owner's mock-up
+           2026-12-06): document icon tile, sentence-case ink title, numbered circles, blue I Agree.
+           CSS ONLY: "I Agree" is remembered by a hash of the overlay's text (disclaimerSig), so the
+           words, their case in the markup and the elements stay exactly as they were. */
+        .disclaimer-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:20000; display:flex; align-items:center; justify-content:center; padding:16px; box-sizing:border-box; }
+        .disclaimer-box { background:#fff; border-radius:28px; max-width:540px; width:100%; max-height:90vh; display:flex; flex-direction:column; box-shadow:var(--lkn-card-shadow); overflow:hidden; }
+        .disclaimer-title { display:flex; flex-direction:column; align-items:center; gap:12px; font-size:22px; font-weight:700; color:var(--lkn-ink); text-align:center; padding:26px 24px 14px; letter-spacing:-0.2px; text-transform:lowercase; }
+        .disclaimer-title-text { display:block; }
+        .disclaimer-title-text::first-letter { text-transform:uppercase; }
+        .disclaimer-title::before { content:""; width:52px; height:52px; border-radius:15px; flex-shrink:0;
+            background:var(--lkn-tile) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24' fill='none' stroke='%233A3A3C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M16 13H8M16 17H8M10 9H8'/%3E%3C/svg%3E") no-repeat center; }
+        .disclaimer-body { padding:0 26px 16px; font-size:14.5px; color:var(--lkn-glyph); line-height:1.6; overflow-y:auto; flex:1; }
         .disclaimer-body p { margin:0 0 12px; }
         .disclaimer-body p:last-child { margin-bottom:0; }
-        .disclaimer-body strong { color:#212121; }
-        .disclaimer-section-title { font-weight:700; color:#C62828; font-size:14px; margin:14px 0 8px; }
-        .disclaimer-list { padding-left:20px; margin:0 0 12px; }
-        .disclaimer-list li { margin-bottom:2px; }
-        .disclaimer-italic { font-style:italic; color:#555; font-size:13px; }
-        .disclaimer-actions { display:flex; gap:12px; padding:14px 24px 20px; justify-content:flex-end; flex-shrink:0; border-top:1px solid #eee; }
-        .disclaimer-btn { padding:10px 28px; border:none; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; }
-        /* Button colors meet WCAG AA contrast (4.5:1) for white text. */
-        .disclaimer-btn-disagree { background:#C62828; color:#fff; }
-        .disclaimer-btn-disagree:hover { background:#B71C1C; }
-        .disclaimer-btn-agree { background:#2E7D32; color:#fff; }
-        .disclaimer-btn-agree:hover { background:#1B5E20; }
+        .disclaimer-body strong { color:var(--lkn-ink); font-weight:600; }
+        .disclaimer-section-title { font-weight:600; color:var(--lkn-ink); font-size:16px; margin:18px 0 8px; text-transform:lowercase; }
+        .disclaimer-section-title::first-letter { text-transform:uppercase; }
+        .disclaimer-list { list-style:none; counter-reset:dl; padding:12px 14px; margin:0 0 14px; background:var(--lkn-fill); border-radius:16px; }
+        .disclaimer-list li { counter-increment:dl; position:relative; padding-left:36px; margin-bottom:10px; min-height:24px; }
+        .disclaimer-list li:last-child { margin-bottom:0; }
+        .disclaimer-list li::before { content:counter(dl); position:absolute; left:0; top:0; width:24px; height:24px; border-radius:50%; background:#fff; border:1px solid var(--lkn-hairline); box-sizing:border-box; color:var(--lkn-ink); font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center; }
+        .disclaimer-italic { font-style:italic; color:var(--lkn-secondary); font-size:13px; }
+        .disclaimer-actions { display:flex; gap:10px; padding:14px 24px 22px; justify-content:flex-end; flex-shrink:0; border-top:1px solid var(--lkn-hairline); }
+        .disclaimer-btn { padding:12px 28px; border:none; border-radius:999px; font-size:15px; font-weight:600; cursor:pointer; font-family:inherit; }
+        /* Disagree = the grey secondary pill, I Agree = the apps' one blue main button. */
+        .disclaimer-btn-disagree { background:var(--lkn-fill); color:var(--lkn-ink); }
+        .disclaimer-btn-disagree:hover { background:#EBEBEF; }
+        .disclaimer-btn-agree { background:var(--lkn-accent); color:#fff; }
+        .disclaimer-btn-agree:hover { background:var(--lkn-accent-hover); }
         @media (max-width:480px) {
-            .disclaimer-title { font-size:16px; padding:16px 18px 12px; }
-            .disclaimer-body { padding:14px 18px; font-size:13px; }
-            .disclaimer-actions { padding:12px 14px 14px; }
+            .disclaimer-overlay { align-items:flex-end; padding:0; }
+            .disclaimer-box { border-radius:28px 28px 0 0; max-height:94vh; }
+            .disclaimer-title { font-size:20px; padding:22px 18px 12px; }
+            .disclaimer-body { padding:0 18px 14px; font-size:13.5px; }
+            .disclaimer-actions { padding:12px 16px 16px; }
+            .disclaimer-btn { flex:1; }
         }
 
         /* Install buttons */
-        .sidebar-install-btn { display:inline-flex; align-items:center; gap:10px; margin:0 auto 12px; padding:10px 18px; background:#E0F2F1; color:#00695C; border:1px solid #80CBC4; border-radius:22px; cursor:pointer; text-align:left; transition:background 0.15s,border-color 0.15s,transform 0.12s; font-family:inherit; font-size:13px; box-shadow:0 1px 3px rgba(0,105,92,0.12); }
-        .sidebar-install-btn:hover { background:#B2DFDB; border-color:#4DB6AC; }
+        /* 258 Look: white pills with a blue icon tile under the region grid. */
+        .sidebar-install-btn { display:inline-flex; align-items:center; gap:10px; margin:0 auto 12px; padding:8px 18px 8px 8px; background:#fff; color:var(--look-ink); border:1px solid transparent; border-radius:24px; cursor:pointer; text-align:left; transition:background 0.15s,border-color 0.15s,transform 0.12s; font-family:inherit; font-size:13px; box-shadow:var(--look-shadow); }
+        .sidebar-install-btn:hover { background:#FAFBFF; border-color:#D6E2FB; }
         .sidebar-install-btn:active { transform:scale(0.97); }
-        .sidebar-install-icon { width:18px; height:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#00695C; }
+        .sidebar-install-icon { width:30px; height:30px; border-radius:50%; background:var(--look-blue-soft); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--look-blue); }
         .sidebar-install-text { display:flex; align-items:baseline; gap:8px; }
-        .sidebar-install-title { font-size:13px; font-weight:600; color:#00695C; }
-        .sidebar-install-sub { font-size:12px; color:#00897B; }
-        .sidebar-install-btn.installed { background:#E8F5E9; color:#2E7D32; border-color:#A5D6A7; cursor:default; }
-        .sidebar-install-btn.installed:hover { background:#E8F5E9; border-color:#A5D6A7; }
-        .sidebar-install-btn.installed .sidebar-install-title { color:#2E7D32; }
-        .sidebar-install-btn.installed .sidebar-install-icon { color:#2E7D32; }
-        .sidebar-install-btn.installed .sidebar-install-sub { color:#388E3C; }
+        .sidebar-install-title { font-size:14px; font-weight:600; color:var(--look-ink); }
+        .sidebar-install-sub { font-size:12px; color:var(--look-muted); }
+        .sidebar-install-btn.installed { background:var(--look-owned-fill); color:var(--look-green); border-color:var(--look-owned-border); cursor:default; }
+        .sidebar-install-btn.installed:hover { background:var(--look-owned-fill); border-color:var(--look-owned-border); }
+        .sidebar-install-btn.installed .sidebar-install-title { color:var(--look-green); }
+        .sidebar-install-btn.installed .sidebar-install-icon { color:var(--look-green); background:var(--look-green-soft); }
+        .sidebar-install-btn.installed .sidebar-install-sub { color:var(--look-green); }
         .bottombar-install-btn { display:inline-flex; align-items:center; gap:5px; padding:6px 12px; border:1px solid #B2DFDB; border-radius:16px; background:#E0F2F1; color:#00695C; font-size:12px; font-weight:600; cursor:pointer; font-family:inherit; transition:background 0.15s; white-space:nowrap; }
         .bottombar-install-btn:hover { background:#B2DFDB; border-color:#4DB6AC; }
         .bottombar-install-btn.installed { background:#E8F5E9; color:#2E7D32; border-color:#A5D6A7; cursor:default; }
@@ -1798,7 +2016,7 @@
         }
     }
 
-    /* ---- Splash handoff + search-bar mascot (226-228) ----------------------
+    /* ---- Splash handoff + corner mascot (staging 226) ----------------------
        _liftSplash adds .mm-handoff: the words go first, the white card thins out
        around the mascot while it glides into #mm-badge, and the banner and backdrop
        hold for the usual 250 ms grace (the first plan tiles land under them) before
@@ -1939,7 +2157,7 @@
 
     <!-- Top search row -->
     <div class="top-search-row">
-        <!-- Search-bar mascot (226-228). When the map is ready the splash mascot glides
+        <!-- Search-bar mascot (staging 227). When the map is ready the splash mascot glides
              into this slot (_mmFlyToBadge in the app JS) and stays, so it takes no map space.
              Decorative only: no tap (pointer-events:none). The slot is always laid out, so
              nothing in the bar shifts when it lands. It reuses the splash artwork with <use>,
@@ -2334,6 +2552,10 @@
         </div>
         <div class="layer-section">
             <div class="layer-section-title">Get the App</div>
+            <a href="https://apps.apple.com/in/app/development-plans-gis/id6841358331" target="_blank" rel="noopener" data-ios-app style="display:flex;align-items:center;gap:10px;width:100%;padding:12px;border:1px solid #dadce0;border-radius:8px;background:#fff;text-decoration:none;font-size:14px;color:#333;font-family:inherit;text-align:left;margin-bottom:8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#111" aria-hidden="true" style="flex-shrink:0;"><path d="M16.37 12.62c-.02-2.24 1.83-3.32 1.91-3.37-1.04-1.52-2.66-1.73-3.24-1.75-1.38-.14-2.69.81-3.39.81-.7 0-1.78-.79-2.92-.77-1.5.02-2.89.87-3.66 2.22-1.56 2.71-.4 6.72 1.12 8.92.74 1.08 1.63 2.29 2.79 2.25 1.12-.05 1.54-.72 2.89-.72 1.35 0 1.73.72 2.91.7 1.2-.02 1.97-1.1 2.7-2.18.85-1.25 1.2-2.46 1.22-2.52-.03-.01-2.34-.9-2.33-3.59zM14.15 6.05c.62-.75 1.03-1.78.92-2.82-.89.04-1.96.59-2.6 1.34-.57.66-1.07 1.71-.94 2.73.99.08 2-.5 2.62-1.25z"/></svg>
+                iPhone &amp; iPad &mdash; App Store
+            </a>
             <a href="https://play.google.com/store/apps/details?id=com.himanshu.gis&hl=en_IN" target="_blank" rel="noopener" data-android-app style="display:flex;align-items:center;gap:10px;width:100%;padding:12px;border:1px solid #dadce0;border-radius:8px;background:#fff;text-decoration:none;font-size:14px;color:#333;font-family:inherit;text-align:left;">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="#1B5E20" style="flex-shrink:0;"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.2l2.807 1.626a1 1 0 010 1.734l-2.808 1.626L15.206 12l2.492-2.493zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
                 Android &mdash; Google Play
@@ -2511,7 +2733,7 @@
             </div>
             <h3>Sign in required</h3>
             <p id="auth-dialog-desc">Sign in with your Google account to complete the purchase.</p>
-            <div id="auth-dialog-weblabel" style="display:none;background:#fff8e1;padding:10px 12px;border-radius:8px;border-left:3px solid #f9a825;margin:-12px 0 20px;font-size:12.5px;line-height:1.45;color:#5d4037;text-align:left;">&#9888;&#65039; <strong>Web access only.</strong> Does <strong>NOT</strong> activate access on Android. Website and Android are separate platforms and require separate purchases.</div>
+            <div id="auth-dialog-weblabel" style="display:none;background:#fff8e1;padding:10px 12px;border-radius:8px;border-left:3px solid #f9a825;margin:-12px 0 20px;font-size:12.5px;line-height:1.45;color:#5d4037;text-align:left;">&#9888;&#65039; <strong>Web access only.</strong> Does <strong>NOT</strong> activate access in the iPhone or Android app. The website and each app are separate platforms and require separate purchases.</div>
             <p style="margin:-16px 0 24px;font-size:12px;color:#80868b;line-height:1.5;">We only use your Google account for secure sign-in and purchase sync. We do not send promotional messages, access your emails, or share your data.</p>
             <button class="auth-dialog-btn" id="auth-dialog-signin">
                 <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#34A853" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59A14.5 14.5 0 019.5 24c0-1.59.28-3.14.76-4.59l-7.98-6.19A23.99 23.99 0 000 24c0 3.77.87 7.35 2.56 10.78l7.97-6.19z"/><path fill="#EA4335" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
@@ -2557,7 +2779,7 @@
          inline style, so the CSS display:flex applies when it is actually shown. -->
     <div class="disclaimer-overlay" id="disclaimer-overlay" style="display:none">
         <div class="disclaimer-box">
-            <div class="disclaimer-title">IMPORTANT DISCLAIMER</div>
+            <div class="disclaimer-title"><span class="disclaimer-title-text">IMPORTANT DISCLAIMER</span></div>
             <div class="disclaimer-body">
                 <p>This is a privately developed GIS visualization and mapping application.</p>
                 <p><strong>This app is NOT affiliated with, endorsed by, or connected to any government agency or authority.</strong> It does NOT represent a government entity and does NOT provide official government data, legal records, or authoritative planning information.</p>
@@ -2594,6 +2816,15 @@
                 <div style="min-width:0;">
                     <div style="font-weight:700;font-size:14px;color:#0078D4;">Microsoft Store</div>
                     <div style="font-size:12px;color:#666;margin-top:1px;">Native Windows desktop app</div>
+                </div>
+            </a>
+            <a href="https://apps.apple.com/in/app/development-plans-gis/id6841358331" target="_blank" rel="noopener" data-ios-app style="display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid #D2D2D7;border-radius:12px;background:#FAFAFC;text-decoration:none;color:#333;margin-bottom:10px;transition:background 0.15s;">
+                <div style="width:40px;height:40px;border-radius:10px;background:#1D1D1F;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.37 12.62c-.02-2.24 1.83-3.32 1.91-3.37-1.04-1.52-2.66-1.73-3.24-1.75-1.38-.14-2.69.81-3.39.81-.7 0-1.78-.79-2.92-.77-1.5.02-2.89.87-3.66 2.22-1.56 2.71-.4 6.72 1.12 8.92.74 1.08 1.63 2.29 2.79 2.25 1.12-.05 1.54-.72 2.89-.72 1.35 0 1.73.72 2.91.7 1.2-.02 1.97-1.1 2.7-2.18.85-1.25 1.2-2.46 1.22-2.52-.03-.01-2.34-.9-2.33-3.59zM14.15 6.05c.62-.75 1.03-1.78.92-2.82-.89.04-1.96.59-2.6 1.34-.57.66-1.07 1.71-.94 2.73.99.08 2-.5 2.62-1.25z"/></svg>
+                </div>
+                <div style="min-width:0;">
+                    <div style="font-weight:700;font-size:14px;color:#1D1D1F;">App Store</div>
+                    <div style="font-size:12px;color:#666;margin-top:1px;">iPhone &amp; iPad app</div>
                 </div>
             </a>
             <a href="https://play.google.com/store/apps/details?id=com.himanshu.gis&hl=en_IN" target="_blank" rel="noopener" data-android-app style="display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid #C8E6C9;border-radius:12px;background:#F8FFF8;text-decoration:none;color:#333;margin-bottom:10px;transition:background 0.15s;">
@@ -2645,7 +2876,7 @@
             <div class="pd-body" style="padding:16px 16px 4px;">
                 <div id="zoom-restrict-info" style="background:#fff8e1;padding:12px 14px;border-radius:8px;border-left:3px solid #f9a825;margin:0 0 14px 0;font-size:13px;line-height:1.5;color:#5d4037;">
                     <span id="zoom-restrict-desc">Access high-resolution development plan maps directly in your browser.</span>
-                    <span id="zoom-restrict-weblabel" style="display:block;margin-top:8px;">&#9888;&#65039; <strong>Web access only.</strong> Does <strong>NOT</strong> activate access on Android. Website and Android are separate platforms and require separate purchases.</span>
+                    <span id="zoom-restrict-weblabel" style="display:block;margin-top:8px;">&#9888;&#65039; <strong>Web access only.</strong> Does <strong>NOT</strong> activate access in the iPhone or Android app. The website and each app are separate platforms and require separate purchases.</span>
                 </div>
                 <!-- Plan cards with navigation -->
                 <div class="pd-carousel-wrap" id="pd-plan-tabs">
@@ -2709,7 +2940,7 @@
                             <div class="pdr-covers-label">What this pass covers</div>
                             <ul>
                                 <li class="pdr-ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Website access for <strong id="pd-review-region-2"></strong></span></li>
-                                <li class="pdr-no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Android app &mdash; separate purchase</span></li>
+                                <li class="pdr-no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>iPhone &amp; Android apps &mdash; separate purchases</span></li>
                                 <li class="pdr-no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Other regions &mdash; each needs its own pass</span></li>
                             </ul>
                         </div>
@@ -2739,32 +2970,28 @@
             </div>
             <!-- Footer: mobile hint + support -->
             <div class="pd-footer">
+                <!-- 262 (owner 2026-12-08): the sliding cards again, Android then iPhone (the iPhone app took the
+                     Windows card's place). Tapping either store button opens the "Works on your phone" sheet
+                     first, which says the website works in the phone's browser and that app is a separate purchase. -->
                 <div class="pd-app-hints-row" id="pd-app-hints-scroll">
-                    <div class="pd-mobile-hint pd-hint-web">
-                        <span class="pd-app-icon pd-web-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00796B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
-                        <div class="pd-mobile-hint-text">
-                            <strong>Phone or iPhone?</strong>Use it in your phone&rsquo;s browser or install it as a web app &mdash; same login.
-                        </div>
-                        <button class="pd-play-btn pd-web-btn" type="button" data-mweb-open>See how</button>
-                    </div>
                     <div class="pd-mobile-hint pd-hint-android">
                         <picture><source srcset="AssetsGIS/image-1.webp" type="image/webp"><img class="pd-app-icon" src="AssetsGIS/image-1.png" alt="MapMagician app icon" width="36" height="36" loading="lazy" decoding="async"></picture>
                         <div class="pd-mobile-hint-text">
-                            <strong>Prefer the Android app?</strong>A separate app with its own purchase.
+                            <strong>Android app</strong>For Android phones, with its own purchase.
                         </div>
                         <a class="pd-play-btn" href="https://play.google.com/store/apps/details?id=com.himanshu.gis&hl=en_IN" target="_blank" rel="noopener" data-android-app>
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="#1B5E20"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.2l2.807 1.626a1 1 0 010 1.734l-2.808 1.626L15.206 12l2.492-2.493zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
                             Google Play
                         </a>
                     </div>
-                    <div class="pd-mobile-hint pd-hint-desktop">
+                    <div class="pd-mobile-hint pd-hint-ios">
                         <picture><source srcset="AssetsGIS/image-1.webp" type="image/webp"><img class="pd-app-icon" src="AssetsGIS/image-1.png" alt="MapMagician app icon" width="36" height="36" loading="lazy" decoding="async"></picture>
                         <div class="pd-mobile-hint-text">
-                            <strong>Want desktop app?</strong>Get MapMagician from the Microsoft Store.
+                            <strong>iPhone app</strong>For iPhone &amp; iPad, with its own purchase.
                         </div>
-                        <a class="pd-play-btn pd-ms-btn" href="https://apps.microsoft.com/detail/9PNZDK3DQPL0?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener">
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#0078D4"><path d="M1 1h10v10H1zm12 0h10v10H13zM1 13h10v10H1zm12 0h10v10H13z"/></svg>
-                            Microsoft Store
+                        <a class="pd-play-btn pd-appstore-btn" href="https://apps.apple.com/in/app/development-plans-gis/id6841358331" target="_blank" rel="noopener" data-ios-app>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M16.37 12.62c-.02-2.24 1.83-3.32 1.91-3.37-1.04-1.52-2.66-1.73-3.24-1.75-1.38-.14-2.69.81-3.39.81-.7 0-1.78-.79-2.92-.77-1.5.02-2.89.87-3.66 2.22-1.56 2.71-.4 6.72 1.12 8.92.74 1.08 1.63 2.29 2.79 2.25 1.12-.05 1.54-.72 2.89-.72 1.35 0 1.73.72 2.91.7 1.2-.02 1.97-1.1 2.7-2.18.85-1.25 1.2-2.46 1.22-2.52-.03-.01-2.34-.9-2.33-3.59zM14.15 6.05c.62-.75 1.03-1.78.92-2.82-.89.04-1.96.59-2.6 1.34-.57.66-1.07 1.71-.94 2.73.99.08 2-.5 2.62-1.25z"/></svg>
+                            App Store
                         </a>
                     </div>
                 </div>
@@ -2796,13 +3023,13 @@
                             </div>
                             <div class="mweb-status"><span>9:41</span><svg viewBox="0 0 64 14" fill="#111"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1"/><rect x="10" y="3" width="3" height="11" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1"/><path d="M30 13.5l-2.6-3a3.6 3.6 0 0 1 5.2 0zM24.4 7.2a8.2 8.2 0 0 1 11.2 0l-1.6 1.8a5.8 5.8 0 0 0-8 0zM21.5 4a12.4 12.4 0 0 1 17 0l-1.6 1.8a10 10 0 0 0-13.8 0z"/><rect x="43" y="1.5" width="18" height="11" rx="3" fill="none" stroke="#111" stroke-width="1.4"/><rect x="45" y="3.5" width="12" height="7" rx="1.5"/><rect x="62" y="5" width="1.8" height="4" rx=".9"/></svg></div>
                             <div class="mweb-island"></div>
-                            <div class="mweb-url"><span><svg viewBox="0 0 24 24" fill="#555"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v13h14V9zm-8 0V7a3 3 0 0 1 6 0v2z"/></svg>mapmagician.in</span></div>
+                            <div class="mweb-url"><span><svg viewBox="0 0 24 24" fill="#555"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v13h14V9zm-8 0V7a3 3 0 0 1 6 0v2z"/></svg><span class="mweb-site-bare">mapmagician.in</span></span></div>
                         </div>
                     </div>
                 </div>
                 <div class="mweb-head">
                     <div class="mweb-kicker"><span class="mweb-k-play">Before you install</span><span class="mweb-k-web">No app needed</span></div>
-                    <h3 id="mweb-title"><span class="mweb-pc">MapMagician works on your phone &mdash; in the browser</span><span class="mweb-ph">This website works right here on your phone</span></h3>
+                    <h3 id="mweb-title"><span class="mweb-pc"><span class="mweb-site-name">MapMagician</span> works on your phone &mdash; in the browser</span><span class="mweb-ph">This website works right here on your phone</span></h3>
                 </div>
                 <div class="mweb-body">
                     <ul class="mweb-list">
@@ -2811,15 +3038,16 @@
                         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Your pass works on phone <strong>and</strong> computer &mdash; no app, nothing extra to pay</span></li>
                         <li class="mweb-pc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>On Android it can also be <strong>installed as a web app</strong> &mdash; no Play Store needed</span></li>
                     </ul>
-                    <div class="mweb-qr mweb-pc"><svg viewBox="-2 -2 33 33" width="112" height="112" shape-rendering="crispEdges" aria-hidden="true"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path fill="#0B3F37" d="M0 0h7v1h-7zM11 0h1v1h-1zM13 0h2v1h-2zM16 0h4v1h-4zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h3v1h-3zM13 1h4v1h-4zM18 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM13 2h1v1h-1zM17 2h2v1h-2zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h2v1h-2zM13 3h2v1h-2zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h2v1h-2zM13 4h6v1h-6zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h2v1h-2zM13 5h7v1h-7zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM11 7h1v1h-1zM14 7h2v1h-2zM17 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM5 8h2v1h-2zM8 8h1v1h-1zM10 8h1v1h-1zM15 8h2v1h-2zM19 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM2 9h2v1h-2zM8 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM20 9h3v1h-3zM25 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM3 10h4v1h-4zM9 10h1v1h-1zM18 10h2v1h-2zM21 10h2v1h-2zM25 10h3v1h-3zM1 11h1v1h-1zM3 11h1v1h-1zM7 11h2v1h-2zM10 11h2v1h-2zM14 11h3v1h-3zM18 11h1v1h-1zM20 11h1v1h-1zM23 11h2v1h-2zM26 11h2v1h-2zM0 12h2v1h-2zM3 12h1v1h-1zM5 12h4v1h-4zM10 12h1v1h-1zM12 12h1v1h-1zM17 12h1v1h-1zM20 12h3v1h-3zM25 12h1v1h-1zM27 12h2v1h-2zM0 13h1v1h-1zM3 13h2v1h-2zM7 13h2v1h-2zM10 13h3v1h-3zM19 13h3v1h-3zM23 13h1v1h-1zM0 14h1v1h-1zM3 14h6v1h-6zM10 14h1v1h-1zM16 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM25 14h4v1h-4zM2 15h1v1h-1zM4 15h2v1h-2zM9 15h1v1h-1zM13 15h3v1h-3zM17 15h1v1h-1zM19 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM0 16h2v1h-2zM4 16h4v1h-4zM9 16h2v1h-2zM13 16h3v1h-3zM17 16h2v1h-2zM20 16h2v1h-2zM23 16h1v1h-1zM27 16h1v1h-1zM1 17h2v1h-2zM4 17h2v1h-2zM7 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM16 17h2v1h-2zM22 17h2v1h-2zM25 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h2v1h-2zM6 18h1v1h-1zM11 18h3v1h-3zM16 18h2v1h-2zM22 18h2v1h-2zM27 18h2v1h-2zM4 19h1v1h-1zM10 19h1v1h-1zM12 19h2v1h-2zM17 19h6v1h-6zM27 19h2v1h-2zM0 20h1v1h-1zM3 20h2v1h-2zM6 20h2v1h-2zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h3v1h-3zM20 20h5v1h-5zM26 20h1v1h-1zM8 21h2v1h-2zM11 21h1v1h-1zM13 21h1v1h-1zM19 21h2v1h-2zM24 21h1v1h-1zM26 21h3v1h-3zM0 22h7v1h-7zM9 22h1v1h-1zM11 22h1v1h-1zM13 22h2v1h-2zM16 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h4v1h-4zM13 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h4v1h-4zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM9 24h1v1h-1zM11 24h2v1h-2zM14 24h1v1h-1zM17 24h1v1h-1zM20 24h5v1h-5zM27 24h2v1h-2zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h4v1h-4zM13 25h2v1h-2zM17 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM24 25h4v1h-4zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM11 26h2v1h-2zM14 26h1v1h-1zM16 26h3v1h-3zM24 26h3v1h-3zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM11 27h2v1h-2zM14 27h2v1h-2zM17 27h4v1h-4zM22 27h1v1h-1zM24 27h1v1h-1zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h1v1h-1zM14 28h1v1h-1zM16 28h2v1h-2zM20 28h2v1h-2zM23 28h2v1h-2zM27 28h1v1h-1z"/></svg><div><strong>Scan with your phone&rsquo;s camera</strong>or open <b>www.mapmagician.in</b> in its browser.</div></div>
+                    <div class="mweb-qr mweb-pc"><svg id="mweb-qr-svg" viewBox="-2 -2 33 33" width="112" height="112" shape-rendering="crispEdges" aria-hidden="true"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path fill="#0B3F37" d="M0 0h7v1h-7zM11 0h1v1h-1zM13 0h2v1h-2zM16 0h4v1h-4zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h3v1h-3zM13 1h4v1h-4zM18 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM13 2h1v1h-1zM17 2h2v1h-2zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h2v1h-2zM13 3h2v1h-2zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h2v1h-2zM13 4h6v1h-6zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h2v1h-2zM13 5h7v1h-7zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM11 7h1v1h-1zM14 7h2v1h-2zM17 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM5 8h2v1h-2zM8 8h1v1h-1zM10 8h1v1h-1zM15 8h2v1h-2zM19 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM2 9h2v1h-2zM8 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM20 9h3v1h-3zM25 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM3 10h4v1h-4zM9 10h1v1h-1zM18 10h2v1h-2zM21 10h2v1h-2zM25 10h3v1h-3zM1 11h1v1h-1zM3 11h1v1h-1zM7 11h2v1h-2zM10 11h2v1h-2zM14 11h3v1h-3zM18 11h1v1h-1zM20 11h1v1h-1zM23 11h2v1h-2zM26 11h2v1h-2zM0 12h2v1h-2zM3 12h1v1h-1zM5 12h4v1h-4zM10 12h1v1h-1zM12 12h1v1h-1zM17 12h1v1h-1zM20 12h3v1h-3zM25 12h1v1h-1zM27 12h2v1h-2zM0 13h1v1h-1zM3 13h2v1h-2zM7 13h2v1h-2zM10 13h3v1h-3zM19 13h3v1h-3zM23 13h1v1h-1zM0 14h1v1h-1zM3 14h6v1h-6zM10 14h1v1h-1zM16 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM25 14h4v1h-4zM2 15h1v1h-1zM4 15h2v1h-2zM9 15h1v1h-1zM13 15h3v1h-3zM17 15h1v1h-1zM19 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM0 16h2v1h-2zM4 16h4v1h-4zM9 16h2v1h-2zM13 16h3v1h-3zM17 16h2v1h-2zM20 16h2v1h-2zM23 16h1v1h-1zM27 16h1v1h-1zM1 17h2v1h-2zM4 17h2v1h-2zM7 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM16 17h2v1h-2zM22 17h2v1h-2zM25 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h2v1h-2zM6 18h1v1h-1zM11 18h3v1h-3zM16 18h2v1h-2zM22 18h2v1h-2zM27 18h2v1h-2zM4 19h1v1h-1zM10 19h1v1h-1zM12 19h2v1h-2zM17 19h6v1h-6zM27 19h2v1h-2zM0 20h1v1h-1zM3 20h2v1h-2zM6 20h2v1h-2zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h3v1h-3zM20 20h5v1h-5zM26 20h1v1h-1zM8 21h2v1h-2zM11 21h1v1h-1zM13 21h1v1h-1zM19 21h2v1h-2zM24 21h1v1h-1zM26 21h3v1h-3zM0 22h7v1h-7zM9 22h1v1h-1zM11 22h1v1h-1zM13 22h2v1h-2zM16 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h4v1h-4zM13 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h4v1h-4zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM9 24h1v1h-1zM11 24h2v1h-2zM14 24h1v1h-1zM17 24h1v1h-1zM20 24h5v1h-5zM27 24h2v1h-2zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h4v1h-4zM13 25h2v1h-2zM17 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM24 25h4v1h-4zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM11 26h2v1h-2zM14 26h1v1h-1zM16 26h3v1h-3zM24 26h3v1h-3zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM11 27h2v1h-2zM14 27h2v1h-2zM17 27h4v1h-4zM22 27h1v1h-1zM24 27h1v1h-1zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h1v1h-1zM14 28h1v1h-1zM16 28h2v1h-2zM20 28h2v1h-2zM23 28h2v1h-2zM27 28h1v1h-1z"/></svg><div><strong>Scan with your phone&rsquo;s camera</strong>or open <b class="mweb-site-host">www.mapmagician.in</b> in its browser.</div></div>
                     <div class="mweb-install mweb-ph" id="mweb-install" hidden>
                         <span class="mweb-install-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg></span>
                         <div class="mweb-install-txt"><strong>Install it as a web app</strong><span id="mweb-install-sub">Free &mdash; adds it to your home screen, same login.</span></div>
                         <button class="mweb-install-btn" id="mweb-install-btn" type="button">Install</button>
                     </div>
-                    <div class="mweb-warn">&#9888;&#65039; <strong>The Android app is a separate purchase.</strong> Website and app passes don&rsquo;t unlock each other.</div>
+                    <div class="mweb-warn">&#9888;&#65039; <strong><span class="mweb-w-android">The Android app is a separate purchase.</span><span class="mweb-w-ios">The iPhone app is a separate purchase.</span><span class="mweb-w-both">The iPhone and Android apps are separate purchases.</span></strong> Website and app passes don&rsquo;t unlock each other.</div>
                     <button class="mweb-go" id="mweb-continue" type="button"><span class="mweb-pc">Got it &mdash; I&rsquo;ll use the website</span><span class="mweb-ph">Got it &mdash; continue here</span></button>
                     <a class="mweb-play" id="mweb-play" href="https://play.google.com/store/apps/details?id=com.himanshu.gis&hl=en_IN" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="#1B5E20"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.2l2.807 1.626a1 1 0 010 1.734l-2.808 1.626L15.206 12l2.492-2.493zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>I still want the Android app (separate purchase)</a>
+                    <a class="mweb-play-ios" id="mweb-appstore" href="https://apps.apple.com/in/app/development-plans-gis/id6841358331" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="#1D1D1F" aria-hidden="true"><path d="M16.37 12.62c-.02-2.24 1.83-3.32 1.91-3.37-1.04-1.52-2.66-1.73-3.24-1.75-1.38-.14-2.69.81-3.39.81-.7 0-1.78-.79-2.92-.77-1.5.02-2.89.87-3.66 2.22-1.56 2.71-.4 6.72 1.12 8.92.74 1.08 1.63 2.29 2.79 2.25 1.12-.05 1.54-.72 2.89-.72 1.35 0 1.73.72 2.91.7 1.2-.02 1.97-1.1 2.7-2.18.85-1.25 1.2-2.46 1.22-2.52-.03-.01-2.34-.9-2.33-3.59zM14.15 6.05c.62-.75 1.03-1.78.92-2.82-.89.04-1.96.59-2.6 1.34-.57.66-1.07 1.71-.94 2.73.99.08 2-.5 2.62-1.25z"/></svg>I still want the iPhone app (separate purchase)</a>
                 </div>
             </div>
         </div>
@@ -2885,7 +3113,7 @@
             <div style="padding:20px;">
                 <div style="background:#fff8e1;padding:12px 14px;border-radius:8px;border-left:3px solid #f9a825;margin:0 0 16px 0;font-size:13px;line-height:1.5;color:#5d4037;text-align:left;">
                     <span id="village-purchase-desc"></span>
-                    <span style="display:block;margin-top:8px;">&#9888;&#65039; <strong>Web access only.</strong> Does <strong>NOT</strong> activate access on Android. Website and Android are separate platforms and require separate purchases.</span>
+                    <span style="display:block;margin-top:8px;">&#9888;&#65039; <strong>Web access only.</strong> Does <strong>NOT</strong> activate access in the iPhone or Android app. The website and each app are separate platforms and require separate purchases.</span>
                 </div>
                 <div id="village-purchase-price" style="background:#FAFAFA;border:1px solid #E0E0E0;border-radius:12px;padding:16px;text-align:center;margin-bottom:16px;">
                     <span style="font-size:36px;font-weight:800;color:#212121;" id="village-price-amount">&#8377;--</span>
@@ -2896,32 +3124,28 @@
             </div>
             <!-- Footer: Android / Windows app hints (one-at-a-time, auto-cycles like DP dialog) -->
             <div class="pd-footer">
+                <!-- 262 (owner 2026-12-08): the sliding cards again, Android then iPhone (the iPhone app took the
+                     Windows card's place). Tapping either store button opens the "Works on your phone" sheet
+                     first, which says the website works in the phone's browser and that app is a separate purchase. -->
                 <div class="pd-app-hints-row" id="village-app-hints-scroll">
-                    <div class="pd-mobile-hint pd-hint-web">
-                        <span class="pd-app-icon pd-web-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00796B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
-                        <div class="pd-mobile-hint-text">
-                            <strong>Phone or iPhone?</strong>Use it in your phone&rsquo;s browser or install it as a web app &mdash; same login.
-                        </div>
-                        <button class="pd-play-btn pd-web-btn" type="button" data-mweb-open>See how</button>
-                    </div>
                     <div class="pd-mobile-hint pd-hint-android">
                         <picture><source srcset="AssetsGIS/image-1.webp" type="image/webp"><img class="pd-app-icon" src="AssetsGIS/image-1.png" alt="MapMagician app icon" width="36" height="36" loading="lazy" decoding="async"></picture>
                         <div class="pd-mobile-hint-text">
-                            <strong>Prefer the Android app?</strong>A separate app with its own purchase.
+                            <strong>Android app</strong>For Android phones, with its own purchase.
                         </div>
                         <a class="pd-play-btn" href="https://play.google.com/store/apps/details?id=com.himanshu.gis&hl=en_IN" target="_blank" rel="noopener" data-android-app>
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="#1B5E20"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.2l2.807 1.626a1 1 0 010 1.734l-2.808 1.626L15.206 12l2.492-2.493zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
                             Google Play
                         </a>
                     </div>
-                    <div class="pd-mobile-hint pd-hint-desktop">
+                    <div class="pd-mobile-hint pd-hint-ios">
                         <picture><source srcset="AssetsGIS/image-1.webp" type="image/webp"><img class="pd-app-icon" src="AssetsGIS/image-1.png" alt="MapMagician app icon" width="36" height="36" loading="lazy" decoding="async"></picture>
                         <div class="pd-mobile-hint-text">
-                            <strong>Want desktop app?</strong>Get MapMagician from the Microsoft Store.
+                            <strong>iPhone app</strong>For iPhone &amp; iPad, with its own purchase.
                         </div>
-                        <a class="pd-play-btn pd-ms-btn" href="https://apps.microsoft.com/detail/9PNZDK3DQPL0?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener">
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#0078D4"><path d="M1 1h10v10H1zm12 0h10v10H13zM1 13h10v10H1zm12 0h10v10H13z"/></svg>
-                            Microsoft Store
+                        <a class="pd-play-btn pd-appstore-btn" href="https://apps.apple.com/in/app/development-plans-gis/id6841358331" target="_blank" rel="noopener" data-ios-app>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M16.37 12.62c-.02-2.24 1.83-3.32 1.91-3.37-1.04-1.52-2.66-1.73-3.24-1.75-1.38-.14-2.69.81-3.39.81-.7 0-1.78-.79-2.92-.77-1.5.02-2.89.87-3.66 2.22-1.56 2.71-.4 6.72 1.12 8.92.74 1.08 1.63 2.29 2.79 2.25 1.12-.05 1.54-.72 2.89-.72 1.35 0 1.73.72 2.91.7 1.2-.02 1.97-1.1 2.7-2.18.85-1.25 1.2-2.46 1.22-2.52-.03-.01-2.34-.9-2.33-3.59zM14.15 6.05c.62-.75 1.03-1.78.92-2.82-.89.04-1.96.59-2.6 1.34-.57.66-1.07 1.71-.94 2.73.99.08 2-.5 2.62-1.25z"/></svg>
+                            App Store
                         </a>
                     </div>
                 </div>
@@ -3421,6 +3645,15 @@
                 if (n) n.textContent = 'DPplan.com';
                 if (u) u.textContent = 'www.dpplans.com';
                 if (t) t.style.display = '';
+                // 263: the "Works on your phone" sheet names this site and its QR opens the map here
+                // (owner 2026-12-08: "words should change as per dpplans.com or mapmagician.in").
+                function setText(sel, txt) { Array.prototype.forEach.call(document.querySelectorAll(sel), function (e) { e.textContent = txt; }); }
+                setText('.mweb-site-name', 'DPplans.com');
+                setText('.mweb-site-host', 'www.dpplans.com');
+                setText('.mweb-site-bare', 'dpplans.com');
+                var qr = document.querySelector('#mweb-qr-svg path');
+                // QR of https://www.dpplans.com/maps (version 3-M, same 29-module grid as the mapmagician.in one).
+                if (qr) qr.setAttribute('d', 'M0 0h7v1h-7zM8 0h3v1h-3zM12 0h1v1h-1zM17 0h2v1h-2zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM16 1h1v1h-1zM19 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM10 2h4v1h-4zM15 2h6v1h-6zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h2v1h-2zM14 3h3v1h-3zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM12 4h3v1h-3zM16 4h3v1h-3zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM11 5h1v1h-1zM13 5h3v1h-3zM17 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h1v1h-1zM14 7h1v1h-1zM17 7h3v1h-3zM0 8h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h2v1h-2zM13 8h5v1h-5zM19 8h7v1h-7zM28 8h1v1h-1zM1 9h4v1h-4zM8 9h1v1h-1zM17 9h2v1h-2zM22 9h7v1h-7zM6 10h1v1h-1zM8 10h2v1h-2zM12 10h4v1h-4zM17 10h2v1h-2zM22 10h3v1h-3zM28 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM4 11h2v1h-2zM7 11h2v1h-2zM10 11h1v1h-1zM13 11h1v1h-1zM15 11h8v1h-8zM24 11h2v1h-2zM27 11h2v1h-2zM1 12h3v1h-3zM6 12h2v1h-2zM9 12h2v1h-2zM13 12h1v1h-1zM17 12h1v1h-1zM20 12h2v1h-2zM27 12h1v1h-1zM1 13h1v1h-1zM3 13h3v1h-3zM7 13h3v1h-3zM11 13h1v1h-1zM13 13h2v1h-2zM16 13h1v1h-1zM18 13h1v1h-1zM20 13h3v1h-3zM24 13h5v1h-5zM3 14h4v1h-4zM8 14h1v1h-1zM10 14h2v1h-2zM16 14h2v1h-2zM20 14h3v1h-3zM24 14h3v1h-3zM28 14h1v1h-1zM2 15h2v1h-2zM5 15h1v1h-1zM11 15h2v1h-2zM14 15h1v1h-1zM17 15h3v1h-3zM21 15h2v1h-2zM27 15h2v1h-2zM0 16h3v1h-3zM4 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM11 16h7v1h-7zM19 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM27 16h1v1h-1zM0 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM21 17h5v1h-5zM27 17h2v1h-2zM4 18h1v1h-1zM6 18h4v1h-4zM11 18h1v1h-1zM13 18h3v1h-3zM17 18h1v1h-1zM21 18h2v1h-2zM24 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM2 19h3v1h-3zM8 19h1v1h-1zM10 19h2v1h-2zM13 19h1v1h-1zM15 19h3v1h-3zM19 19h4v1h-4zM27 19h2v1h-2zM0 20h3v1h-3zM5 20h5v1h-5zM11 20h1v1h-1zM13 20h1v1h-1zM17 20h1v1h-1zM20 20h6v1h-6zM28 20h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM12 21h3v1h-3zM16 21h1v1h-1zM19 21h2v1h-2zM24 21h1v1h-1zM28 21h1v1h-1zM0 22h7v1h-7zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM16 22h1v1h-1zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h3v1h-3zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM11 23h2v1h-2zM14 23h1v1h-1zM17 23h4v1h-4zM24 23h1v1h-1zM27 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h3v1h-3zM13 24h4v1h-4zM18 24h8v1h-8zM27 24h2v1h-2zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM17 25h2v1h-2zM20 25h2v1h-2zM23 25h1v1h-1zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM9 26h5v1h-5zM15 26h1v1h-1zM18 26h1v1h-1zM21 26h1v1h-1zM25 26h4v1h-4zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM11 27h2v1h-2zM14 27h3v1h-3zM20 27h1v1h-1zM24 27h2v1h-2zM27 27h2v1h-2zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h3v1h-3zM20 28h1v1h-1zM23 28h2v1h-2zM27 28h1v1h-1z');
             });
         }
 
@@ -3614,7 +3847,7 @@
     <!-- Main app logic — extracted to external file so the browser parses but does not
          block on it during initial document parse. defer ensures it executes in document
          order after the inline Firebase init above and before DOMContentLoaded. -->
-    <script src="maps-app.js?v=257" defer></script>
+    <script src="maps-app.js?v=264" defer></script>
 
     <!-- Custom right-click menu for the map (replaces native context menu) -->
     <div class="map-ctx-menu" id="map-ctx-menu">

@@ -1,5 +1,5 @@
-/* maps1-zones.js — Pune airport height zones (staging; loaded by maps1-app.js once the plans are in, as
-   maps1-locks.js is).
+/* maps-zones.js — Pune airport height zones (staging; loaded by maps1-app.js once the plans are in, as
+   maps-locks.js is).
 
    PMRDA's colour-coded zoning map (CCZM) round Pune airport (Lohgaon, "P" zones) and NDA (Khadakwasla, "N"
    zones), the layer CalCall shows from its PMRDA pack: each zone a coloured line with its height limit in the

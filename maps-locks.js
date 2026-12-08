@@ -1,5 +1,5 @@
-/* maps1-locks.js — locked regions: smooth coloured outlines with a quiet "Click to unlock" label (staging;
-   loaded by maps1-app.js once the plans are in, as maps1-support.js / maps1-annotations.js are loaded on
+/* maps-locks.js — locked regions: smooth coloured outlines with a quiet "Click to unlock" label (staging;
+   loaded by maps1-app.js once the plans are in, as maps-support.js / maps-annotations.js are loaded on
    demand).
 
    The iPhone app's look (PlanLocks.swift + RegionOutlines.swift, TestFlight 26) brought to the website. Owner

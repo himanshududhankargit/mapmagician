@@ -157,6 +157,17 @@
           }
         },
         {
+          "@type": "MobileApplication",
+          "name": "Development Plans GIS",
+          "operatingSystem": "iOS",
+          "applicationCategory": "ProductivityApplication",
+          "url": "https://www.mapmagician.in/#development-plan",
+          "downloadUrl": "https://apps.apple.com/in/app/development-plans-gis/id6841358331",
+          "description": "Development Plan and land-use maps over satellite imagery for places across Maharashtra, Hyderabad and Bengaluru, on iPhone and iPad.",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+          "publisher": { "@type": "Organization", "name": "MapMagician", "url": "https://www.mapmagician.in" }
+        },
+        {
           "@type": "WebApplication",
           "name": "Development Plan GIS — MapMagician",
           "url": "https://www.mapmagician.in/maps.html",
@@ -626,6 +637,23 @@
         .app-store-btn img {
             height: 50px;
             width: auto;
+        }
+
+        /* Play + App Store badges side by side. The Play PNG carries transparent padding (its badge
+           is 168 of 250 px tall), so the App Store SVG is drawn at that visible height to match. */
+        .app-card-cta { flex-wrap: wrap; }
+        .store-badges { display: inline-flex; align-items: center; gap: 8px; }
+        .app-store-btn--apple img { height: 34px; }
+        .store-badges-cta { margin-top: 1.5rem; gap: 12px; flex-direction: row !important; }
+        .store-badges-cta .play-store-button { display: inline-flex; align-items: center; }
+        .store-note { font-size: 0.85rem; opacity: 0.8; margin-top: 0.75rem; }
+        /* The "Explore ..." pill used to run past the card edge (live too); let it wrap instead. */
+        .app-card-cta .learn-more-btn { max-width: 100%; white-space: normal; }
+        /* Footer links wrap instead of squeezing into narrow columns; phones drop the "|" dividers. */
+        .footer-links { flex-wrap: wrap; row-gap: 10px; }
+        @media (max-width: 640px) {
+            .footer-links { gap: 10px 18px !important; }
+            .footer-links > span { display: none; }
         }
 
         .learn-more-btn {
@@ -1536,10 +1564,16 @@
                         Access comprehensive development plans across selected regions overlaid on satellite imagery for visualization. Essential for real estate developers, valuers, and urban planners to visualize zoning, analyze land use, and make informed decisions.
                     </div>
                     <div class="app-card-cta">
-                        <a href="https://play.google.com/store/apps/details?id=com.himanshu.gis&hl=en"
-                           target="_blank" class="app-store-btn">
-                            <img src="AssetsGIS/getitonplaystore.png" alt="Get it on Google Play" width="155" height="60" fetchpriority="high" decoding="async">
-                        </a>
+                        <span class="store-badges">
+                            <a href="https://play.google.com/store/apps/details?id=com.himanshu.gis&hl=en"
+                               target="_blank" rel="noopener" class="app-store-btn">
+                                <img src="AssetsGIS/getitonplaystore.png" alt="Get it on Google Play" width="155" height="60" fetchpriority="high" decoding="async">
+                            </a>
+                            <a href="https://apps.apple.com/in/app/development-plans-gis/id6841358331"
+                               target="_blank" rel="noopener" class="app-store-btn app-store-btn--apple">
+                                <img src="AssetsGIS/appstore-badge.svg" alt="Download on the App Store" width="120" height="40" decoding="async">
+                            </a>
+                        </span>
                         <a href="#development-plan" class="learn-more-btn">
                             Explore Development Plan GIS
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1695,32 +1729,27 @@
                     <a class="screenshot mm-hiw-card" href="maps.html" style="aspect-ratio:1/2;background:#24302a" aria-label="How Development Plan GIS works: the magician lays the official Development Plan on the satellite map, pins it to GPS points and zooms to a plot. Opens the map.">
                         <div id="mm-hiw" data-base="AssetsGIS/how-it-works/"></div>
                     </a>
-                    <div class="screenshot" onclick="openFullscreen('AssetsGIS/demo-animation.gif', 'App Demo Animation', 'gis', 0)">
-                        <img src="AssetsGIS/demo-animation.gif" alt="Development Plan GIS demo — Maharashtra DP map overlaid on satellite imagery" width="288" height="640" loading="lazy">
+                    <!-- App screenshots in the apps' current look (App Store listing, 2026-12-08) -->
+                    <div class="screenshot" onclick="openFullscreen('AssetsGIS/app-screens/01-map.webp', 'Development Plans on satellite — see the planned zone of any plot', 'gis', 0)">
+                        <picture><source srcset="AssetsGIS/app-screens/01-map.webp" type="image/webp"><img src="AssetsGIS/app-screens/01-map.jpg" alt="Development Plans on satellite &mdash; see the planned zone of any plot &mdash; Development Plan GIS app" width="720" height="1564" loading="lazy" decoding="async"></picture>
                     </div>
-                    <div class="screenshot" onclick="openFullscreen('AssetsGIS/image-2.png', 'Georeferenced Plans Over Satellite Imagery', 'gis', 1)">
-                        <picture><source srcset="AssetsGIS/image-2.webp" type="image/webp"><img src="AssetsGIS/image-2.png" alt="Georeferenced Plans Over Satellite Imagery — Development Plan GIS" width="678" height="1357" loading="lazy"></picture>
+                    <div class="screenshot" onclick="openFullscreen('AssetsGIS/app-screens/02-legend.webp', 'Every colour explained — the legend of the plan on screen', 'gis', 1)">
+                        <picture><source srcset="AssetsGIS/app-screens/02-legend.webp" type="image/webp"><img src="AssetsGIS/app-screens/02-legend.jpg" alt="Every colour explained &mdash; the legend of the plan on screen &mdash; Development Plan GIS app" width="720" height="1564" loading="lazy" decoding="async"></picture>
                     </div>
-                    <div class="screenshot" onclick="openFullscreen('AssetsGIS/image-3.png', 'Custom Markers and Area Measurement', 'gis', 2)">
-                        <picture><source srcset="AssetsGIS/image-3.webp" type="image/webp"><img src="AssetsGIS/image-3.png" alt="Custom Markers and Area Measurement on Development Plan map" width="678" height="1357" loading="lazy"></picture>
+                    <div class="screenshot" onclick="openFullscreen('AssetsGIS/app-screens/03-home.webp', '150+ locations — Maharashtra, Hyderabad and Bengaluru', 'gis', 2)">
+                        <picture><source srcset="AssetsGIS/app-screens/03-home.webp" type="image/webp"><img src="AssetsGIS/app-screens/03-home.jpg" alt="150+ locations &mdash; Maharashtra, Hyderabad and Bengaluru &mdash; Development Plan GIS app" width="720" height="1564" loading="lazy" decoding="async"></picture>
                     </div>
-                    <div class="screenshot" onclick="openFullscreen('AssetsGIS/image-4.png', 'Download Development Plans', 'gis', 3)">
-                        <picture><source srcset="AssetsGIS/image-4.webp" type="image/webp"><img src="AssetsGIS/image-4.png" alt="Download Development Plans for offline use" width="678" height="1357" loading="lazy"></picture>
+                    <div class="screenshot" onclick="openFullscreen('AssetsGIS/app-screens/04-state.webp', 'Browse by district — find your region in seconds', 'gis', 3)">
+                        <picture><source srcset="AssetsGIS/app-screens/04-state.webp" type="image/webp"><img src="AssetsGIS/app-screens/04-state.jpg" alt="Browse by district &mdash; find your region in seconds &mdash; Development Plan GIS app" width="720" height="1564" loading="lazy" decoding="async"></picture>
                     </div>
-                    <div class="screenshot" onclick="openFullscreen('AssetsGIS/image-5.png', 'Part Development Plan View', 'gis', 4)">
-                        <picture><source srcset="AssetsGIS/image-5.webp" type="image/webp"><img src="AssetsGIS/image-5.png" alt="Part Development Plan View — zoomed-in DP map detail" width="3557" height="2515" loading="lazy"></picture>
+                    <div class="screenshot" onclick="openFullscreen('AssetsGIS/app-screens/05-annotate.webp', 'Mark your site — plots with their area, markers and roads', 'gis', 4)">
+                        <picture><source srcset="AssetsGIS/app-screens/05-annotate.webp" type="image/webp"><img src="AssetsGIS/app-screens/05-annotate.jpg" alt="Mark your site &mdash; plots with their area, markers and roads &mdash; Development Plan GIS app" width="720" height="1564" loading="lazy" decoding="async"></picture>
                     </div>
-                    <div class="screenshot" onclick="openFullscreen('AssetsGIS/image-6.png', 'Main Menu Interface', 'gis', 5)">
-                        <picture><source srcset="AssetsGIS/image-6.webp" type="image/webp"><img src="AssetsGIS/image-6.png" alt="Main Menu Interface — Development Plan GIS Android app" width="1260" height="2800" loading="lazy"></picture>
+                    <div class="screenshot" onclick="openFullscreen('AssetsGIS/app-screens/06-frame.webp', 'Download print-ready maps — A4 sheets with legend and scale', 'gis', 5)">
+                        <picture><source srcset="AssetsGIS/app-screens/06-frame.webp" type="image/webp"><img src="AssetsGIS/app-screens/06-frame.jpg" alt="Download print-ready maps &mdash; A4 sheets with legend and scale &mdash; Development Plan GIS app" width="720" height="1564" loading="lazy" decoding="async"></picture>
                     </div>
-                    <div class="screenshot" onclick="openFullscreen('AssetsGIS/image-7.png', 'Maharashtra Districts Selection', 'gis', 6)">
-                        <picture><source srcset="AssetsGIS/image-7.webp" type="image/webp"><img src="AssetsGIS/image-7.png" alt="Maharashtra Districts Selection — DP map browser" width="1260" height="2800" loading="lazy"></picture>
-                    </div>
-                    <div class="screenshot" onclick="openFullscreen('AssetsGIS/image-8.png', 'Multiple Village Plans View', 'gis', 7)">
-                        <img src="AssetsGIS/image-8.png" alt="Multiple Village Plans View — gaon nakasha overlays" width="1260" height="2800" loading="lazy">
-                    </div>
-                    <div class="screenshot" onclick="openFullscreen('AssetsGIS/image-9.png', 'Village Plan with Survey Numbers', 'gis', 8)">
-                        <img src="AssetsGIS/image-9.png" alt="Village Plan with Survey Numbers — Maharashtra gaon nakasha" width="1260" height="2800" loading="lazy">
+                    <div class="screenshot" onclick="openFullscreen('AssetsGIS/image-5.png', 'A downloaded Part Development Plan', 'gis', 6)">
+                        <picture><source srcset="AssetsGIS/image-5.webp" type="image/webp"><img src="AssetsGIS/image-5.png" alt="A downloaded Part Development Plan &mdash; A4 map with legend" width="3557" height="2515" loading="lazy"></picture>
                     </div>
                 </div>
                 <button class="scroll-button next" onclick="scrollScreenshots('gis', 'right')">
@@ -1798,11 +1827,18 @@
 
             <div class="cta">
                 <h2>Get Development Plan GIS Today</h2>
-                <p>Access development plans for 157+ locations across India</p>
-                <a href="https://play.google.com/store/apps/details?id=com.himanshu.gis&hl=en"
-                   target="_blank" class="play-store-button">
-                    <img src="AssetsGIS/getitonplaystore.png" alt="Get it on Google Play" width="155" height="60" loading="lazy" decoding="async">
-                </a>
+                <p>Access development plans for 157+ locations across India &mdash; on Android and iPhone</p>
+                <div class="cta-buttons store-badges-cta">
+                    <a href="https://play.google.com/store/apps/details?id=com.himanshu.gis&hl=en"
+                       target="_blank" rel="noopener" class="play-store-button">
+                        <img src="AssetsGIS/getitonplaystore.png" alt="Get it on Google Play" width="155" height="60" loading="lazy" decoding="async">
+                    </a>
+                    <a href="https://apps.apple.com/in/app/development-plans-gis/id6841358331"
+                       target="_blank" rel="noopener" class="play-store-button">
+                        <img src="AssetsGIS/appstore-badge.svg" alt="Download on the App Store" width="121" height="40" loading="lazy" decoding="async">
+                    </a>
+                </div>
+                <p class="store-note">The Android app, the iPhone app and the website are each bought separately.</p>
             </div>
         </div>
     </section>
@@ -2201,10 +2237,15 @@
             </div>
             <p>&copy; 2024 MapMagician.in - Professional GIS Applications</p>
             <p>Developed by Independent Third Party | Contact: support@mapmagician.in</p>
-            <div style="margin-top: 2rem; display: flex; gap: 20px; justify-content: center;">
+            <div class="footer-links" style="margin-top: 2rem; display: flex; gap: 20px; justify-content: center;">
                 <a href="https://play.google.com/store/apps/details?id=com.himanshu.gis&hl=en" 
                    target="_blank" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">
                    Development Plan GIS on Play Store
+                </a>
+                <span style="opacity: 0.5;">|</span>
+                <a href="https://apps.apple.com/in/app/development-plans-gis/id6841358331"
+                   target="_blank" rel="noopener" style="color: white; text-decoration: none; opacity: 0.8; transition: opacity 0.3s;">
+                   Development Plan GIS on App Store
                 </a>
                 <span style="opacity: 0.5;">|</span>
                 <a href="https://play.google.com/store/apps/details?id=com.himanshu.overlayr&hl=en"
@@ -2247,15 +2288,13 @@
         let currentFullscreenApp = '';
         let fullscreenImages = {
             gis: [
-                { src: 'AssetsGIS/demo-animation.gif', caption: 'App Demo Animation' },
-                { src: 'AssetsGIS/image-2.png', caption: 'Georeferenced Plans Over Satellite Imagery' },
-                { src: 'AssetsGIS/image-3.png', caption: 'Custom Markers and Area Measurement' },
-                { src: 'AssetsGIS/image-4.png', caption: 'Download Development Plans' },
-                { src: 'AssetsGIS/image-5.png', caption: 'Part Development Plan View' },
-                { src: 'AssetsGIS/image-6.png', caption: 'Main Menu Interface' },
-                { src: 'AssetsGIS/image-7.png', caption: 'Maharashtra Districts Selection' },
-                { src: 'AssetsGIS/image-8.png', caption: 'Multiple Village Plans View' },
-                { src: 'AssetsGIS/image-9.png', caption: 'Village Plan with Survey Numbers' }
+                { src: 'AssetsGIS/app-screens/01-map.webp', caption: 'Development Plans on satellite — see the planned zone of any plot' },
+                { src: 'AssetsGIS/app-screens/02-legend.webp', caption: 'Every colour explained — the legend of the plan on screen' },
+                { src: 'AssetsGIS/app-screens/03-home.webp', caption: '150+ locations — Maharashtra, Hyderabad and Bengaluru' },
+                { src: 'AssetsGIS/app-screens/04-state.webp', caption: 'Browse by district — find your region in seconds' },
+                { src: 'AssetsGIS/app-screens/05-annotate.webp', caption: 'Mark your site — plots with their area, markers and roads' },
+                { src: 'AssetsGIS/app-screens/06-frame.webp', caption: 'Download print-ready maps — A4 sheets with legend and scale' },
+                { src: 'AssetsGIS/image-5.png', caption: 'A downloaded Part Development Plan' }
             ],
             overlayr: [
                 { src: 'AssetOverlayr/image-2.png', caption: 'Import and Project Management' },
