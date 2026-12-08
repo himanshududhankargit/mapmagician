@@ -710,7 +710,13 @@
         //       Village Boundary layer and printed by Download Map: maps1-zones.js, data from AWS
         //       dpplans/0geojson_dontUnzip/pune_airport_cczm.zip (owner 2026-12-06: "funnel zone should be on
         //       all 3 platforms"; the Android and iPhone apps the same).
-        var APP_VERSION = '256';
+        // 258 = The apps' new theme (owner's mock-ups 2026-12-06, owner 2026-12-08: "website should be online
+        //       with those"): Look tokens in maps1.html :root; lavender region browser with white 22px cards,
+        //       green owned card + "Web Pass · N left" chip, Choose Village rows; paywall with lavender head,
+        //       white plan cards, pill buttons, bottom card on phones; white rounded-square map buttons;
+        //       neutral disclaimer (CSS only - its "I Agree" hash is unchanged), sign-in/out, support and
+        //       premium-white Settings. Look only: texts, ids, prices and flow unchanged.
+        var APP_VERSION = '258';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();
@@ -7893,13 +7899,15 @@
                     var highlightTerm = regionHistory[regionHistory.length - 1].highlightTerm || '';
                     items.forEach(function(item) {
                         var isHighlighted = highlightTerm && item.name.toLowerCase().includes(highlightTerm.toLowerCase());
+                        // 258: the apps' Choose Village row (pin tile, name, chevron; the search match light blue).
                         var el = document.createElement('div');
-                        el.style.cssText = 'display:flex;align-items:center;gap:12px;padding:11px 14px;background:#fff;border-radius:10px;cursor:pointer;border:1px solid ' + (isHighlighted ? '#4CAF50' : '#eee') + ';' + (isHighlighted ? 'background:#E8F5E9;' : '');
+                        el.className = 'rb-row' + (isHighlighted ? ' hit' : '');
                         el.innerHTML =
-                            '<div style="width:38px;height:38px;border-radius:10px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#2E7D32;flex-shrink:0;">' + item.name.charAt(0) + '</div>' +
-                            '<div style="flex:1;min-width:0;">' +
-                            '<div style="font-size:13px;font-weight:600;color:#212121;">' + item.name + '</div>' +
-                            '<div style="font-size:10px;color:#999;margin-top:2px;">' + (item.sub || '') + '</div></div>';
+                            '<div class="rb-row-tile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></div>' +
+                            '<div class="rb-row-text">' +
+                            '<div class="rb-row-name">' + item.name + '</div>' +
+                            (item.sub ? '<div class="rb-row-sub">' + item.sub + '</div>' : '') + '</div>' +
+                            '<svg class="rb-row-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
                         el.addEventListener('click', function() {
                             var currentEntry = regionHistory[regionHistory.length - 1];
                             goToLocation(item.lat, item.lng, item.name, currentEntry.productPurchaseID || '');
@@ -7922,8 +7930,8 @@
                     var goCard = document.createElement('div');
                     goCard.className = 'region-card';
                     goCard.innerHTML =
-                        '<div class="region-card-placeholder" style="background:#fff;">' +
-                        '<svg width="100" height="100" viewBox="0 0 469.333 469.333" fill="#333"><path d="M234.667,149.333c-47.147,0 -85.333,38.187 -85.333,85.333S187.52,320 234.667,320S320,281.813 320,234.667S281.813,149.333 234.667,149.333zM425.387,213.333C415.573,124.373 344.96,53.76 256,43.947V0h-42.667v43.947C124.373,53.76 53.76,124.373 43.947,213.333H0V256h43.947c9.813,88.96 80.427,159.573 169.387,169.387v43.947H256v-43.947C344.96,415.573 415.573,344.96 425.387,256h43.947v-42.667H425.387L425.387,213.333zM234.667,384c-82.453,0 -149.333,-66.88 -149.333,-149.333s66.88,-149.333 149.333,-149.333S384,152.213 384,234.667S317.12,384 234.667,384z"/></svg>' +
+                        '<div class="region-card-placeholder">' +
+                        '<svg width="84" height="84" viewBox="0 0 469.333 469.333" fill="#1F6FF2"><path d="M234.667,149.333c-47.147,0 -85.333,38.187 -85.333,85.333S187.52,320 234.667,320S320,281.813 320,234.667S281.813,149.333 234.667,149.333zM425.387,213.333C415.573,124.373 344.96,53.76 256,43.947V0h-42.667v43.947C124.373,53.76 53.76,124.373 43.947,213.333H0V256h43.947c9.813,88.96 80.427,159.573 169.387,169.387v43.947H256v-43.947C344.96,415.573 415.573,344.96 425.387,256h43.947v-42.667H425.387L425.387,213.333zM234.667,384c-82.453,0 -149.333,-66.88 -149.333,-149.333s66.88,-149.333 149.333,-149.333S384,152.213 384,234.667S317.12,384 234.667,384z"/></svg>' +
                         '</div>' +
                         '<div class="region-card-body"><div class="region-card-name">Go to Location</div></div>';
                     goCard.addEventListener('click', function() {
@@ -7953,7 +7961,7 @@
                             } else {
                                 var days = calcDaysLeft(exp);
                                 var planTag = plan === 'professional' ? 'Pro' : plan === 'web' ? 'Web' : plan === 'override' ? 'Override' : '7 Day';
-                                badgeHtml = '<div class="region-card-badge purchased">' + planTag + ' Pass - ' + days + ' left</div>';
+                                badgeHtml = '<div class="region-card-badge purchased">' + planTag + ' Pass &middot; ' + days + ' left</div>';
                             }
                             card.classList.add('has-purchase');
                         } else {
