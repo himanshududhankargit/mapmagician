@@ -726,7 +726,9 @@
         // 261 = Owner 2026-12-08: no separate-purchase note row in those footers; an App Store link now
         //       opens the "Works on your phone" sheet first, like a Play link, and the sheet names the
         //       app that was tapped ("The iPhone app is a separate purchase" + "I still want the iPhone app").
-        var APP_VERSION = '261';
+        // 262 = Owner 2026-12-08: those footers slide again (one card at a time on phones), Android then
+        //       iPhone; the iPhone card replaces the Windows one.
+        var APP_VERSION = '262';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();

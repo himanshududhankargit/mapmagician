@@ -1409,11 +1409,7 @@
             #pd-app-hints-scroll .pd-app-icon { width:32px; height:32px; }
             #pd-app-hints-scroll .pd-play-btn { grid-column:2; justify-self:start; }
         }
-        /* 260: the iPhone / Android app cards, all visible at once (no carousel: when nothing
-           overflows, initAppHintCarousel draws no dots and never cycles). */
-        .pd-app-pair { flex-wrap:wrap; overflow:visible; scroll-snap-type:none; }
-        .pd-app-pair .pd-mobile-hint { flex:1 1 100%; }
-        @media (min-width:521px) { .pd-app-pair .pd-mobile-hint { flex:1 1 calc(50% - 5px); } }
+        /* 260: App Store button on the iPhone app card. */
         .pd-appstore-btn { color:#1D1D1F; border-color:#D2D2D7; }
         .pd-appstore-btn:hover { background:#F5F5F7; }
         /* 229: on a phone (or any short screen) the WHOLE price dialog scrolls and only the
@@ -2974,20 +2970,10 @@
             </div>
             <!-- Footer: mobile hint + support -->
             <div class="pd-footer">
-                <!-- 260/261 (owner 2026-12-08): the iPhone and Android apps side by side (Windows on computers
-                     only). Tapping either store button opens the "Works on your phone" sheet first, which
-                     says the website works in the phone's browser and that app is a separate purchase. -->
-                <div class="pd-app-hints-row pd-app-pair" id="pd-app-hints-scroll">
-                    <div class="pd-mobile-hint pd-hint-ios">
-                        <picture><source srcset="AssetsGIS/image-1.webp" type="image/webp"><img class="pd-app-icon" src="AssetsGIS/image-1.png" alt="MapMagician app icon" width="36" height="36" loading="lazy" decoding="async"></picture>
-                        <div class="pd-mobile-hint-text">
-                            <strong>iPhone app</strong>For iPhone &amp; iPad, with its own purchase.
-                        </div>
-                        <a class="pd-play-btn pd-appstore-btn" href="https://apps.apple.com/in/app/development-plans-gis/id6841358331" target="_blank" rel="noopener" data-ios-app>
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M16.37 12.62c-.02-2.24 1.83-3.32 1.91-3.37-1.04-1.52-2.66-1.73-3.24-1.75-1.38-.14-2.69.81-3.39.81-.7 0-1.78-.79-2.92-.77-1.5.02-2.89.87-3.66 2.22-1.56 2.71-.4 6.72 1.12 8.92.74 1.08 1.63 2.29 2.79 2.25 1.12-.05 1.54-.72 2.89-.72 1.35 0 1.73.72 2.91.7 1.2-.02 1.97-1.1 2.7-2.18.85-1.25 1.2-2.46 1.22-2.52-.03-.01-2.34-.9-2.33-3.59zM14.15 6.05c.62-.75 1.03-1.78.92-2.82-.89.04-1.96.59-2.6 1.34-.57.66-1.07 1.71-.94 2.73.99.08 2-.5 2.62-1.25z"/></svg>
-                            App Store
-                        </a>
-                    </div>
+                <!-- 262 (owner 2026-12-08): the sliding cards again, Android then iPhone (the iPhone app took the
+                     Windows card's place). Tapping either store button opens the "Works on your phone" sheet
+                     first, which says the website works in the phone's browser and that app is a separate purchase. -->
+                <div class="pd-app-hints-row" id="pd-app-hints-scroll">
                     <div class="pd-mobile-hint pd-hint-android">
                         <picture><source srcset="AssetsGIS/image-1.webp" type="image/webp"><img class="pd-app-icon" src="AssetsGIS/image-1.png" alt="MapMagician app icon" width="36" height="36" loading="lazy" decoding="async"></picture>
                         <div class="pd-mobile-hint-text">
@@ -2998,14 +2984,14 @@
                             Google Play
                         </a>
                     </div>
-                    <div class="pd-mobile-hint pd-hint-desktop">
+                    <div class="pd-mobile-hint pd-hint-ios">
                         <picture><source srcset="AssetsGIS/image-1.webp" type="image/webp"><img class="pd-app-icon" src="AssetsGIS/image-1.png" alt="MapMagician app icon" width="36" height="36" loading="lazy" decoding="async"></picture>
                         <div class="pd-mobile-hint-text">
-                            <strong>Want desktop app?</strong>Get MapMagician from the Microsoft Store.
+                            <strong>iPhone app</strong>For iPhone &amp; iPad, with its own purchase.
                         </div>
-                        <a class="pd-play-btn pd-ms-btn" href="https://apps.microsoft.com/detail/9PNZDK3DQPL0?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener">
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#0078D4"><path d="M1 1h10v10H1zm12 0h10v10H13zM1 13h10v10H1zm12 0h10v10H13z"/></svg>
-                            Microsoft Store
+                        <a class="pd-play-btn pd-appstore-btn" href="https://apps.apple.com/in/app/development-plans-gis/id6841358331" target="_blank" rel="noopener" data-ios-app>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M16.37 12.62c-.02-2.24 1.83-3.32 1.91-3.37-1.04-1.52-2.66-1.73-3.24-1.75-1.38-.14-2.69.81-3.39.81-.7 0-1.78-.79-2.92-.77-1.5.02-2.89.87-3.66 2.22-1.56 2.71-.4 6.72 1.12 8.92.74 1.08 1.63 2.29 2.79 2.25 1.12-.05 1.54-.72 2.89-.72 1.35 0 1.73.72 2.91.7 1.2-.02 1.97-1.1 2.7-2.18.85-1.25 1.2-2.46 1.22-2.52-.03-.01-2.34-.9-2.33-3.59zM14.15 6.05c.62-.75 1.03-1.78.92-2.82-.89.04-1.96.59-2.6 1.34-.57.66-1.07 1.71-.94 2.73.99.08 2-.5 2.62-1.25z"/></svg>
+                            App Store
                         </a>
                     </div>
                 </div>
@@ -3138,20 +3124,10 @@
             </div>
             <!-- Footer: Android / Windows app hints (one-at-a-time, auto-cycles like DP dialog) -->
             <div class="pd-footer">
-                <!-- 260/261 (owner 2026-12-08): the iPhone and Android apps side by side (Windows on computers
-                     only). Tapping either store button opens the "Works on your phone" sheet first, which
-                     says the website works in the phone's browser and that app is a separate purchase. -->
-                <div class="pd-app-hints-row pd-app-pair" id="village-app-hints-scroll">
-                    <div class="pd-mobile-hint pd-hint-ios">
-                        <picture><source srcset="AssetsGIS/image-1.webp" type="image/webp"><img class="pd-app-icon" src="AssetsGIS/image-1.png" alt="MapMagician app icon" width="36" height="36" loading="lazy" decoding="async"></picture>
-                        <div class="pd-mobile-hint-text">
-                            <strong>iPhone app</strong>For iPhone &amp; iPad, with its own purchase.
-                        </div>
-                        <a class="pd-play-btn pd-appstore-btn" href="https://apps.apple.com/in/app/development-plans-gis/id6841358331" target="_blank" rel="noopener" data-ios-app>
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M16.37 12.62c-.02-2.24 1.83-3.32 1.91-3.37-1.04-1.52-2.66-1.73-3.24-1.75-1.38-.14-2.69.81-3.39.81-.7 0-1.78-.79-2.92-.77-1.5.02-2.89.87-3.66 2.22-1.56 2.71-.4 6.72 1.12 8.92.74 1.08 1.63 2.29 2.79 2.25 1.12-.05 1.54-.72 2.89-.72 1.35 0 1.73.72 2.91.7 1.2-.02 1.97-1.1 2.7-2.18.85-1.25 1.2-2.46 1.22-2.52-.03-.01-2.34-.9-2.33-3.59zM14.15 6.05c.62-.75 1.03-1.78.92-2.82-.89.04-1.96.59-2.6 1.34-.57.66-1.07 1.71-.94 2.73.99.08 2-.5 2.62-1.25z"/></svg>
-                            App Store
-                        </a>
-                    </div>
+                <!-- 262 (owner 2026-12-08): the sliding cards again, Android then iPhone (the iPhone app took the
+                     Windows card's place). Tapping either store button opens the "Works on your phone" sheet
+                     first, which says the website works in the phone's browser and that app is a separate purchase. -->
+                <div class="pd-app-hints-row" id="village-app-hints-scroll">
                     <div class="pd-mobile-hint pd-hint-android">
                         <picture><source srcset="AssetsGIS/image-1.webp" type="image/webp"><img class="pd-app-icon" src="AssetsGIS/image-1.png" alt="MapMagician app icon" width="36" height="36" loading="lazy" decoding="async"></picture>
                         <div class="pd-mobile-hint-text">
@@ -3162,14 +3138,14 @@
                             Google Play
                         </a>
                     </div>
-                    <div class="pd-mobile-hint pd-hint-desktop">
+                    <div class="pd-mobile-hint pd-hint-ios">
                         <picture><source srcset="AssetsGIS/image-1.webp" type="image/webp"><img class="pd-app-icon" src="AssetsGIS/image-1.png" alt="MapMagician app icon" width="36" height="36" loading="lazy" decoding="async"></picture>
                         <div class="pd-mobile-hint-text">
-                            <strong>Want desktop app?</strong>Get MapMagician from the Microsoft Store.
+                            <strong>iPhone app</strong>For iPhone &amp; iPad, with its own purchase.
                         </div>
-                        <a class="pd-play-btn pd-ms-btn" href="https://apps.microsoft.com/detail/9PNZDK3DQPL0?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener">
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#0078D4"><path d="M1 1h10v10H1zm12 0h10v10H13zM1 13h10v10H1zm12 0h10v10H13z"/></svg>
-                            Microsoft Store
+                        <a class="pd-play-btn pd-appstore-btn" href="https://apps.apple.com/in/app/development-plans-gis/id6841358331" target="_blank" rel="noopener" data-ios-app>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M16.37 12.62c-.02-2.24 1.83-3.32 1.91-3.37-1.04-1.52-2.66-1.73-3.24-1.75-1.38-.14-2.69.81-3.39.81-.7 0-1.78-.79-2.92-.77-1.5.02-2.89.87-3.66 2.22-1.56 2.71-.4 6.72 1.12 8.92.74 1.08 1.63 2.29 2.79 2.25 1.12-.05 1.54-.72 2.89-.72 1.35 0 1.73.72 2.91.7 1.2-.02 1.97-1.1 2.7-2.18.85-1.25 1.2-2.46 1.22-2.52-.03-.01-2.34-.9-2.33-3.59zM14.15 6.05c.62-.75 1.03-1.78.92-2.82-.89.04-1.96.59-2.6 1.34-.57.66-1.07 1.71-.94 2.73.99.08 2-.5 2.62-1.25z"/></svg>
+                            App Store
                         </a>
                     </div>
                 </div>
@@ -3862,7 +3838,7 @@
     <!-- Main app logic — extracted to external file so the browser parses but does not
          block on it during initial document parse. defer ensures it executes in document
          order after the inline Firebase init above and before DOMContentLoaded. -->
-    <script src="maps1-app.js?v=261" defer></script>
+    <script src="maps1-app.js?v=262" defer></script>
 
     <!-- Custom right-click menu for the map (replaces native context menu) -->
     <div class="map-ctx-menu" id="map-ctx-menu">
