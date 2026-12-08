@@ -52,7 +52,9 @@ How (all in Web Mercator, so the smoothing looks even on screen):
     lie between them) are kept apart in colour where they can be; any other two may share. DSatur start,
     then recolouring one region at a time while the total penalty drops. Fixed per region, the same on
     every device.
- 6. Check: a point inside every paid sheet must fall inside the outline of the region the app gives it.
+ 6. Check: a point inside every paid sheet must fall inside the outline of the region the app gives it
+    (--web: the website's rule). A sheet smaller than MIN_AREA cells (TTC Kamothe MIDC, 80 x 95 m inside
+    Panvel) cannot show on its own and is skipped.
 
 Output: {"v":1, "cell":m, "sheets":n, "input":hash, "regions":{key:{"c":colour, "r":[[lng*1e5, lat*1e5, ...],
 ...]}}} - rings are filled even-odd (holes included as rings). No timestamp: the same input gives the same
