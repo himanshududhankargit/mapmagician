@@ -728,7 +728,9 @@
         //       app that was tapped ("The iPhone app is a separate purchase" + "I still want the iPhone app").
         // 262 = Owner 2026-12-08: those footers slide again (one card at a time on phones), Android then
         //       iPhone; the iPhone card replaces the Windows one.
-        var APP_VERSION = '262';
+        // 263 = "Works on your phone" sheet on dpplans.com says DPplans.com / www.dpplans.com and its QR
+        //       opens https://www.dpplans.com/maps (switch in maps1.html's ON_DPPLANS block).
+        var APP_VERSION = '263';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();
