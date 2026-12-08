@@ -450,7 +450,9 @@
            white theme for settings like ios"): flat #F5F5F7 page, large title, grey round x,
            sentence-case section labels, white hairline rows with coloured icon tiles, Sign out in
            red. The rows keep their inline styles in the markup; these rules win with !important. */
-        .layer-panel { background: var(--lkn-fill); box-shadow: -8px 0 30px rgba(0,0,0,0.16); padding: 18px 16px; }
+        /* The shadow only while open: closed panels sit 20px off-screen and a wider shadow showed at the edge. */
+        .layer-panel { background: var(--lkn-fill); box-shadow: none; padding: 18px 16px; }
+        .layer-panel.open { box-shadow: -8px 0 30px rgba(0,0,0,0.16); }
         #settings-panel { width: 330px; right: -350px; }
         #settings-panel.open { right: 0; }
         .layer-panel-header { border-bottom: none; margin-bottom: 10px; padding-bottom: 0; }
@@ -463,12 +465,12 @@
         .dp-region-link { color: var(--look-blue); }
         .dp-region-link:hover { background: var(--look-tile-blue); }
         .dp-region-link-all { color: var(--look-blue); }
-        #settings-panel .layer-section > button, #settings-panel .layer-section > a,
+        #settings-panel .layer-section > button, #settings-panel .layer-section > a:not(.dp-region-link),
         #settings-signin-btn, #settings-signout-btn {
             gap: 12px !important; padding: 10px 14px 10px 10px !important; border: 1px solid var(--lkn-hairline) !important;
             border-radius: 14px !important; background: #fff !important; color: var(--lkn-ink) !important;
             font-size: 15px !important; font-weight: 500; min-height: 52px; transition: background 0.15s; }
-        #settings-panel .layer-section > button:hover, #settings-panel .layer-section > a:hover,
+        #settings-panel .layer-section > button:hover, #settings-panel .layer-section > a:not(.dp-region-link):hover,
         #settings-signin-btn:hover, #settings-signout-btn:hover { background: #FAFAFC !important; }
         #settings-panel .layer-section > button > svg, #settings-panel .layer-section > a > svg,
         #settings-signin-btn > svg, #settings-signout-btn > svg {
@@ -1480,6 +1482,43 @@
         @media (max-width:520px), (max-height:600px) {
             #zoom-restrict-overlay .pd-dismiss-row { background:#F5F6FC; }
         }
+        /* The other dialogs on the same .pd-* parts (region mismatch, base plan required, village
+           plan, no data): white icon tile with a blue glyph on the lavender head, blue pill main button. */
+        #region-mismatch-overlay .zoom-dialog, #baseplan-required-overlay .zoom-dialog, #village-purchase-overlay .zoom-dialog { border-radius:28px !important; box-shadow:var(--lkn-card-shadow); }
+        .pd-header-icon { background:#fff; border-radius:15px; width:48px; height:48px; box-shadow:var(--look-shadow); }
+        .pd-header-icon svg path { fill:var(--look-blue); }
+        .pd-cta { border-radius:999px; background:linear-gradient(180deg,var(--look-button-top),var(--look-button-bottom)); box-shadow:0 4px 12px rgba(0,105,252,0.25); font-family:inherit; }
+        .pd-cta:hover { background:var(--look-button-bottom); }
+        .pd-feat svg { fill:var(--look-green); }
+        .pd-desc { color:var(--look-muted); }
+        .pdr-go { border-radius:999px; background:linear-gradient(180deg,var(--look-button-top),var(--look-button-bottom)); box-shadow:0 4px 12px rgba(0,105,252,0.25); }
+        .pdr-go:hover { background:var(--look-button-bottom); }
+        .pd-review button:focus-visible { outline-color:rgba(31,111,242,0.45); }
+        .pdr-hero button:focus-visible { outline-color:rgba(191,212,255,0.85); }
+        /* ---- 258 Annotate chooser in the apps' Look ("Annotate this Map" mock-up 2026-12-06):
+           soft sheet, white row cards, each tool on its own coloured tile, green "Last used".
+           Scoped to .ann-chooser (set by maps1-annotations.js openSheet); other .ann-sheet panels unchanged. */
+        .ann-sheet.ann-chooser { background:#FBFBFD; border-radius:28px 28px 0 0; padding:18px 16px calc(16px + env(safe-area-inset-bottom)); }
+        .ann-scrim .ann-sheet.ann-chooser { border-radius:28px; border:none; box-shadow:var(--lkn-card-shadow); }
+        .ann-sheet.ann-chooser h3 { font-size:22px; font-weight:800; color:var(--look-ink); letter-spacing:-0.3px; margin:4px 6px 2px; }
+        .ann-sheet.ann-chooser .ann-sub { font-size:13.5px; color:var(--look-muted); margin:0 6px 6px; }
+        .ann-sheet.ann-chooser .ann-section { font-size:12px; font-weight:700; letter-spacing:.09em; color:var(--look-muted); margin:16px 6px 8px; }
+        .ann-sheet.ann-chooser .ann-row { background:#fff; border:1px solid var(--look-row-border); border-radius:18px; padding:12px 14px 12px 12px; margin-bottom:10px; gap:14px; color:var(--look-ink); font-size:16px; font-weight:600; }
+        .ann-sheet.ann-chooser .ann-row:hover, .ann-sheet.ann-chooser .ann-row:active { background:#FAFBFF; }
+        .ann-sheet.ann-chooser .ann-row > div > div:last-child { font-size:13px !important; font-weight:400; color:var(--look-muted) !important; margin-top:1px; }
+        .ann-sheet.ann-chooser .ann-row .ann-ic { width:48px; height:48px; flex:0 0 48px; border-radius:15px; font-size:22px; background:var(--lkn-tile); }
+        .ann-sheet.ann-chooser .ann-row[data-tool="marker"] .ann-ic { background:#FDE4E6; }
+        .ann-sheet.ann-chooser .ann-row[data-tool="text"] .ann-ic { background:#E1E6FD; }
+        .ann-sheet.ann-chooser .ann-row[data-tool="area"] .ann-ic { background:#E5F4E8; }
+        .ann-sheet.ann-chooser .ann-row[data-tool="road"] .ann-ic { background:#FCF0E0; }
+        .ann-sheet.ann-chooser .ann-row[data-tool="measure_area"] .ann-ic { background:#E0F5F3; }
+        .ann-sheet.ann-chooser .ann-row[data-tool="measure_length"] .ann-ic { background:#EEE8FD; }
+        .ann-sheet.ann-chooser .ann-row[data-tool="mine"] .ann-ic { background:#FFF4D6; }
+        .ann-sheet.ann-chooser .ann-row .ann-badge { display:inline-block; background:var(--look-green-soft); color:var(--look-green); border-radius:10px; padding:3px 9px; font-size:11px; font-weight:700; text-transform:lowercase; }
+        .ann-sheet.ann-chooser .ann-row .ann-badge::first-letter { text-transform:uppercase; }
+        .ann-sheet.ann-chooser .ann-footnote { font-size:12px; color:var(--look-faint); margin:6px 6px 0; }
+        /* Region chips: one line, ellipsis (a subscription's "renews in N days" wrapped over the map). */
+        .region-card-badge { max-width:calc(100% - 18px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; box-sizing:border-box; }
         #mweb-overlay { z-index:4100; }
         #mweb-overlay .zoom-dialog { position:relative; max-width:680px; width:calc(100% - 24px); margin:auto; text-align:left; }
         .mweb-x { position:absolute; top:10px; right:10px; z-index:5; width:32px; height:32px; border:none; border-radius:50%; background:rgba(255,255,255,0.92); color:#455A64; font-size:20px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; box-shadow:0 1px 4px rgba(0,0,0,0.18); }
@@ -3784,7 +3823,7 @@
     <!-- Main app logic — extracted to external file so the browser parses but does not
          block on it during initial document parse. defer ensures it executes in document
          order after the inline Firebase init above and before DOMContentLoaded. -->
-    <script src="maps1-app.js?v=258" defer></script>
+    <script src="maps1-app.js?v=259" defer></script>
 
     <!-- Custom right-click menu for the map (replaces native context menu) -->
     <div class="map-ctx-menu" id="map-ctx-menu">

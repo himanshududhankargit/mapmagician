@@ -716,7 +716,11 @@
         //       white plan cards, pill buttons, bottom card on phones; white rounded-square map buttons;
         //       neutral disclaimer (CSS only - its "I Agree" hash is unchanged), sign-in/out, support and
         //       premium-white Settings. Look only: texts, ids, prices and flow unchanged.
-        var APP_VERSION = '258';
+        // 259 = Theme follow-ups: Annotate chooser in the Look (coloured tool tiles, white row cards;
+        //       maps1-annotations.js tags it .ann-chooser + data-tool); Settings DP links no longer drawn as
+        //       cards; region-mismatch / base-plan / village dialogs on the new head (blue icon tile, blue
+        //       pill); confirm step's button blue; region chips one line; side-panel shadow only while open.
+        var APP_VERSION = '259';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();

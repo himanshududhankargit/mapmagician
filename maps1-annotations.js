@@ -3541,6 +3541,7 @@
         if (openScrims.length) return;
         var scrim = mkScrim(false);
         var d = el('div', 'ann-sheet');
+        d.classList.add('ann-chooser');   // 258: the apps' Look (maps1.html styles .ann-chooser)
         addCloseX(d, scrim);
         d.appendChild(el('h3', null, 'Annotate this map'));
         d.appendChild(el('p', 'ann-sub', 'Everything you add is saved and printed with the map'));
@@ -3554,6 +3555,7 @@
         }
         function tool(id, icon, label, hint, run) {
             var r = el('div', 'ann-row');
+            r.dataset.tool = id;           // picks the tool's tile colour
             r.appendChild(el('span', 'ann-ic', icon));
             var box = el('div');
             box.appendChild(el('div', null, label));
@@ -3596,6 +3598,7 @@
             if (typeof startMeasureMode === 'function') startMeasureMode('length');
         });
         var mine = el('div', 'ann-row');
+        mine.dataset.tool = 'mine';
         mine.appendChild(el('span', 'ann-ic', '🗂️'));
         var mbox = el('div');
         mbox.appendChild(el('div', null, 'My annotations'));
