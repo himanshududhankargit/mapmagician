@@ -723,7 +723,10 @@
         // 260 = iPhone app linked (App Store): Unlock + village footers show a separate-purchase note and
         //       the iPhone / Android app cards together; "Web access only" warnings name the iPhone app;
         //       App Store rows in Settings > Get the App and the Install dialog.
-        var APP_VERSION = '260';
+        // 261 = Owner 2026-12-08: no separate-purchase note row in those footers; an App Store link now
+        //       opens the "Works on your phone" sheet first, like a Play link, and the sheet names the
+        //       app that was tapped ("The iPhone app is a separate purchase" + "I still want the iPhone app").
+        var APP_VERSION = '261';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();
@@ -4373,8 +4376,12 @@
                 instSub.innerHTML = INSTALL_SUB;
                 instBtn.hidden = false;
             }
-            function openSheet(fromPlay, where) {
+            // 261: platform = 'ios' (an App Store link), 'android' (a Play link) or '' (data-mweb-open):
+            // the sheet's warning and its "I still want the ... app" link name that app.
+            function openSheet(fromPlay, where, platform) {
                 resetInstall();
+                ov.classList.toggle('mweb-for-ios', platform === 'ios');
+                ov.classList.toggle('mweb-for-android', platform === 'android');
                 Array.prototype.forEach.call(ov.querySelectorAll('img[data-src]'), function (im) {
                     im.src = im.getAttribute('data-src');
                     im.removeAttribute('data-src');
@@ -4385,18 +4392,18 @@
                 var ph = ov.querySelector('.mweb-phone');
                 if (ph) { ph.classList.remove('mweb-run'); void ph.offsetWidth; ph.classList.add('mweb-run'); }
                 ov.classList.add('open');
-                track('mweb_open', { source: fromPlay ? 'play_link' : 'hint_card', where: where });
+                track('mweb_open', { source: platform === 'ios' ? 'appstore_link' : (fromPlay ? 'play_link' : 'hint_card'), where: where });
             }
             function closeSheet() { ov.classList.remove('open'); }
             document.addEventListener('click', function (e) {
-                var t = e.target && e.target.closest ? e.target.closest('[data-mweb-open], a[data-android-app]') : null;
+                var t = e.target && e.target.closest ? e.target.closest('[data-mweb-open], a[data-android-app], a[data-ios-app]') : null;
                 if (!t) return;
                 var host = t.closest('.zoom-dialog-overlay, .auth-dialog-overlay');
                 var where = host ? host.id : 'settings';
-                if (t.hasAttribute('data-mweb-open')) { e.preventDefault(); openSheet(false, where); return; }
+                if (t.hasAttribute('data-mweb-open')) { e.preventDefault(); openSheet(false, where, ''); return; }
                 if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
                 e.preventDefault();
-                openSheet(true, where);
+                openSheet(true, where, t.hasAttribute('data-ios-app') ? 'ios' : 'android');
             });
             document.getElementById('mweb-close').addEventListener('click', closeSheet);
             document.getElementById('mweb-continue').addEventListener('click', function () {
@@ -4414,6 +4421,11 @@
                 } else {
                     setTimeout(closeSheet, 0);
                 }
+            });
+            var appStoreLink = document.getElementById('mweb-appstore');
+            if (appStoreLink) appStoreLink.addEventListener('click', function () {
+                track('mweb_still_iphone', {});
+                setTimeout(closeSheet, 0);
             });
             if (instBtn) instBtn.addEventListener('click', async function () {
                 var p = (typeof deferredInstallPrompt !== 'undefined') ? deferredInstallPrompt : null;
