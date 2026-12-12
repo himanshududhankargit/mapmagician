@@ -732,7 +732,13 @@
         //       opens https://www.dpplans.com/maps (switch in maps1.html's ON_DPPLANS block).
         // 264 = LIVE: promote staging 263 - the apps' new theme (258-259), iPhone app linked beside Android
         //       (260-262), 'Works on your phone' sheet names dpplans.com there (263).
-        var APP_VERSION = '264';
+        // 265 = Owner 2026-12-12: "Load Old Maps" shows on the FIRST visit after an old plan is published (a
+        //       returning visitor got it only on the next page load: the button's polygons kept the saved
+        //       list), and it carries the old plan's own name: the sheet's new buttonName column in
+        //       oldDPPlanGIS, e.g. "Load Bengaluru 2015"; blank = "Load Old Maps". It also stays while the
+        //       old plans are shown, as in the apps, so there is always a way back.
+        // 266 = LIVE: promote staging 265.
+        var APP_VERSION = '266';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();
@@ -10225,7 +10231,7 @@
             // Old Maps toggle -- switches between new DP and old DP (mutual exclusion)
             document.getElementById('btn-old-maps').addEventListener('click', function() {
                 isShowingOldMaps = !isShowingOldMaps;
-                this.textContent = isShowingOldMaps ? 'Load New Maps' : 'Load Old Maps';
+                updateOldMapsButtonVisibility();   // its words (and it stays while the old plans are on)
                 this.classList.toggle('active', isShowingOldMaps);
 
                 // Clear both DP tile sets
@@ -10767,8 +10773,6 @@
             }
             // Always fetch old DP to check availability (shows button if data exists)
             fetchOldDPLayerData();
-            // Load oldDPPlanGIS region list to check button visibility
-            loadOldDPGISRegions();
             // Village metadata is ~576 KB and only used at zoom >= MIN_ZOOM_FOR_VILLAGEMAP
             // (11). Defer to browser idle so the base map can paint and DP tiles can
             // start downloading first. maybeRerunZoomCheck() inside fetchVillageLayerData
@@ -11671,27 +11675,27 @@
             } catch (e) { /* ignore */ }
         }
 
-        // Show "Load Old Maps" only when crosshair is inside an oldDPPlanGIS polygon
-        let oldDPGISPolygons = []; // parsed polygons from oldDPPlanGIS
+        // Show "Load Old Maps" when the crosshair is inside an oldDPPlanGIS polygon (or the old plans are on)
+        let oldDPGISPolygons = []; // parsed polygons from oldDPPlanGIS, each with its buttonName
         let oldDPGISLoaded = false;
 
-        function loadOldDPGISRegions() {
-            getCachedOrFetchLayer('layer_olddp', OLD_DP_URL_DATABASE_NAME, 'layer_olddp', fetchOldDPLayerData)
-                .then(data => {
-                    data = data || {};
-                    for (const key in data) {
-                        const item = data[key];
-                        if (item && item.kml) {
-                            try {
-                                const polygon = parseKML(item.kml);
-                                if (polygon) oldDPGISPolygons.push(polygon);
-                            } catch (e) { /* skip bad entries */ }
-                        }
-                    }
-                    oldDPGISLoaded = true;
-                    updateOldMapsButtonVisibility();
-                })
-                .catch(err => { console.error('loadOldDPGISRegions', err); oldDPGISLoaded = true; });
+        // Filled by fetchOldDPLayerData, so a list published since the last visit reaches the button too.
+        // (Until 2026-12-12 a separate one-time load filled it from the saved copy: a returning visitor got
+        // the button of a newly published old plan only on the NEXT page load.)
+        function setOldMapsRegions(data) {
+            const polygons = [];
+            for (const key in data) {
+                const item = data[key];
+                if (!item || !item.kml) continue;
+                try {
+                    const polygon = parseKML(item.kml);
+                    if (!polygon) continue;
+                    polygon.buttonName = String(item.buttonName || '').trim();
+                    polygons.push(polygon);
+                } catch (e) { /* skip bad entries */ }
+            }
+            oldDPGISPolygons = polygons;
+            oldDPGISLoaded = true;
         }
 
         function updateOldMapsButtonVisibility() {
@@ -11703,8 +11707,11 @@
             if (!map) return;
             const c = map.getCenter();
             const center = { lat: c.lat(), lng: c.lng() };
-            const hasOldDP = oldDPGISPolygons.some(polygon => pointInPolygon(center, polygon.outer));
-            btn.style.display = hasOldDP ? '' : 'none';
+            const here = oldDPGISPolygons.filter(polygon => pointInPolygon(center, polygon.outer));
+            // The old plan's own name for the button (sheet oldDPPlanGIS, column buttonName), else the usual one.
+            const named = here.find(polygon => polygon.buttonName);
+            btn.textContent = isShowingOldMaps ? 'Load New Maps' : (named ? named.buttonName : 'Load Old Maps');
+            btn.style.display = here.length || isShowingOldMaps ? '' : 'none';
         }
 
         function fetchOldDPLayerData() {
@@ -11723,6 +11730,7 @@
                     updateOldMapsButtonVisibility();
                     return;
                 }
+                setOldMapsRegions(data);
                 oldDPLayerData = applyLayerData(data, "Old Development Plan", true);
                 oldDPTileStatus = Array(oldDPLayerData.length).fill(false);
                 oldDPDataLoaded = true;
