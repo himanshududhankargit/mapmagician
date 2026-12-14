@@ -748,7 +748,48 @@
         //       now in the pinned Try Demo / Not now row, and the title drops "(Updated ...)" to save a line.
         //       Support > Billing lists your own regions first, marked "Purchased"; Next on one says it was
         //       locked because you were not signed in, and to check it on the map before writing.
-        var APP_VERSION = '269';
+        // 270 = A reopened tab could show an old page with the new script (owner's phone 2026-12-14: "Ver -269"
+        //       on a page from before 260, so Contact Support was still hidden). It now repairs itself, below.
+        //       Test: scripts/test_old_page_new_script.py.
+        var APP_VERSION = '270';
+
+        // An old PAGE with this newer script: Chrome reopens a tab from its own saved copy of the page
+        // without asking the website, and sw.js (no-store) never updates that copy. Its script tag then
+        // names an older ?v=, for which the website sends the current file. So: save the page afresh and
+        // load it again, once. On dpplans.com the saved copy is also renewed after each new version.
+        (function () {
+            const m = /([^\/?]+)\?v=(\d+)/.exec((document.currentScript || {}).src || '');
+            if (!m) return;
+            const url = location.href.split('#')[0];
+            const savePage = () => fetch(url, { cache: 'reload' }).then(r => r.ok ? r.text() : '');
+            // Until a reopened tab has finished loading, Chrome answers even 'reload' from its saved copy.
+            const afterLoad = (fn, ms) => document.readyState === 'complete' ? setTimeout(fn, ms)
+                : window.addEventListener('load', () => setTimeout(fn, ms));
+            if (Number(m[2]) < Number(APP_VERSION)) {
+                let last;
+                try {
+                    last = Number(sessionStorage.getItem('mm_page_fix')) || 0;
+                    sessionStorage.setItem('mm_page_fix', String(Date.now()));
+                } catch (e) { last = Date.now(); }
+                if (Date.now() - last < 60e3) return;   // never twice in a row
+                afterLoad(() => savePage().then(async (html) => {
+                    if (!html.includes(m[1] + '?v=' + APP_VERSION)) return;   // the website has no newer page yet
+                    try {
+                        for (const k of await caches.keys()) await (await caches.open(k)).delete(url, { ignoreSearch: true });
+                    } catch (e) {}
+                    location.reload();
+                }).catch(() => {}), 0);
+            } else if (navigator.serviceWorker && navigator.serviceWorker.controller && !/\.html$/.test(location.pathname)) {
+                // (.html pages are kept by sw.js itself, stamped with their age: leave those alone.)
+                afterLoad(() => {
+                    const mark = APP_VERSION + ' ' + url;
+                    try {
+                        if (localStorage.getItem('mm_page_saved') === mark) return;
+                        savePage().then(html => { if (html) localStorage.setItem('mm_page_saved', mark); }).catch(() => {});
+                    } catch (e) {}
+                }, 5000);
+            }
+        })();
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();
