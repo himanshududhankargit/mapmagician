@@ -752,7 +752,10 @@
         //       on a page from before 260, so Contact Support was still hidden). It now repairs itself, below.
         //       Test: scripts/test_old_page_new_script.py.
         // 271 = Support: "View the map" / "Close & view the map" move the map to that region's first place, zoom 16.
-        var APP_VERSION = '271';
+        // 273 = Support > Billing: "Are these the same region?" (Pune / PMRDA) no longer skips the payment
+        //       screenshot; every choice now goes through one route (showBillingStep in maps1-support.js).
+        //       Test: scripts/test_support_billing.py.
+        var APP_VERSION = '273';
 
         // An old PAGE with this newer script: Chrome reopens a tab from its own saved copy of the page
         // without asking the website, and sw.js (no-store) never updates that copy. Its script tag then
