@@ -3484,10 +3484,14 @@
                 // open's synchronous pushState(), corrupting the stack so a later Cancel/X
                 // behaved like a browser Back press.
                 var net = opened - closed;
+                // A Back press has already used up one entry. When its close opens another dialog
+                // (support form or sign-in prompt -> back to the paywall) that one needs an entry of
+                // its own, or closing it steps off the page altogether (268).
+                if (closingFromPopstate && closed > 0) net += 1;
                 if (net > 0) {
                     // New dialog(s) on top with nothing closing — push a backing entry each.
                     for (var k = 0; k < net; k++) history.pushState({ mmDialog: 'mm' }, '');
-                } else if (net < 0 && !closingFromPopstate) {
+                } else if (net < 0) {
                     // Net close (tap cancel/X or programmatic). Pop the entries we pushed on
                     // open so the history stack stays clean — otherwise every dialog leaves a
                     // phantom entry and users need multiple back presses to exit.
@@ -3847,7 +3851,7 @@
     <!-- Main app logic — extracted to external file so the browser parses but does not
          block on it during initial document parse. defer ensures it executes in document
          order after the inline Firebase init above and before DOMContentLoaded. -->
-    <script src="maps1-app.js?v=267" defer></script>
+    <script src="maps1-app.js?v=268" defer></script>
 
     <!-- Custom right-click menu for the map (replaces native context menu) -->
     <div class="map-ctx-menu" id="map-ctx-menu">

@@ -742,7 +742,9 @@
         //       Sign in" (same single line, same height). The paywall never shows or stays open for a
         //       region the signed-in account owns, and "Not now" on that prompt goes back to the paywall
         //       (the map used to stay frozen).
-        var APP_VERSION = '267';
+        // 268 = Phone Back on the support form or that sign-in prompt, then "Not now" on the paywall, left the
+        //       website: the Back press's history entry is now counted (dialog observer in maps1.html).
+        var APP_VERSION = '268';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();
