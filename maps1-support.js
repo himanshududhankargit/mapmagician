@@ -52,7 +52,7 @@
             <div id="support-unlocked-section" style="display:none;">
                 <h3 style="text-align:center;margin-bottom:12px;"><span id="support-unlocked-region"></span> is unlocked</h3>
                 <div style="background:#e8f5e9;padding:12px;border-radius:8px;border-left:3px solid #2E7D32;margin:0 0 14px 0;font-size:13px;line-height:1.5;color:#1b5e20;">
-                    It was locked because you were not signed in on this <span id="support-unlocked-device">computer</span>. Your access is on <strong id="support-unlocked-email" style="overflow-wrap:anywhere;"></strong>.<br><br>To use it on another computer, sign in there with this same account.
+                    It was locked because you were not signed in on this <span id="support-unlocked-device">computer</span>. You are now signed in as <strong id="support-unlocked-email" style="overflow-wrap:anywhere;"></strong>.<br><br>Please zoom in on <span id="support-unlocked-region-2"></span> and check it again before contacting support.
                 </div>
                 <button class="auth-dialog-btn mm-primary" id="support-unlocked-view" style="width:100%;justify-content:center;margin-bottom:0;">View the map</button>
                 <button class="auth-dialog-cancel" id="support-unlocked-help">Still need help?</button>
@@ -153,7 +153,8 @@
         let supportConfusionOwnedName = '';       // confused-partner region the user actually owns
         let supportConfusionOwnedPid = '';
         let supportRefreshAttempted = false;      // the in-app access refresh was run and did not help
-        let supportJustSignedIn = false;          // opened by a sign-in started from Contact Support
+        let supportWasSignedOut = false;          // this visitor was signed out until a few minutes ago
+        let supportUnlockedShown = false;         // the "is unlocked" card was already shown in this dialog
         let supportProofB64 = '';                 // payment screenshot, base64 JPEG (no data: prefix)
         let supportProofName = '';
         let supportProofBytes = 0;
@@ -224,9 +225,10 @@
                 const key = pid.toLowerCase();
                 if (seen[key]) return;
                 seen[key] = true;
-                out.push({ pid: pid, name: item.district || item.state || pid });
+                out.push({ pid: pid, name: item.district || item.state || pid, owned: hasPurchase(pid) });
             });
-            out.sort(function (a, b) { return a.name.localeCompare(b.name); });
+            // The regions this account holds come first, marked "Purchased" in the list.
+            out.sort(function (a, b) { return (b.owned - a.owned) || a.name.localeCompare(b.name); });
             return out;
         }
 
@@ -243,8 +245,16 @@
             }
             opts.forEach(function (o) {
                 const row = document.createElement('div');
-                row.textContent = o.name;
-                row.style.cssText = 'padding:9px 12px;font-size:13px;color:#333;cursor:pointer;border-bottom:1px solid #f2f2f2;';
+                row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;font-size:13px;color:#333;cursor:pointer;border-bottom:1px solid #f2f2f2;';
+                const nameEl = document.createElement('span');
+                nameEl.textContent = o.name;
+                row.appendChild(nameEl);
+                if (o.owned) {
+                    const tag = document.createElement('span');
+                    tag.textContent = 'Purchased';
+                    tag.style.cssText = 'flex:none;padding:2px 9px;border-radius:10px;background:#E3F4E5;color:#1E6B30;font-size:11px;font-weight:600;';
+                    row.appendChild(tag);
+                }
                 if (supportBillingSelection && supportBillingSelection.pid === o.pid) {
                     row.style.background = '#e8f0fe';
                     row.style.fontWeight = '600';
@@ -266,7 +276,8 @@
             supportConfusionOwnedName = '';
             supportConfusionOwnedPid = '';
             supportRefreshAttempted = false;
-            supportJustSignedIn = false;
+            supportWasSignedOut = false;
+            supportUnlockedShown = false;
             if (_supportFixValveTimer) { clearTimeout(_supportFixValveTimer); _supportFixValveTimer = null; }
             clearSupportProof();
             const search = document.getElementById('support-region-search');
@@ -463,16 +474,20 @@
                     day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
                 })
                 : '';
-            document.getElementById('support-fix-text').innerHTML =
-                'Good news &mdash; our records show your access to <strong>' + supportEsc(sel.name)
-                + '</strong> is active' + (until ? ' until <strong>' + supportEsc(until) + '</strong>' : '')
-                + '.<br><br>When a paid map still will not unlock, it is almost always because this '
-                + 'browser is holding an older copy of your access. Let us refresh it for you.';
+            const region = '<strong>' + supportEsc(plainRegionName(sel.name)) + '</strong>';
+            const active = 'active' + (until ? ' until <strong>' + supportEsc(until) + '</strong>' : '');
+            document.getElementById('support-fix-text').innerHTML = (supportWasSignedOut
+                    ? region + ' was locked because you were not signed in on this ' + deviceWord()
+                        + '. You are signed in now, and your access is ' + active + '.'
+                    : 'Good news &mdash; our records show your access to ' + region + ' is ' + active + '.')
+                + '<br><br>Please zoom in on ' + region + ' and check it again before contacting support. '
+                + 'If it is still locked, this browser may be holding an older copy of your access: refresh it below.';
             const result = document.getElementById('support-fix-result');
             result.style.display = 'none';
             result.innerHTML = '';
             document.getElementById('support-fix-proceed').style.display = 'none';
-            document.getElementById('support-fix-close').style.display = 'none';
+            // Shown from the start: the text above asks them to go and look.
+            document.getElementById('support-fix-close').style.display = '';
             const refreshBtn = document.getElementById('support-fix-refresh');
             refreshBtn.disabled = false;
             refreshBtn.textContent = 'Refresh my access now';
@@ -501,11 +516,12 @@
 
         // "Pune is unlocked": a buyer on a second computer saw the paywall, tapped Contact Support,
         // and signing in there had already unlocked the map behind this dialog, so they went on to
-        // report a region that was working (2026-12-14). Shown once per sign-in; "Still need help?"
+        // report a region that was working (2026-12-14). Shown once per dialog; "Still need help?"
         // leads to the normal steps.
         function showSupportUnlockedStep(regionName) {
-            supportJustSignedIn = false;
-            document.getElementById('support-unlocked-region').textContent = regionName;
+            supportUnlockedShown = true;
+            document.getElementById('support-unlocked-region').textContent = plainRegionName(regionName);
+            document.getElementById('support-unlocked-region-2').textContent = plainRegionName(regionName);
             document.getElementById('support-unlocked-device').textContent = deviceWord();
             document.getElementById('support-unlocked-email').textContent = currentUser.email || '';
             // This says the same thing as the "Premium unlocked" toast, which would sit on top of it.
@@ -521,7 +537,7 @@
             if (!currentUser || currentUser.isAnonymous) {
                 pendingSupportOpen = { district: district, returnToPaywall: !!returnToPaywall };
                 document.getElementById('auth-dialog-desc').textContent = (district && district.districtName)
-                    ? 'Already bought ' + district.districtName + '? Sign in with the Google account you paid with and it will unlock here. For anything else, please sign in so we can reply to you.'
+                    ? 'Already bought ' + plainRegionName(district.districtName) + '? Sign in with the Google account you paid with and it will unlock here. For anything else, please sign in so we can reply to you.'
                     : 'Please sign in to contact support. If you already bought a region, signing in with the Google account you paid with also unlocks it here.';
                 document.getElementById('auth-dialog-weblabel').style.display = 'none';
                 document.getElementById('auth-dialog-overlay').classList.add('open');
@@ -531,10 +547,10 @@
             supportPaywallDistrict = district;
             document.getElementById('support-email').value = currentUser ? currentUser.email : '';
             resetSupportFlow();
-            supportJustSignedIn = !!justSignedIn;
+            supportWasSignedOut = !!justSignedIn || (_signedInAt > 0 && Date.now() - _signedInAt < 30 * 60e3);
             // From Settings there is no region: use the one on the map.
             const region = district || findDistrictAtCenter();
-            if (supportJustSignedIn && region && hasPurchase(region.productPurchaseID)) {
+            if (justSignedIn && region && hasPurchase(region.productPurchaseID)) {
                 showSupportUnlockedStep(region.districtName);
             } else {
                 supportShowSection('support-choice-section');
@@ -799,7 +815,7 @@
             // tried, so the mail that does arrive is one the refresh could not solve.
             if (hasPurchase(sel.pid)) {
                 // Signed out until a moment ago: that was the reason, not an old copy of the access.
-                if (supportJustSignedIn) { showSupportUnlockedStep(sel.name); return; }
+                if (supportWasSignedOut && !supportUnlockedShown) { showSupportUnlockedStep(sel.name); return; }
                 supportBillingNoRecord = false;
                 supportBillingRecordNote = 'Record check: user HAS an active pass/subscription for the selected region ('
                     + sel.name + ' / ' + sel.pid + '). Genuine access issue.';

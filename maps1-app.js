@@ -744,7 +744,11 @@
         //       (the map used to stay frozen).
         // 268 = Phone Back on the support form or that sign-in prompt, then "Not now" on the paywall, left the
         //       website: the Back press's history entry is now counted (dialog observer in maps1.html).
-        var APP_VERSION = '268';
+        // 269 = Owner 2026-12-14: Contact Support was below the visible part of the paywall on phones; it is
+        //       now in the pinned Try Demo / Not now row, and the title drops "(Updated ...)" to save a line.
+        //       Support > Billing lists your own regions first, marked "Purchased"; Next on one says it was
+        //       locked because you were not signed in, and to check it on the map before writing.
+        var APP_VERSION = '269';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();
@@ -804,9 +808,15 @@
         // True only between the user starting a sign-in and the auth listener seeing it.
         // A session RESTORED on page load never sets it — see the account overlay below.
         var _userSignInInProgress = false;
+        // When a signed-out visitor signed in on this page (0 = was already signed in, or only switched
+        // account). Contact Support then knows why a region they own was locked a moment ago.
+        var _signedInAt = 0;
         function triggerGoogleSignIn() {
             _userSignInInProgress = true;
-            firebase.auth().signInWithPopup(googleProvider).catch(err => {
+            const wasSignedOut = !currentUser || currentUser.isAnonymous;
+            firebase.auth().signInWithPopup(googleProvider).then(() => {
+                _signedInAt = wasSignedOut ? Date.now() : 0;
+            }).catch(err => {
                 _userSignInInProgress = false;
                 console.error('Login failed:', err);
                 if (err.code !== 'auth/popup-closed-by-user' && err.code !== 'auth/cancelled-popup-request') {
@@ -4153,7 +4163,7 @@
                 title.textContent = 'Web Unlock ';
                 var titleRegion = document.createElement('span');
                 titleRegion.id = 'zoom-restrict-title-region';
-                titleRegion.textContent = district.districtName;
+                titleRegion.textContent = plainRegionName(district.districtName);
                 title.appendChild(titleRegion);
                 // Names like "Osmanabad/Dharashiv Region" already end in the word.
                 regionInfo.textContent = /\bregion$/i.test(district.districtName) ? district.districtName : district.districtName + ' Region';
@@ -4676,6 +4686,11 @@
             var a = s.match(/^(.*?[^\d\s])\s*\/\s*([^\d\s].*)$/);
             if (a) { s = a[1]; alt = a[2]; }
             return { main: s, alt: alt, qual: qual };
+        }
+        // "Pune (Updated 05/11/2026)" -> "Pune": for the paywall title, where the date took a second line
+        // on a phone, and for sentences (maps-support.js). The confirm step still shows the date.
+        function plainRegionName(name) {
+            return String(name || '').replace(/\s*\(updated[^)]*\)\s*$/i, '');
         }
         // Start large and step down until the name sits on two lines, so even the 46-character
         // names ("Kharghar / Panvel Municipal Corporation Raigad") fit a phone. Needs the
