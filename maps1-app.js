@@ -735,7 +735,14 @@
         //       list), and it carries the old plan's own name: the sheet's new buttonName column in
         //       oldDPPlanGIS, e.g. "Load Bengaluru 2015"; blank = "Load Old Maps". It also stays while the
         //       old plans are shown, as in the apps, so there is always a way back.
-        var APP_VERSION = '265';
+        // 267 = Bought on one computer, locked on another (owner 2026-12-14). Contact Support tapped while
+        //       signed out: the sign-in prompt says "Already bought Pune? Sign in ... and it will unlock
+        //       here", and after it an owner sees "Pune is unlocked - it was locked because you were not
+        //       signed in on this computer" instead of the support form. Paywall pill: "Already bought?
+        //       Sign in" (same single line, same height). The paywall never shows or stays open for a
+        //       region the signed-in account owns, and "Not now" on that prompt goes back to the paywall
+        //       (the map used to stay frozen).
+        var APP_VERSION = '267';
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();
@@ -765,8 +772,19 @@
         document.getElementById('auth-dialog-cancel').addEventListener('click', () => {
             document.getElementById('auth-dialog-overlay').classList.remove('open');
             pendingPurchase = null;
-            pendingSupportOpen = null;
+            supportSignInAbandoned();
         });
+
+        // Contact Support was tapped while signed out and the sign-in was not finished ("Not now", or
+        // the Google popup closed). Coming from the paywall, go back to it: the paywall switches the map
+        // off while it is open, so just closing the prompt left the map frozen.
+        function supportSignInAbandoned() {
+            const ps = pendingSupportOpen;
+            pendingSupportOpen = null;
+            if (!ps || !ps.returnToPaywall) return;
+            if (ps.district) showZoomRestrictionDialog(ps.district);
+            else enableMapInteraction();
+        }
 
         // Floating button click — dynamic: sign-in or unlock region
         var _floatingBtnMode = 'signin'; // 'signin' or 'unlock'
@@ -792,6 +810,8 @@
                 if (err.code !== 'auth/popup-closed-by-user' && err.code !== 'auth/cancelled-popup-request') {
                     alert('Sign-in could not be completed. Please try again.');
                 }
+                // cancelled-popup-request = a second popup replaced this one, so a sign-in is still open.
+                if (err.code !== 'auth/cancelled-popup-request') supportSignInAbandoned();
             });
         }
 
@@ -965,7 +985,7 @@
                     if (pendingSupportOpen) {
                         const ps = pendingSupportOpen;
                         pendingSupportOpen = null;
-                        openSupportForm(ps.district, ps.returnToPaywall);
+                        openSupportForm(ps.district, ps.returnToPaywall, true);
                     }
                 }).catch(function() {
                     _setEntitlementsKnown();
@@ -1882,6 +1902,7 @@
                 // not on routine region-change polls which would cause spurious unlock toasts
                 if (force) {
                     checkAndReenableMap();
+                    closePaywallIfOwned();
                     lastCheckedRegionId = null;
                     stickyTile = null;
                     stickyDistrict = null;
@@ -2147,17 +2168,19 @@
         // Every support entry point still calls this, unchanged, from four places.
         // Re-entrancy guard: while the module downloads a second tap must not queue
         // a second open() and stack two copies of the dialog.
-        function openSupportForm(district, returnToPaywall) {
-            if (window.mmSupport) { window.mmSupport.open(district, returnToPaywall); return; }
+        // justSignedIn: resuming a tap made while signed out (see the module's "is unlocked" step).
+        function openSupportForm(district, returnToPaywall, justSignedIn) {
+            if (window.mmSupport) { window.mmSupport.open(district, returnToPaywall, justSignedIn); return; }
             if (_supportOpening) return;
             _supportOpening = true;
             loadSupport().then(function (m) {
                 _supportOpening = false;
-                m.open(district, returnToPaywall);
+                m.open(district, returnToPaywall, justSignedIn);
             }).catch(function (e) {
                 _supportOpening = false;
                 console.error('support load failed:', e);
                 alert('Could not open the support form — please check your connection and try again.');
+                if (returnToPaywall) enableMapInteraction(); // the paywall had switched the map off
             });
         }
 
@@ -2178,6 +2201,20 @@
             } else {
                 setMapMaxZoom(MAX_FREE_ZOOM);
             }
+        }
+
+        // An owner must never be left looking at the price of their own region. checkAndReenableMap
+        // looks only at the region at the map centre; the paywall can be open for another one (a lock
+        // label, the Regions list) when its sign-in pill is used. _pdSigninWanted = the plan cards are
+        // showing (the "no map data" dialog shares this overlay).
+        function closePaywallIfOwned() {
+            const overlay = document.getElementById('zoom-restrict-overlay');
+            const d = lastRestrictedDistrict;
+            if (!overlay.classList.contains('open') || !_pdSigninWanted) return;
+            if (!d || !hasPurchase(d.productPurchaseID)) return;
+            overlay.classList.remove('open');
+            enableMapInteraction();
+            showUnlockToast(d.districtName);
         }
 
         // Find matching entry in activePurchases (exact match only, with normalization)
@@ -4246,14 +4283,9 @@
 
             document.getElementById('zoom-restrict-support').onclick = () => {
                 overlay.classList.remove('open');
-                if (!currentUser) {
-                    pendingPurchase = null;
-                    document.getElementById('auth-dialog-desc').textContent = 'Please sign in to contact support.';
-                    document.getElementById('auth-dialog-weblabel').style.display = 'none';
-                    document.getElementById('auth-dialog-overlay').classList.add('open');
-                    return;
-                }
-                openSupportForm(district, true);
+                // A Buy tap left over from an unfinished sign-in must not start a payment after this one.
+                pendingPurchase = null;
+                openSupportForm(district, true); // asks a signed-out visitor to sign in first
             };
 
             overlay.classList.add('open');
@@ -4857,7 +4889,7 @@
                     pill.title = 'Use a different Google account';
                 } else {
                     var acct = signedOutAccount();
-                    text.textContent = acct ? 'Signed out · Sign in as ' + acct : 'Not signed in · Sign in';
+                    text.textContent = acct ? 'Signed out · Sign in as ' + acct : 'Already bought? Sign in';
                     pill.title = 'Sign in with Google';
                 }
             }

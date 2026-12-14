@@ -47,6 +47,16 @@
                 </button>
                 <button class="auth-dialog-cancel" id="support-choice-cancel">Cancel</button>
             </div>
+            <!-- Signed out when Contact Support was tapped, and the account that then signed in
+                 owns the region: signing in was the fix, so say so instead of asking what is wrong. -->
+            <div id="support-unlocked-section" style="display:none;">
+                <h3 style="text-align:center;margin-bottom:12px;"><span id="support-unlocked-region"></span> is unlocked</h3>
+                <div style="background:#e8f5e9;padding:12px;border-radius:8px;border-left:3px solid #2E7D32;margin:0 0 14px 0;font-size:13px;line-height:1.5;color:#1b5e20;">
+                    It was locked because you were not signed in on this <span id="support-unlocked-device">computer</span>. Your access is on <strong id="support-unlocked-email" style="overflow-wrap:anywhere;"></strong>.<br><br>To use it on another computer, sign in there with this same account.
+                </div>
+                <button class="auth-dialog-btn mm-primary" id="support-unlocked-view" style="width:100%;justify-content:center;margin-bottom:0;">View the map</button>
+                <button class="auth-dialog-cancel" id="support-unlocked-help">Still need help?</button>
+            </div>
             <!-- Step 2 (Billing): pick the region you paid for -->
             <div id="support-billing-section" style="display:none;">
                 <h3 style="text-align:center;margin-bottom:8px;">Which region did you pay for?</h3>
@@ -143,6 +153,7 @@
         let supportConfusionOwnedName = '';       // confused-partner region the user actually owns
         let supportConfusionOwnedPid = '';
         let supportRefreshAttempted = false;      // the in-app access refresh was run and did not help
+        let supportJustSignedIn = false;          // opened by a sign-in started from Contact Support
         let supportProofB64 = '';                 // payment screenshot, base64 JPEG (no data: prefix)
         let supportProofName = '';
         let supportProofBytes = 0;
@@ -195,7 +206,7 @@
 
         // Show exactly one step of the support dialog; hide the rest.
         function supportShowSection(id) {
-            ['support-choice-section', 'support-billing-section', 'support-confusion-section',
+            ['support-choice-section', 'support-unlocked-section', 'support-billing-section', 'support-confusion-section',
                 'support-fix-section', 'support-proof-section',
                 'support-form-section', 'support-success-section'].forEach(function (s) {
                 const el = document.getElementById(s);
@@ -255,6 +266,7 @@
             supportConfusionOwnedName = '';
             supportConfusionOwnedPid = '';
             supportRefreshAttempted = false;
+            supportJustSignedIn = false;
             if (_supportFixValveTimer) { clearTimeout(_supportFixValveTimer); _supportFixValveTimer = null; }
             clearSupportProof();
             const search = document.getElementById('support-region-search');
@@ -487,10 +499,30 @@
             supportShowSection('support-proof-section');
         }
 
-        function openSupportForm(district, returnToPaywall) {
+        // "Pune is unlocked": a buyer on a second computer saw the paywall, tapped Contact Support,
+        // and signing in there had already unlocked the map behind this dialog, so they went on to
+        // report a region that was working (2026-12-14). Shown once per sign-in; "Still need help?"
+        // leads to the normal steps.
+        function showSupportUnlockedStep(regionName) {
+            supportJustSignedIn = false;
+            document.getElementById('support-unlocked-region').textContent = regionName;
+            document.getElementById('support-unlocked-device').textContent = deviceWord();
+            document.getElementById('support-unlocked-email').textContent = currentUser.email || '';
+            // This says the same thing as the "Premium unlocked" toast, which would sit on top of it.
+            document.getElementById('unlock-toast').classList.remove('show');
+            supportShowSection('support-unlocked-section');
+            try { mmAnalytics.event('support_unlocked_by_signin', {}); } catch (e) {}
+        }
+
+        // justSignedIn: the app resumes a support tap made while signed out, after the purchases of
+        // the account that signed in are loaded. If that load failed, nothing looks owned here and
+        // the normal steps open.
+        function openSupportForm(district, returnToPaywall, justSignedIn) {
             if (!currentUser || currentUser.isAnonymous) {
                 pendingSupportOpen = { district: district, returnToPaywall: !!returnToPaywall };
-                document.getElementById('auth-dialog-desc').textContent = 'Please sign in to contact support.';
+                document.getElementById('auth-dialog-desc').textContent = (district && district.districtName)
+                    ? 'Already bought ' + district.districtName + '? Sign in with the Google account you paid with and it will unlock here. For anything else, please sign in so we can reply to you.'
+                    : 'Please sign in to contact support. If you already bought a region, signing in with the Google account you paid with also unlocks it here.';
                 document.getElementById('auth-dialog-weblabel').style.display = 'none';
                 document.getElementById('auth-dialog-overlay').classList.add('open');
                 return;
@@ -499,13 +531,23 @@
             supportPaywallDistrict = district;
             document.getElementById('support-email').value = currentUser ? currentUser.email : '';
             resetSupportFlow();
-            supportShowSection('support-choice-section');
+            supportJustSignedIn = !!justSignedIn;
+            // From Settings there is no region: use the one on the map.
+            const region = district || findDistrictAtCenter();
+            if (supportJustSignedIn && region && hasPurchase(region.productPurchaseID)) {
+                showSupportUnlockedStep(region.districtName);
+            } else {
+                supportShowSection('support-choice-section');
+            }
             document.getElementById('support-dialog-overlay').classList.add('open');
         }
 
         function closeSupportForm() {
             document.getElementById('support-dialog-overlay').classList.remove('open');
-            if (supportReturnToPaywall && supportPaywallDistrict) {
+            // Back to the paywall only while the region is still locked: a sign-in or the purchase
+            // check in here may have unlocked it, and an owner must not be asked to pay again.
+            if (supportReturnToPaywall && supportPaywallDistrict
+                && !hasPurchase(supportPaywallDistrict.productPurchaseID)) {
                 showZoomRestrictionDialog(supportPaywallDistrict);
             } else {
                 // Always restore map interaction when not re-showing the paywall. The
@@ -657,6 +699,17 @@
             closeSupportForm();
         });
 
+        document.getElementById('support-unlocked-view').addEventListener('click', () => {
+            supportReturnToPaywall = false;
+            supportPaywallDistrict = null;
+            closeSupportForm();
+        });
+
+        document.getElementById('support-unlocked-help').addEventListener('click', () => {
+            try { mmAnalytics.event('support_unlocked_still_help', {}); } catch (e) {}
+            supportShowSection('support-choice-section');
+        });
+
         // --- Guided support flow: choice / billing / confusion steps ---
         document.getElementById('support-choice-cancel').addEventListener('click', () => {
             closeSupportForm();
@@ -745,6 +798,8 @@
             // Support is still reachable from that step, but only after the refresh has been
             // tried, so the mail that does arrive is one the refresh could not solve.
             if (hasPurchase(sel.pid)) {
+                // Signed out until a moment ago: that was the reason, not an old copy of the access.
+                if (supportJustSignedIn) { showSupportUnlockedStep(sel.name); return; }
                 supportBillingNoRecord = false;
                 supportBillingRecordNote = 'Record check: user HAS an active pass/subscription for the selected region ('
                     + sel.name + ' / ' + sel.pid + '). Genuine access issue.';
