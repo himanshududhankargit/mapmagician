@@ -738,7 +738,63 @@
         //       oldDPPlanGIS, e.g. "Load Bengaluru 2015"; blank = "Load Old Maps". It also stays while the
         //       old plans are shown, as in the apps, so there is always a way back.
         // 266 = LIVE: promote staging 265.
-        var APP_VERSION = '266';
+        // 267 = Bought on one computer, locked on another (owner 2026-12-14). Contact Support tapped while
+        //       signed out: the sign-in prompt says "Already bought Pune? Sign in ... and it will unlock
+        //       here", and after it an owner sees "Pune is unlocked - it was locked because you were not
+        //       signed in on this computer" instead of the support form. Paywall pill: "Already bought?
+        //       Sign in" (same single line, same height). The paywall never shows or stays open for a
+        //       region the signed-in account owns, and "Not now" on that prompt goes back to the paywall
+        //       (the map used to stay frozen).
+        // 268 = Phone Back on the support form or that sign-in prompt, then "Not now" on the paywall, left the
+        //       website: the Back press's history entry is now counted (dialog observer in maps1.html).
+        // 269 = Owner 2026-12-14: Contact Support was below the visible part of the paywall on phones; it is
+        //       now in the pinned Try Demo / Not now row, and the title drops "(Updated ...)" to save a line.
+        //       Support > Billing lists your own regions first, marked "Purchased"; Next on one says it was
+        //       locked because you were not signed in, and to check it on the map before writing.
+        // 270 = A reopened tab could show an old page with the new script (owner's phone 2026-12-14: "Ver -269"
+        //       on a page from before 260, so Contact Support was still hidden). It now repairs itself, below.
+        //       Test: scripts/test_old_page_new_script.py.
+        // 271 = Support: "View the map" / "Close & view the map" move the map to that region's first place, zoom 16.
+        // 272 = LIVE: promote staging 267-271.
+        var APP_VERSION = '272';
+
+        // An old PAGE with this newer script: Chrome reopens a tab from its own saved copy of the page
+        // without asking the website, and sw.js (no-store) never updates that copy. Its script tag then
+        // names an older ?v=, for which the website sends the current file. So: save the page afresh and
+        // load it again, once. On dpplans.com the saved copy is also renewed after each new version.
+        (function () {
+            const m = /([^\/?]+)\?v=(\d+)/.exec((document.currentScript || {}).src || '');
+            if (!m) return;
+            const url = location.href.split('#')[0];
+            const savePage = () => fetch(url, { cache: 'reload' }).then(r => r.ok ? r.text() : '');
+            // Until a reopened tab has finished loading, Chrome answers even 'reload' from its saved copy.
+            const afterLoad = (fn, ms) => document.readyState === 'complete' ? setTimeout(fn, ms)
+                : window.addEventListener('load', () => setTimeout(fn, ms));
+            if (Number(m[2]) < Number(APP_VERSION)) {
+                let last;
+                try {
+                    last = Number(sessionStorage.getItem('mm_page_fix')) || 0;
+                    sessionStorage.setItem('mm_page_fix', String(Date.now()));
+                } catch (e) { last = Date.now(); }
+                if (Date.now() - last < 60e3) return;   // never twice in a row
+                afterLoad(() => savePage().then(async (html) => {
+                    if (!html.includes(m[1] + '?v=' + APP_VERSION)) return;   // the website has no newer page yet
+                    try {
+                        for (const k of await caches.keys()) await (await caches.open(k)).delete(url, { ignoreSearch: true });
+                    } catch (e) {}
+                    location.reload();
+                }).catch(() => {}), 0);
+            } else if (navigator.serviceWorker && navigator.serviceWorker.controller && !/\.html$/.test(location.pathname)) {
+                // (.html pages are kept by sw.js itself, stamped with their age: leave those alone.)
+                afterLoad(() => {
+                    const mark = APP_VERSION + ' ' + url;
+                    try {
+                        if (localStorage.getItem('mm_page_saved') === mark) return;
+                        savePage().then(html => { if (html) localStorage.setItem('mm_page_saved', mark); }).catch(() => {});
+                    } catch (e) {}
+                }, 5000);
+            }
+        })();
 
         // --- Auth & Payment ---
         const googleProvider = new firebase.auth.GoogleAuthProvider();
@@ -768,8 +824,19 @@
         document.getElementById('auth-dialog-cancel').addEventListener('click', () => {
             document.getElementById('auth-dialog-overlay').classList.remove('open');
             pendingPurchase = null;
-            pendingSupportOpen = null;
+            supportSignInAbandoned();
         });
+
+        // Contact Support was tapped while signed out and the sign-in was not finished ("Not now", or
+        // the Google popup closed). Coming from the paywall, go back to it: the paywall switches the map
+        // off while it is open, so just closing the prompt left the map frozen.
+        function supportSignInAbandoned() {
+            const ps = pendingSupportOpen;
+            pendingSupportOpen = null;
+            if (!ps || !ps.returnToPaywall) return;
+            if (ps.district) showZoomRestrictionDialog(ps.district);
+            else enableMapInteraction();
+        }
 
         // Floating button click — dynamic: sign-in or unlock region
         var _floatingBtnMode = 'signin'; // 'signin' or 'unlock'
@@ -787,14 +854,22 @@
         // True only between the user starting a sign-in and the auth listener seeing it.
         // A session RESTORED on page load never sets it — see the account overlay below.
         var _userSignInInProgress = false;
+        // When a signed-out visitor signed in on this page (0 = was already signed in, or only switched
+        // account). Contact Support then knows why a region they own was locked a moment ago.
+        var _signedInAt = 0;
         function triggerGoogleSignIn() {
             _userSignInInProgress = true;
-            firebase.auth().signInWithPopup(googleProvider).catch(err => {
+            const wasSignedOut = !currentUser || currentUser.isAnonymous;
+            firebase.auth().signInWithPopup(googleProvider).then(() => {
+                _signedInAt = wasSignedOut ? Date.now() : 0;
+            }).catch(err => {
                 _userSignInInProgress = false;
                 console.error('Login failed:', err);
                 if (err.code !== 'auth/popup-closed-by-user' && err.code !== 'auth/cancelled-popup-request') {
                     alert('Sign-in could not be completed. Please try again.');
                 }
+                // cancelled-popup-request = a second popup replaced this one, so a sign-in is still open.
+                if (err.code !== 'auth/cancelled-popup-request') supportSignInAbandoned();
             });
         }
 
@@ -968,7 +1043,7 @@
                     if (pendingSupportOpen) {
                         const ps = pendingSupportOpen;
                         pendingSupportOpen = null;
-                        openSupportForm(ps.district, ps.returnToPaywall);
+                        openSupportForm(ps.district, ps.returnToPaywall, true);
                     }
                 }).catch(function() {
                     _setEntitlementsKnown();
@@ -1885,6 +1960,7 @@
                 // not on routine region-change polls which would cause spurious unlock toasts
                 if (force) {
                     checkAndReenableMap();
+                    closePaywallIfOwned();
                     lastCheckedRegionId = null;
                     stickyTile = null;
                     stickyDistrict = null;
@@ -2150,17 +2226,19 @@
         // Every support entry point still calls this, unchanged, from four places.
         // Re-entrancy guard: while the module downloads a second tap must not queue
         // a second open() and stack two copies of the dialog.
-        function openSupportForm(district, returnToPaywall) {
-            if (window.mmSupport) { window.mmSupport.open(district, returnToPaywall); return; }
+        // justSignedIn: resuming a tap made while signed out (see the module's "is unlocked" step).
+        function openSupportForm(district, returnToPaywall, justSignedIn) {
+            if (window.mmSupport) { window.mmSupport.open(district, returnToPaywall, justSignedIn); return; }
             if (_supportOpening) return;
             _supportOpening = true;
             loadSupport().then(function (m) {
                 _supportOpening = false;
-                m.open(district, returnToPaywall);
+                m.open(district, returnToPaywall, justSignedIn);
             }).catch(function (e) {
                 _supportOpening = false;
                 console.error('support load failed:', e);
                 alert('Could not open the support form — please check your connection and try again.');
+                if (returnToPaywall) enableMapInteraction(); // the paywall had switched the map off
             });
         }
 
@@ -2181,6 +2259,20 @@
             } else {
                 setMapMaxZoom(MAX_FREE_ZOOM);
             }
+        }
+
+        // An owner must never be left looking at the price of their own region. checkAndReenableMap
+        // looks only at the region at the map centre; the paywall can be open for another one (a lock
+        // label, the Regions list) when its sign-in pill is used. _pdSigninWanted = the plan cards are
+        // showing (the "no map data" dialog shares this overlay).
+        function closePaywallIfOwned() {
+            const overlay = document.getElementById('zoom-restrict-overlay');
+            const d = lastRestrictedDistrict;
+            if (!overlay.classList.contains('open') || !_pdSigninWanted) return;
+            if (!d || !hasPurchase(d.productPurchaseID)) return;
+            overlay.classList.remove('open');
+            enableMapInteraction();
+            showUnlockToast(d.districtName);
         }
 
         // Find matching entry in activePurchases (exact match only, with normalization)
@@ -4117,7 +4209,7 @@
                 title.textContent = 'Web Unlock ';
                 var titleRegion = document.createElement('span');
                 titleRegion.id = 'zoom-restrict-title-region';
-                titleRegion.textContent = district.districtName;
+                titleRegion.textContent = plainRegionName(district.districtName);
                 title.appendChild(titleRegion);
                 // Names like "Osmanabad/Dharashiv Region" already end in the word.
                 regionInfo.textContent = /\bregion$/i.test(district.districtName) ? district.districtName : district.districtName + ' Region';
@@ -4249,14 +4341,9 @@
 
             document.getElementById('zoom-restrict-support').onclick = () => {
                 overlay.classList.remove('open');
-                if (!currentUser) {
-                    pendingPurchase = null;
-                    document.getElementById('auth-dialog-desc').textContent = 'Please sign in to contact support.';
-                    document.getElementById('auth-dialog-weblabel').style.display = 'none';
-                    document.getElementById('auth-dialog-overlay').classList.add('open');
-                    return;
-                }
-                openSupportForm(district, true);
+                // A Buy tap left over from an unfinished sign-in must not start a payment after this one.
+                pendingPurchase = null;
+                openSupportForm(district, true); // asks a signed-out visitor to sign in first
             };
 
             overlay.classList.add('open');
@@ -4646,6 +4733,11 @@
             if (a) { s = a[1]; alt = a[2]; }
             return { main: s, alt: alt, qual: qual };
         }
+        // "Pune (Updated 05/11/2026)" -> "Pune": for the paywall title, where the date took a second line
+        // on a phone, and for sentences (maps-support.js). The confirm step still shows the date.
+        function plainRegionName(name) {
+            return String(name || '').replace(/\s*\(updated[^)]*\)\s*$/i, '');
+        }
         // Start large and step down until the name sits on two lines, so even the 46-character
         // names ("Kharghar / Panvel Municipal Corporation Raigad") fit a phone. Needs the
         // element visible to measure.
@@ -4860,7 +4952,7 @@
                     pill.title = 'Use a different Google account';
                 } else {
                     var acct = signedOutAccount();
-                    text.textContent = acct ? 'Signed out · Sign in as ' + acct : 'Not signed in · Sign in';
+                    text.textContent = acct ? 'Signed out · Sign in as ' + acct : 'Already bought? Sign in';
                     pill.title = 'Sign in with Google';
                 }
             }
