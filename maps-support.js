@@ -148,10 +148,8 @@
         // Guided support flow state
         let supportFlowMode = 'other';            // 'billing' | 'other'
         let supportBillingSelection = null;       // { pid, name } region the user claims to have paid for
-        let supportBillingNoRecord = false;       // true when no purchase record matched the selected region
-        let supportBillingRecordNote = '';        // human-readable record-check summary for the email
-        let supportConfusionOwnedName = '';       // confused-partner region the user actually owns
-        let supportConfusionOwnedPid = '';
+        let supportBillingRecordNote = '';        // "Record check: ..." lines for the email
+        let supportMixupNote = '';                // the one about a mix-up pair (Pune / PMRDA), when there is one
         let supportRefreshAttempted = false;      // the in-app access refresh was run and did not help
         let supportWasSignedOut = false;          // this visitor was signed out until a few minutes ago
         let supportUnlockedShown = false;         // the "is unlocked" card was already shown in this dialog
@@ -272,10 +270,8 @@
         function resetSupportFlow() {
             supportFlowMode = 'other';
             supportBillingSelection = null;
-            supportBillingNoRecord = false;
             supportBillingRecordNote = '';
-            supportConfusionOwnedName = '';
-            supportConfusionOwnedPid = '';
+            supportMixupNote = '';
             supportRefreshAttempted = false;
             supportWasSignedOut = false;
             supportUnlockedShown = false;
@@ -458,9 +454,67 @@
             supportShowSection('support-form-section');
         }
 
-        function proceedBillingToForm(selName) {
-            const template = 'I purchased access to ' + selName + ' but the premium map is not unlocking when I zoom in. Please help.';
-            showSupportFormStep(selName, template);
+        // ---- Billing: the one route from the region picker to the message form ----
+        //   Next -> "Are these the same region?" (only for a mix-up pair) -> showBillingStep
+        //        bought     -> "Your pass is active" (refresh first)     -> openBillingForm
+        //        not bought -> "No purchase found" (screenshot required) -> openBillingForm
+        // The mix-up question is only a question: it never decides who may write. Until 273 its "Yes,
+        // contact support" opened the form itself, so anyone on PMRDA who picked Pune wrote in
+        // without proof of payment (2026-12-14).
+        function showBillingStep(sel) {
+            if (!hasPurchase(sel.pid)) { showSupportProofStep(sel); return; }
+            // Signed out until a moment ago: that was the reason, not an old copy of the access.
+            if (supportWasSignedOut && !supportUnlockedShown) { showSupportUnlockedStep(sel.name, sel.pid); return; }
+            showSupportFixStep(sel);
+        }
+
+        // Called by those two steps only. The notes are read by the Gmail auto-reply script: keep their
+        // wording, one "Record check:" per line.
+        function openBillingForm(sel, recordNote) {
+            supportBillingRecordNote = (supportMixupNote ? supportMixupNote + '\n' : '') + recordNote;
+            showSupportFormStep(sel.name, 'I purchased access to ' + sel.name + ' but the premium map is not unlocking when I zoom in. Please help.');
+        }
+
+        // The chosen region is one half of a pair people mix up, and the map is on the other half or
+        // they bought the other half: { html } for the question, { note } for the email. Else null.
+        function findBillingMixup(sel) {
+            const conf = confusionPartners(sel.pid);
+            const area = conf.area || 'area';
+
+            const vp = findDistrictAtCenter();
+            const vpPid = vp ? (vp.productPurchaseID || '') : '';
+            const vpName = vp ? (vp.districtName || '') : '';
+            if (vpPid && conf.partners.map(normPid).indexOf(normPid(vpPid)) !== -1) {
+                return {
+                    note: 'Record check: selected region ' + sel.name + ' (' + sel.pid + ') differs from the '
+                        + 'region the user is viewing on the map ' + vpName + ' (' + vpPid + '); these are '
+                        + 'confusables in the same ' + area + '. User confirmed they still want to email.',
+                    html: 'You selected <strong>' + supportEsc(sel.name) + '</strong>, but the map is currently '
+                        + 'centered on <strong>' + supportEsc(vpName) + '</strong>. These are separate map '
+                        + 'regions within the same ' + supportEsc(area) + ', and a pass for one does not '
+                        + 'unlock the other.<br><br>Please verify which region you actually need — if you meant '
+                        + '<strong>' + supportEsc(vpName) + '</strong>, a separate pass or subscription is '
+                        + 'required for it.<br><br>Are you sure you would still like to contact support?'
+                };
+            }
+
+            const ownedPid = hasPurchase(sel.pid) ? '' : (conf.partners.find((p) => hasPurchase(p)) || '');
+            if (!ownedPid) return null;
+            const pm = findDistrictByPurchaseId(ownedPid);
+            const ownedName = pm ? pm.districtName : ownedPid;
+            return {
+                note: 'Record check: user does NOT own selected region (' + sel.name + ' / ' + sel.pid
+                    + '); user OWNS confused partner ' + ownedName + ' (' + ownedPid + '). '
+                    + 'User confirmed they still want to email.',
+                html: '<strong>' + supportEsc(sel.name) + '</strong> and <strong>' + supportEsc(ownedName)
+                    + '</strong> are separate map regions within the same ' + supportEsc(area)
+                    + '. Access to one region does not automatically include access to the other.<br><br>'
+                    + 'Our records show that your active pass is for <strong>' + supportEsc(ownedName)
+                    + '</strong>, while the region currently selected in the app is <strong>' + supportEsc(sel.name) + '</strong>.<br><br>'
+                    + 'Please verify whether you intended to open the <strong>' + supportEsc(sel.name)
+                    + '</strong> region. If so, a separate pass or subscription is required for that region.<br><br>'
+                    + 'Are you sure you would still like to contact support?'
+            };
         }
 
         // The database says this pass is LIVE, so the overwhelmingly likely cause is a stale
@@ -685,8 +739,7 @@
                 fullMsg += '\n\n----- Billing context (auto-attached) -----\n'
                     + 'Problem type: Billing — paid but not working\n'
                     + 'Selected region (trying to access): ' + supportBillingSelection.name + ' (' + supportBillingSelection.pid + ')\n'
-                    + (supportBillingRecordNote ? supportBillingRecordNote + '\n' : '')
-                    + (supportBillingNoRecord ? 'Flag: NO_RECORD_FOR_SELECTED_REGION\n' : '');
+                    + (supportBillingRecordNote ? supportBillingRecordNote + '\n' : '');
             }
 
             try {
@@ -762,8 +815,6 @@
         document.getElementById('support-choice-other').addEventListener('click', () => {
             supportFlowMode = 'other';
             supportBillingSelection = null;
-            supportBillingNoRecord = false;
-            supportBillingRecordNote = '';
             const d = supportPaywallDistrict || findDistrictAtCenter();
             showSupportFormStep(d ? (d.districtName || d.district) : null, '');
         });
@@ -809,78 +860,14 @@
             nextBtn.disabled = false;
             nextBtn.textContent = nextLabel;
 
-            // Confusion check (selection ↔ viewport): the region the user says they paid for
-            // differs from the region currently centered on the map, and the two are known
-            // confusables (selected Pune but viewing PMRDA, or vice versa). Catch this even
-            // when they own the selection — it's the exact mix-up behind the puzzling emails.
-            const vp = findDistrictAtCenter();
-            const vpPid = vp ? (vp.productPurchaseID || '') : '';
-            const vpName = vp ? (vp.districtName || '') : '';
-            const selPartners = confusionPartners(sel.pid);
-            if (vpPid && normPid(vpPid) !== normPid(sel.pid)
-                && selPartners.partners.map(normPid).indexOf(normPid(vpPid)) !== -1) {
-                const vArea = selPartners.area || 'area';
-                supportConfusionOwnedName = '';   // not an ownership-based confusion
-                supportConfusionOwnedPid  = '';
-                supportBillingNoRecord = false;
-                supportBillingRecordNote =
-                    'Record check: selected region ' + sel.name + ' (' + sel.pid + ') differs from the '
-                    + 'region the user is viewing on the map ' + vpName + ' (' + vpPid + '); these are '
-                    + 'confusables in the same ' + vArea + '. User confirmed they still want to email.';
-                document.getElementById('support-confusion-text').innerHTML =
-                    'You selected <strong>' + supportEsc(sel.name) + '</strong>, but the map is currently '
-                    + 'centered on <strong>' + supportEsc(vpName) + '</strong>. These are separate map '
-                    + 'regions within the same ' + supportEsc(vArea) + ', and a pass for one does not '
-                    + 'unlock the other.<br><br>Please verify which region you actually need — if you meant '
-                    + '<strong>' + supportEsc(vpName) + '</strong>, a separate pass or subscription is '
-                    + 'required for it.<br><br>Are you sure you would still like to contact support?';
+            const mixup = findBillingMixup(sel);
+            supportMixupNote = mixup ? mixup.note : '';
+            if (mixup) {
+                document.getElementById('support-confusion-text').innerHTML = mixup.html;
                 supportShowSection('support-confusion-section');
-                return;
+            } else {
+                showBillingStep(sel);
             }
-
-            // Case 1: user genuinely owns the selected region → offer the in-app fix first.
-            // Support is still reachable from that step, but only after the refresh has been
-            // tried, so the mail that does arrive is one the refresh could not solve.
-            if (hasPurchase(sel.pid)) {
-                // Signed out until a moment ago: that was the reason, not an old copy of the access.
-                if (supportWasSignedOut && !supportUnlockedShown) { showSupportUnlockedStep(sel.name, sel.pid); return; }
-                supportBillingNoRecord = false;
-                supportBillingRecordNote = 'Record check: user HAS an active pass/subscription for the selected region ('
-                    + sel.name + ' / ' + sel.pid + '). Genuine access issue.';
-                showSupportFixStep(sel);
-                return;
-            }
-
-            // Case 2: user owns a commonly-confused partner region instead → warn before emailing.
-            const confusion = confusionPartners(sel.pid);
-            let ownedPartnerPid = null;
-            for (let i = 0; i < confusion.partners.length; i++) {
-                if (hasPurchase(confusion.partners[i])) { ownedPartnerPid = confusion.partners[i]; break; }
-            }
-            if (ownedPartnerPid) {
-                const pm = findDistrictByPurchaseId(ownedPartnerPid);
-                const ownedName = pm ? pm.districtName : ownedPartnerPid;
-                const area = confusion.area || 'area';
-                supportConfusionOwnedName = ownedName;
-                supportConfusionOwnedPid = ownedPartnerPid;
-                document.getElementById('support-confusion-text').innerHTML =
-                    '<strong>' + supportEsc(sel.name) + '</strong> and <strong>' + supportEsc(ownedName)
-                    + '</strong> are separate map regions within the same ' + supportEsc(area)
-                    + '. Access to one region does not automatically include access to the other.<br><br>'
-                    + 'Our records show that your active pass is for <strong>' + supportEsc(ownedName)
-                    + '</strong>, while the region currently selected in the app is <strong>' + supportEsc(sel.name) + '</strong>.<br><br>'
-                    + 'Please verify whether you intended to open the <strong>' + supportEsc(sel.name)
-                    + '</strong> region. If so, a separate pass or subscription is required for that region.<br><br>'
-                    + 'Are you sure you would still like to contact support?';
-                supportShowSection('support-confusion-section');
-                return;
-            }
-
-            // Case 3: no record at all → ask for the payment receipt before letting them email.
-            supportBillingNoRecord = true;
-            supportBillingRecordNote = 'Record check: NO active purchase found for the selected region ('
-                + sel.name + ' / ' + sel.pid + ').';
-            showSupportProofStep(sel);
         });
 
         document.getElementById('support-confusion-back').addEventListener('click', () => {
@@ -888,16 +875,7 @@
         });
 
         document.getElementById('support-confusion-confirm').addEventListener('click', () => {
-            const sel = supportBillingSelection;
-            supportBillingNoRecord = false;
-            if (supportConfusionOwnedPid) {
-                // ownership-based confusion (Case 2): user owns a confused partner, not the selection.
-                supportBillingRecordNote = 'Record check: user does NOT own selected region (' + sel.name + ' / ' + sel.pid
-                    + '); user OWNS confused partner ' + supportConfusionOwnedName + ' (' + supportConfusionOwnedPid + '). '
-                    + 'User confirmed they still want to email.';
-            }
-            // else: viewport-mismatch confusion — supportBillingRecordNote already set at show time.
-            proceedBillingToForm(sel.name);
+            if (supportBillingSelection) showBillingStep(supportBillingSelection);
         });
 
         // --- Step 3b handlers: the pass is live, try the fix before emailing ---------------
@@ -958,13 +936,12 @@
             const sel = supportBillingSelection;
             if (!sel) return;
             const when = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-            supportBillingRecordNote = 'Record check: user HAS an active pass/subscription for the selected region ('
+            openBillingForm(sel, 'Record check: user HAS an active pass/subscription for the selected region ('
                 + sel.name + ' / ' + sel.pid + '). Genuine access issue. '
                 + (supportRefreshAttempted
                     ? 'In-app access refresh (purchase re-fetch + edge token re-issue + tile reload) was attempted at '
                       + when + ' and did NOT resolve it.'
-                    : 'The in-app access refresh did not complete before the user proceeded.');
-            proceedBillingToForm(sel.name);
+                    : 'The in-app access refresh did not complete before the user proceeded.'));
         });
 
         // --- Step 3c handlers: no purchase on record, ask for the receipt -----------------
@@ -1020,11 +997,10 @@
             // trip is spent here instead. The button is hidden until a screenshot is in;
             // this second check is what actually enforces it.
             if (!supportProofB64) { setProofContinue(false); return; }
-            supportBillingNoRecord = true;
-            supportBillingRecordNote = 'Record check: NO active purchase found for the selected region ('
+            openBillingForm(sel, 'Record check: NO active purchase found for the selected region ('
                 + sel.name + ' / ' + sel.pid + '). '
-                + 'Customer attached a payment screenshot (see attachment).';
-            proceedBillingToForm(sel.name);
+                + 'Customer attached a payment screenshot (see attachment).\n'
+                + 'Flag: NO_RECORD_FOR_SELECTED_REGION');
         });
     window.mmSupport = { open: openSupportForm };
 })();

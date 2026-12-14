@@ -756,7 +756,11 @@
         //       Test: scripts/test_old_page_new_script.py.
         // 271 = Support: "View the map" / "Close & view the map" move the map to that region's first place, zoom 16.
         // 272 = LIVE: promote staging 267-271.
-        var APP_VERSION = '272';
+        // 273 = Support > Billing: "Are these the same region?" (Pune / PMRDA) no longer skips the payment
+        //       screenshot; every choice now goes through one route (showBillingStep in maps-support.js).
+        //       Test: scripts/test_support_billing.py.
+        // 274 = LIVE: promote staging 273.
+        var APP_VERSION = '274';
 
         // An old PAGE with this newer script: Chrome reopens a tab from its own saved copy of the page
         // without asking the website, and sw.js (no-store) never updates that copy. Its script tag then
