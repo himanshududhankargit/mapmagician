@@ -751,7 +751,8 @@
         // 270 = A reopened tab could show an old page with the new script (owner's phone 2026-12-14: "Ver -269"
         //       on a page from before 260, so Contact Support was still hidden). It now repairs itself, below.
         //       Test: scripts/test_old_page_new_script.py.
-        var APP_VERSION = '270';
+        // 271 = Support: "View the map" / "Close & view the map" move the map to that region's first place, zoom 16.
+        var APP_VERSION = '271';
 
         // An old PAGE with this newer script: Chrome reopens a tab from its own saved copy of the page
         // without asking the website, and sw.js (no-store) never updates that copy. Its script tag then

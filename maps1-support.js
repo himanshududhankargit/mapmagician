@@ -52,7 +52,7 @@
             <div id="support-unlocked-section" style="display:none;">
                 <h3 style="text-align:center;margin-bottom:12px;"><span id="support-unlocked-region"></span> is unlocked</h3>
                 <div style="background:#e8f5e9;padding:12px;border-radius:8px;border-left:3px solid #2E7D32;margin:0 0 14px 0;font-size:13px;line-height:1.5;color:#1b5e20;">
-                    It was locked because you were not signed in on this <span id="support-unlocked-device">computer</span>. You are now signed in as <strong id="support-unlocked-email" style="overflow-wrap:anywhere;"></strong>.<br><br>Please zoom in on <span id="support-unlocked-region-2"></span> and check it again before contacting support.
+                    It was locked because you were not signed in on this <span id="support-unlocked-device">computer</span>. You are now signed in as <strong id="support-unlocked-email" style="overflow-wrap:anywhere;"></strong>.<br><br>Please tap &ldquo;View the map&rdquo; and check <span id="support-unlocked-region-2"></span> again before contacting support.
                 </div>
                 <button class="auth-dialog-btn mm-primary" id="support-unlocked-view" style="width:100%;justify-content:center;margin-bottom:0;">View the map</button>
                 <button class="auth-dialog-cancel" id="support-unlocked-help">Still need help?</button>
@@ -155,6 +155,7 @@
         let supportRefreshAttempted = false;      // the in-app access refresh was run and did not help
         let supportWasSignedOut = false;          // this visitor was signed out until a few minutes ago
         let supportUnlockedShown = false;         // the "is unlocked" card was already shown in this dialog
+        let supportUnlockedPid = '';              // the region that card is about
         let supportProofB64 = '';                 // payment screenshot, base64 JPEG (no data: prefix)
         let supportProofName = '';
         let supportProofBytes = 0;
@@ -278,6 +279,7 @@
             supportRefreshAttempted = false;
             supportWasSignedOut = false;
             supportUnlockedShown = false;
+            supportUnlockedPid = '';
             if (_supportFixValveTimer) { clearTimeout(_supportFixValveTimer); _supportFixValveTimer = null; }
             clearSupportProof();
             const search = document.getElementById('support-region-search');
@@ -480,7 +482,7 @@
                     ? region + ' was locked because you were not signed in on this ' + deviceWord()
                         + '. You are signed in now, and your access is ' + active + '.'
                     : 'Good news &mdash; our records show your access to ' + region + ' is ' + active + '.')
-                + '<br><br>Please zoom in on ' + region + ' and check it again before contacting support. '
+                + '<br><br>Please tap &ldquo;Close &amp; view the map&rdquo; and check ' + region + ' again before contacting support. '
                 + 'If it is still locked, this browser may be holding an older copy of your access: refresh it below.';
             const result = document.getElementById('support-fix-result');
             result.style.display = 'none';
@@ -518,8 +520,9 @@
         // and signing in there had already unlocked the map behind this dialog, so they went on to
         // report a region that was working (2026-12-14). Shown once per dialog; "Still need help?"
         // leads to the normal steps.
-        function showSupportUnlockedStep(regionName) {
+        function showSupportUnlockedStep(regionName, pid) {
             supportUnlockedShown = true;
+            supportUnlockedPid = pid;
             document.getElementById('support-unlocked-region').textContent = plainRegionName(regionName);
             document.getElementById('support-unlocked-region-2').textContent = plainRegionName(regionName);
             document.getElementById('support-unlocked-device').textContent = deviceWord();
@@ -551,11 +554,34 @@
             // From Settings there is no region: use the one on the map.
             const region = district || findDistrictAtCenter();
             if (justSignedIn && region && hasPurchase(region.productPurchaseID)) {
-                showSupportUnlockedStep(region.districtName);
+                showSupportUnlockedStep(region.districtName, region.productPurchaseID);
             } else {
                 supportShowSection('support-choice-section');
             }
             document.getElementById('support-dialog-overlay').classList.add('open');
+        }
+
+        // "View the map" goes to the region the message is about: its first place in the Regions list, at
+        // zoom 16 (owner 2026-12-14; the map may be over another region by then). One direct move, not
+        // goToLocation's zoom in steps: between steps the map judges the region under the mouse, and a
+        // locked neighbour there would open the paywall. The first place that lies in the region's own plan
+        // is used, so this can never land on a locked one.
+        function viewOwnedRegion(pid) {
+            if (!pid || !map || !hasPurchase(pid)) return;
+            const plain = (p) => String(p || '').toLowerCase().replace(/gst$/, '').replace(/^district/, '');
+            const item = (menuData || []).find((m) => plain(m.productPurchaseID) === plain(pid));
+            const places = item ? parseVillagesJSON(item.villagesJSON) : [];
+            const place = places.find((p) => {
+                const hit = findDpEntryAtPoint(p);
+                return hit && plain(hit.district.productPurchaseID) === plain(pid);
+            }) || places[0];
+            if (!place) return;
+            zoomBypassActive = true;
+            google.maps.event.addListenerOnce(map, 'idle', () => { zoomBypassActive = false; });
+            map.setCenter({ lat: place.lat, lng: place.lng });
+            _lastCursorPoint = null;              // else the zoom limit is read where the mouse used to be
+            setMapMaxZoom(21);
+            map.setZoom(16);
         }
 
         function closeSupportForm() {
@@ -716,9 +742,11 @@
         });
 
         document.getElementById('support-unlocked-view').addEventListener('click', () => {
+            const pid = supportUnlockedPid;       // closing clears it
             supportReturnToPaywall = false;
             supportPaywallDistrict = null;
             closeSupportForm();
+            viewOwnedRegion(pid);
         });
 
         document.getElementById('support-unlocked-help').addEventListener('click', () => {
@@ -815,7 +843,7 @@
             // tried, so the mail that does arrive is one the refresh could not solve.
             if (hasPurchase(sel.pid)) {
                 // Signed out until a moment ago: that was the reason, not an old copy of the access.
-                if (supportWasSignedOut && !supportUnlockedShown) { showSupportUnlockedStep(sel.name); return; }
+                if (supportWasSignedOut && !supportUnlockedShown) { showSupportUnlockedStep(sel.name, sel.pid); return; }
                 supportBillingNoRecord = false;
                 supportBillingRecordNote = 'Record check: user HAS an active pass/subscription for the selected region ('
                     + sel.name + ' / ' + sel.pid + '). Genuine access issue.';
@@ -888,7 +916,9 @@
             // like the fix failed. Same reason the send-success path clears these.
             supportReturnToPaywall = false;
             supportPaywallDistrict = null;
+            const pid = supportBillingSelection && supportBillingSelection.pid;   // closing clears it
             closeSupportForm();
+            viewOwnedRegion(pid);
         });
 
         document.getElementById('support-fix-refresh').addEventListener('click', async () => {
@@ -905,8 +935,8 @@
                 await fetchPurchaseStatus(true, sel.pid);
                 await syncEdgeToEntitlements(sel.pid);
                 checkAndReenableMap();
-                result.innerHTML = 'Your access has been refreshed. Close this dialog and zoom in on <strong>'
-                    + supportEsc(sel.name) + '</strong> again &mdash; the premium map should now load.';
+                result.innerHTML = 'Your access has been refreshed. Tap &ldquo;Close &amp; view the map&rdquo; to check <strong>'
+                    + supportEsc(plainRegionName(sel.name)) + '</strong> &mdash; the premium map should now load.';
                 // The success path needs a way OUT. Without this the only exits are
                 // "Back" (to the region picker) and "Still not working" — so a customer
                 // whose problem we just fixed is told to close a dialog that has no
