@@ -107,8 +107,16 @@ console.log('postbuild-copy: wrote out/CNAME = dpplans.com');
 // a 301 is authoritative. Cloudflare Pages reads _redirects, evaluates it
 // top-to-bottom (first match wins), and supports a full-URL source with :splat.
 // Apex requests never match the www source, so there is no redirect loop.
+// Region pages whose URL moved because menuGIS renamed the row: 301 every old URL (and its
+// sub-location pages) to the new slug so indexed links and ranking carry over.
+const RENAMED_REGIONS = [
+  // Nanded, 2026-12-17: "Nanded Waghala Municipal Corporation" -> "Nanded Region" -> page "Nanded District Plans"
+  ['nanded-waghala-municipal-corporation-dp-plan', 'nanded-district-dp-plan'],
+  ['nanded-region-dp-plan', 'nanded-district-dp-plan'],
+];
 const redirects =
   'https://www.dpplans.com/* https://dpplans.com/:splat 301\n' +
+  RENAMED_REGIONS.map(([from, to]) => `/${from} /${to}/ 301\n/${from}/* /${to}/:splat 301\n`).join('') +
   '# Splash is the homepage; / serves index.html directly\n';
 fs.writeFileSync(path.join(OUT, '_redirects'), redirects);
 console.log('postbuild-copy: wrote out/_redirects (www->apex 301; / serves index.html)');

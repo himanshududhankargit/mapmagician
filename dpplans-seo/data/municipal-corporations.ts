@@ -26,7 +26,7 @@ export const MUNICIPAL_CORPORATIONS: Record<string, MunicipalCorporation> = {
   'nashik-dp-plan': { name: 'Nashik Municipal Corporation', abbr: 'NMC' },
   'amravati-dp-plan': { name: 'Amravati Municipal Corporation', abbr: 'AMC' },
   'dhule-dp-plan': { name: 'Dhule Municipal Corporation', abbr: 'DMC' },
-  'nanded-waghala-municipal-corporation-dp-plan': { name: 'Nanded-Waghala City Municipal Corporation', abbr: 'NWCMC' },
+  'nanded-district-dp-plan': { name: 'Nanded-Waghala City Municipal Corporation', abbr: 'NWCMC' },
   'nagpur-metropolitan-region-dp-plan': { name: 'Nagpur Municipal Corporation', abbr: 'NMC' },
   'pune-dp-plan': { name: 'Pune Municipal Corporation', abbr: 'PMC' },
   'thane-dp-plan': { name: 'Thane Municipal Corporation', abbr: 'TMC' },

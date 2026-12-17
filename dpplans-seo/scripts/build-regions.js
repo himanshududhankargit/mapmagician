@@ -46,6 +46,10 @@ function normalizeState(raw) {
 // parenthetical-stripped name; applied inside cleanDisplayName.
 const DISPLAY_NAME_ALIASES = {
   'beed region': 'Beed',
+  // menuGIS renamed Nanded's row "Nanded Waghala Municipal Corporation" -> "Nanded Region" (2026-12-17); the
+  // owner wants the site page called "Nanded District Plans" (pageTitle in region-content.ts) -> slug
+  // nanded-district-dp-plan. The two earlier URLs 301 here (postbuild-copy.js RENAMED_REGIONS).
+  'nanded region': 'Nanded District',
 };
 
 // Canonical overrides for specific messy sub-location names whose raw villagesJSON value

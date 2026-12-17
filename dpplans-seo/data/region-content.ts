@@ -844,15 +844,31 @@ export const REGION_CONTENT: Record<string, RegionContent> = {
     ],
   },
 
-  // Sources: NWCMC, Wikipedia Nanded-Waghala Municipal Corporation.
-  'nanded-waghala-municipal-corporation-dp-plan': {
+  // Sources: NWCMC, Wikipedia Nanded-Waghala Municipal Corporation; town DPs from the live layers (2026-12-17).
+  // Was keyed nanded-waghala-municipal-corporation-dp-plan until menuGIS renamed the row (old URL 301s here).
+  'nanded-district-dp-plan': {
+    pageTitle: 'Nanded District Plans — Nanded Development Plan maps online & download',
+    description:
+      'View the Development Plans of Nanded district online: the Nanded-Waghala City Municipal Corporation DP and the town DPs of Ardhapur, Degloor, Kundalwadi, Hadgaon, Himayatnagar, Mahur and Naigaon, overlaid on satellite imagery; download any part as a print-ready map sheet.',
+    keywords: [
+      'nanded district plans',
+      'nanded development plan',
+      'nanded dp plan',
+      'nanded waghala development plan',
+      'hadgaon development plan',
+      'himayatnagar development plan',
+      'mahur development plan',
+      'naigaon development plan',
+    ],
     paragraphs: [
       'The Nanded-Waghala Development Plan is administered by the Nanded Waghala City Municipal Corporation (NWCMC), which was constituted on 26 March 1997 by merging the erstwhile Nanded Municipal Council and the adjoining Waghala Municipal Council. The corporation operates under the provisions of the Bombay Provincial Municipal Corporations Act, 1949 and the Maharashtra Regional and Town Planning Act, 1966, with Draft Development Control Regulations referenced from 2010.',
       'Nanded is one of the principal cities of the Marathwada region of central Maharashtra and a major Sikh pilgrimage destination — home to Hazur Sahib (Sachkhand Sri Hazur Abchalnagar Sahib Gurdwara), one of the five Takhts of Sikhism, where Guru Gobind Singh ji is believed to have entered eternal abode. The city is connected by the broad-gauge Manmad-Secunderabad railway corridor and by national highways linking Marathwada with Telangana and Karnataka.',
       'Industrial activity in and around Nanded centres on cotton ginning, textiles, sugar processing and dal milling, with the Nanded MIDC and adjacent industrial estates as the principal industrial nodes. The DP overlay on this page reflects NWCMC’s published zoning, reservation and road-line boundaries georeferenced over satellite imagery, covering the historic Nanded city, the Waghala extension, the Godavari riverfront precincts, and the institutional cluster around the Swami Ramanand Teerth Marathwada University.',
+      'Beyond the city, the same map carries the Development Plans of the district’s towns: Ardhapur and Himayatnagar, Mahur and Naigaon Nagar Panchayats, and Degloor, Kundalwadi and Hadgaon Municipal Councils. Each town plan is georeferenced sheet by sheet, so its zones, reservations, survey numbers and road lines can be read plot by plot on satellite imagery.',
     ],
     quickFacts: [
-      { label: 'Planning authority', value: 'Nanded Waghala City Municipal Corporation (NWCMC)' },
+      { label: 'Planning authority (city)', value: 'Nanded Waghala City Municipal Corporation (NWCMC)' },
+      { label: 'Town DPs on this map', value: 'Ardhapur, Degloor, Kundalwadi, Hadgaon, Himayatnagar, Mahur, Naigaon' },
       { label: 'NWCMC constituted', value: '26 March 1997 (merger of Nanded + Waghala councils)' },
       { label: 'Governing Acts', value: 'Bombay Provincial Municipal Corporations Act, 1949; MRTP Act, 1966' },
       { label: 'Draft DCR referenced', value: '2010' },
