@@ -107,6 +107,19 @@ const LOCATION_ALIASES = [
   // "Jalgaon" -> "Jalgaon City Municipal Corporation (Draft 2026)" (Draft DP 2026 upload,
   // 2026-12-17). Keep /jalgaon-region-dp-plan/jalgaon/ (indexed, curated entry).
   { test: /^jalgaon city municipal corporation/i, name: 'Jalgaon City', slug: 'jalgaon' },
+  // Sangli, renamed in menuGIS ~2026-10-20 when the town DPs were re-uploaded: "Miraj" ->
+  // "Miraj (Sangli-Miraj-Kupwad Municipal Corporation), Sangli", "Jath" -> "Jath Municipal
+  // Council, Sangli", etc. The six curated pages (miraj, jath, ashta, islampur, tasgaon,
+  // vita) 404'd for two months (GSC 2026-12-17). Anchored on the full new wording so the
+  // village rows "Jat, Tal: Jath", "Miraj, Tal: Miraj", "Uran Islampur Muncipal corporation,
+  // Tal: Walwa" … never match.
+  { test: /^miraj\s*\(sangli-miraj-kupwad municipal corporation\)/i, name: 'Miraj', slug: 'miraj' },
+  { test: /^kupwad\s*\(sangli-miraj-kupwad municipal corporation\)/i, name: 'Kupwad', slug: 'kupwad' },
+  { test: /^jath municipal council\b/i, name: 'Jath Municipal Council', slug: 'jath' },
+  { test: /^ashta municipal council\b/i, name: 'Ashta Municipal Council', slug: 'ashta' },
+  { test: /^uran islampur municipal council\b/i, name: 'Uran Islampur Municipal Council', slug: 'islampur' },
+  { test: /^tasgaon municipal council\b/i, name: 'Tasgaon Municipal Council', slug: 'tasgaon' },
+  { test: /^vita municipal council\b/i, name: 'Vita Municipal Council', slug: 'vita' },
 ];
 function locationAlias(rawName) {
   const s = String(rawName || '');

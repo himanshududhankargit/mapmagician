@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T13:01:58.020Z",
+  "generatedAt": "2026-12-17T17:01:41.748Z",
   "count": 45,
   "regions": [
     {
@@ -3963,10 +3963,10 @@
       ],
       "villages": [
         {
-          "name": "Jalgaon",
+          "name": "Jalgaon City Municipal Corporation (Draft 2026)",
           "lat": 20.9983,
           "lng": 75.5703,
-          "displayName": "Jalgaon",
+          "displayName": "Jalgaon City",
           "slug": "jalgaon",
           "skipPage": false,
           "distanceFromHqKm": 0.4,
@@ -3978,7 +3978,7 @@
       "focal": {
         "lat": 20.9983,
         "lng": 75.5703,
-        "source": "village:Jalgaon",
+        "source": "village:Jalgaon City Municipal Corporation (Draft 2026)",
         "zoom": 13
       },
       "fullMapUrl": "https://dpplans.com/maps.html?lat=20.9983&lng=75.5703&zoom=13",
@@ -4026,7 +4026,7 @@
         },
         {
           "q": "Can I see specific villages or sectors inside Jalgaon Region?",
-          "a": "Yes — Jalgaon is indexed inside Jalgaon Region and can be opened directly from the search bar on the map. Zoom in from there to inspect any locality or survey number the plan covers."
+          "a": "Yes — Jalgaon City Municipal Corporation (Draft 2026) is indexed inside Jalgaon Region and can be opened directly from the search bar on the map. Zoom in from there to inspect any locality or survey number the plan covers."
         },
         {
           "q": "Is access free?",
@@ -35284,8 +35284,8 @@
           "name": "Miraj (Sangli-Miraj-Kupwad Municipal Corporation), Sangli",
           "lat": 16.8295,
           "lng": 74.6461,
-          "displayName": "Miraj , Sangli",
-          "slug": "miraj-sangli",
+          "displayName": "Miraj",
+          "slug": "miraj",
           "skipPage": false,
           "distanceFromHqKm": 46,
           "bearingFromHq": "south-east"
@@ -35294,8 +35294,8 @@
           "name": "Kupwad (Sangli-Miraj-Kupwad Municipal Corporation), Sangli",
           "lat": 16.862,
           "lng": 74.6141,
-          "displayName": "Kupwad , Sangli",
-          "slug": "kupwad-sangli",
+          "displayName": "Kupwad",
+          "slug": "kupwad",
           "skipPage": false,
           "distanceFromHqKm": 41.3,
           "bearingFromHq": "south-east"
@@ -35304,8 +35304,8 @@
           "name": "Jath Municipal Council, Sangli",
           "lat": 17.0505,
           "lng": 75.2139,
-          "displayName": "Jath Municipal Council, Sangli",
-          "slug": "jath-municipal-council-sangli",
+          "displayName": "Jath Municipal Council",
+          "slug": "jath",
           "skipPage": false,
           "distanceFromHqKm": 99.6,
           "bearingFromHq": "east"
@@ -35314,8 +35314,8 @@
           "name": "Ashta Municipal Council, Sangli",
           "lat": 16.9489,
           "lng": 74.4081,
-          "displayName": "Ashta Municipal Council, Sangli",
-          "slug": "ashta-municipal-council-sangli",
+          "displayName": "Ashta Municipal Council",
+          "slug": "ashta",
           "skipPage": false,
           "distanceFromHqKm": 17.6,
           "bearingFromHq": "south-east"
@@ -35324,8 +35324,8 @@
           "name": "Uran Islampur Municipal Council, Sangli",
           "lat": 17.0499,
           "lng": 74.2631,
-          "displayName": "Uran Islampur Municipal Council, Sangli",
-          "slug": "uran-islampur-municipal-council-sangli",
+          "displayName": "Uran Islampur Municipal Council",
+          "slug": "islampur",
           "skipPage": false,
           "distanceFromHqKm": 1.5,
           "bearingFromHq": "west"
@@ -35334,8 +35334,8 @@
           "name": "Tasgaon Municipal Council, Sangli",
           "lat": 17.0341,
           "lng": 74.602,
-          "displayName": "Tasgaon Municipal Council, Sangli",
-          "slug": "tasgaon-municipal-council-sangli",
+          "displayName": "Tasgaon Municipal Council",
+          "slug": "tasgaon",
           "skipPage": false,
           "distanceFromHqKm": 34.6,
           "bearingFromHq": "east"
@@ -35344,8 +35344,8 @@
           "name": "Vita Municipal Council, Sangli",
           "lat": 17.2697,
           "lng": 74.5364,
-          "displayName": "Vita Municipal Council, Sangli",
-          "slug": "vita-municipal-council-sangli",
+          "displayName": "Vita Municipal Council",
+          "slug": "vita",
           "skipPage": false,
           "distanceFromHqKm": 37.2,
           "bearingFromHq": "north-east"

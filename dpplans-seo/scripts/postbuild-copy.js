@@ -147,6 +147,14 @@ try {
   console.warn('postbuild-copy: skipping seo-index.json —', err.message);
 }
 
+// Real per-page <lastmod> in sitemap.xml (content-hash record in data/sitemap-lastmod.json).
+// Runs after out/index.html (the splash) is in place so / is hashed as served.
+try {
+  require('./sitemap-lastmod').stampSitemapLastmod({ root: ROOT, outDir: OUT });
+} catch (err) {
+  console.warn('postbuild-copy: sitemap lastmod skipped —', err.message);
+}
+
 // Slim states-only lookup for index1.html FIRST PAINT. Without this the splash
 // pulls the full ~167 KB menuGIS.json (~1.2 s on slow links) just to render
 // the three state cards above the fold. menu-states.json is ~1 KB and lets

@@ -1,0 +1,946 @@
+{
+ "https://dpplans.com/": {
+  "hash": "ac93ee54396ea2f82b3d3557ee1c96726bbaab3a",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/ahilyanagar-draft-development-plan-2026/": {
+  "hash": "f4ba3a4ce55f1c77362a37ebf9f0584497f78689",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/ahmednagar-dp-plan/": {
+  "hash": "1120f12556a2e2bae45bb844e1b2ed8d0c054d8e",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/ahmednagar-dp-plan/ahmednagar-city/": {
+  "hash": "3c1bdbc1870784219b4edfdd6eeda37710393ba3",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/ahmednagar-dp-plan/jamkhed/": {
+  "hash": "abbc5bd569ccb0c0dea62e19a4b2cb0487c05f84",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/ahmednagar-dp-plan/pathardi/": {
+  "hash": "94ed0659e8c8533b0b512ca27d2a46d466acc217",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/ahmednagar-dp-plan/sangamner/": {
+  "hash": "61c848e26cf18a5a4b4a2c4b02770eb80e785b7f",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/ahmednagar-dp-plan/shirdi/": {
+  "hash": "a4c85bd89a8dea5bc1e9eb16d0f24755b6128649",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/akola-dp-plan/": {
+  "hash": "c2b821f20dc333062321fd0b5857971eb721bc16",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/akola-dp-plan/akola-tal-akola/": {
+  "hash": "6cb613729eb14540d022d4fb6ebd4f6e0abbf691",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/akola-dp-plan/akot/": {
+  "hash": "166e944c3a3abb2aa59ad282aa06af586b737904",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/amravati-dp-plan/": {
+  "hash": "277531decdc951676cf66aab4ec9aa8a261b49cf",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/amravati-dp-plan/anjangaon-surji/": {
+  "hash": "6274bf0b5d981591d85b2a607928b91153631eed",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/amravati-dp-plan/badnera/": {
+  "hash": "0e5fd38e55bf8e6e9553b2396c2b62c1b9a7db06",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/aurangabad-dp-plan/": {
+  "hash": "dafa3d3a76050f2cb06f3de70ad99d3425cf5ed5",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/aurangabad-dp-plan/aurangabad-tal-aurangabad/": {
+  "hash": "02f9f1f936db12942eb1929b9b6d482ae5ea1ead",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/aurangabad-dp-plan/paithan/": {
+  "hash": "08e2a740516d75a6e0de4bb01c1f77d5a2e9e574",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/beed-dp-plan/": {
+  "hash": "f41bc10ecc9846174bc2cc87be59d89935c7d3b0",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/beed-dp-plan/ambejogai-tal-ambejogai/": {
+  "hash": "9b82f0f11dd828fb55b78e81f9c2757b8018c876",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/bengaluru-dp-plan/": {
+  "hash": "74a5927b52f63d0b8a56b2ba2bce387865b64f70",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/bengaluru-dp-plan/bengaluru-city/": {
+  "hash": "de1cd83caa4c0d19db6b3503a01cc426b16b3de3",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/bhandara-region-dp-plan/": {
+  "hash": "09eccf68d5648eb7c5d97b196698eff167e60961",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/bhandara-region-dp-plan/bhandara-tal-bhandara/": {
+  "hash": "f349a2c77e8899728bada107a3efeb3382001d12",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/buldhana-region-dp-plan/": {
+  "hash": "0abb58757df2ba22a9f26b224e2efdbfc3afe739",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/buldhana-region-dp-plan/buldhana/": {
+  "hash": "9eebe179f941a1c963cc2b28b9dd5775aca694f4",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/chandrapur-region-dp-plan/": {
+  "hash": "3dfceb0af902e9199bb0cccdd1e6d0c78b40009d",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/chandrapur-region-dp-plan/chandrapur/": {
+  "hash": "6ebf8b4715cd83562c566d26f4a57af1869828e4",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/dhule-dp-plan/": {
+  "hash": "e27abe7d847c4096f4d4ea564661a541176b80e2",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/dhule-dp-plan/dhule-tal-dhule/": {
+  "hash": "32b66e5e861b5c02c8931554afcba3b39b894a63",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/download-development-plan-map/": {
+  "hash": "a06689b5043fcdadbcfb35b29865578b53cc3c21",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hingoli-dp-plan/": {
+  "hash": "32d6893d531eebe89c4ca277d6797cd3b460fdaf",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/home/": {
+  "hash": "53b8e63dbc1846e07b35aa8f91cdcb9729a70aeb",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/": {
+  "hash": "c7cfab9d1284ba4f8e1d52177fa7fb4c8ccf63c8",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/bhongir/": {
+  "hash": "21110e8219aab52307a102c1f06aa10d82db497e",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/bibinagar/": {
+  "hash": "a6dcbf488c8c02e77e040692206fd3f941264079",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/chevella/": {
+  "hash": "25408737ce4bb0bb16218dd8f5ac7ff3998483c3",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/choutuppal/": {
+  "hash": "b3c6a1fbc6f9813d78bbda4a5095349cbfd521af",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/faruqnagar/": {
+  "hash": "b9ccc7ea5d6b6ec297db5ed72df8373f3767d294",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/ghatkesar/": {
+  "hash": "1fc5e7ec36b4f0a2187b61b0748ffeb94d2ce164",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/hatnura/": {
+  "hash": "c60c6633a420053b7dcdf6a4e511d56014ca8fbb",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/hayathnagar/": {
+  "hash": "f1089e0950157dbad2e009e03b7047066d04aee4",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/ibrahimpatnam-manchal/": {
+  "hash": "8dc20924a18c43a0ff6e40c3dd720b39d950b273",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/jinnawaram-fplu/": {
+  "hash": "4c4f6c13d6d0ec5b07ff1aae50c99aa6e1ccdd3e",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/kandukur/": {
+  "hash": "e0d4ae36d43526efa7a5f0a61cbc3cdf0610c226",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/kisara/": {
+  "hash": "f6bd3ed5cc76ac9dec98b48b2b261b113b109cef",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/kothuru/": {
+  "hash": "f1d74ae761e1f06c1a9288cbc5f7f82e75bbc301",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/maheshwaram/": {
+  "hash": "def6c3b949157c641bdf7db49623cf2c582eedb2",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/medchal/": {
+  "hash": "74a6847a5864f5b9820f029a264366a658dadf6c",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/moinabad-rajendranagar/": {
+  "hash": "233d2200037d644d6baabe64f5d0c431197b4587",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/narsapur/": {
+  "hash": "9b93a92117035b2f8dea344c99b00f6af734aed1",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/patancheruvu/": {
+  "hash": "0478d114c9c7f6c7d88d7fc6be704fcaa35ce935",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/pochampalli/": {
+  "hash": "d43dcf95dbae9d06c8a2a96bb394387a8aa42175",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/sangareddy/": {
+  "hash": "2f44cb10b7db916d12bf6f225ae3142795c7858f",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/shahbad/": {
+  "hash": "7b0f0cd47237aaa039827019ff19930f33826e4a",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/shahmirpet/": {
+  "hash": "da5f482477ed423bafcd29dee64f806c2aaff52d",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/shamshabad/": {
+  "hash": "1fbb184969ebaaaaf15ae5437d557af238eac0bc",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/shankarpalli-ramchandrapuram/": {
+  "hash": "681e8759989090af03a0e615dfeb1f7b6610aec7",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/shivampet/": {
+  "hash": "0f3f7854e2c87eecd961c8a38b4844001b60614b",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/tupran/": {
+  "hash": "1d2ab61e2c21d324d499d7e2873d94ee098333f6",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/wargal/": {
+  "hash": "20b8ea5a23e0d1fa2d31da6d507f007f0adfed88",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/hyderabad-hmda-periphery-dp-plan/yacharam/": {
+  "hash": "1792d9b93725cfef6422a0bb90c453e4f0eeb117",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/jalgaon-region-dp-plan/": {
+  "hash": "1cffbf98ffd375baedefbe326b3d681edbb41922",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/jalgaon-region-dp-plan/jalgaon/": {
+  "hash": "6dcfcb252840eff6c28f7c94ead4345802deeeca",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/jalna-region-dp-plan/": {
+  "hash": "33967f5af28cd60f40f2afcec8af87ebcb16c9b6",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/jalna-region-dp-plan/ambad/": {
+  "hash": "15d1a5cceb3e9f883e7ca8414262299c7b06417a",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/jalna-region-dp-plan/bhokardan/": {
+  "hash": "67014de63a4a4df31500a57bb62d5bdbf106640b",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/jalna-region-dp-plan/ghansangvi/": {
+  "hash": "c3683262689589aeec0bbbdb7384200a1bf7094a",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/jalna-region-dp-plan/jalna/": {
+  "hash": "93291397eb8468643f1ea4272708bf4e044068b5",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/jalna-region-dp-plan/mantha/": {
+  "hash": "0728bbbd144ad6481b5bcc4010be180100690195",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/jalna-region-dp-plan/partur/": {
+  "hash": "44eb213f56050a5a1b95a47be580fb596ea9cba3",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/kalyan-dombivli-development-plan/": {
+  "hash": "c7c685046e17dbf28bb89998436a8c7de06e1d60",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/karjat-msrdc-corridor/": {
+  "hash": "ce30935f2aa78dc9dce1a34a2c67cf30e7493eb8",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/kharghar-dp-plan/": {
+  "hash": "9082221ed27a94fc2942a1ce72efba809abc8fbb",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/kharghar-dp-plan/kalamboli-kalamboli-tal-panvel/": {
+  "hash": "8b834bf6cf3496e6a51eb027b02ef065ec28fbfb",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/kharghar-dp-plan/kamothe-kamothe-tal-panvel/": {
+  "hash": "6092a6f694810c25523bd2678df6eb76cb49f768",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/kharghar-dp-plan/kharghar-tal-panvel/": {
+  "hash": "3c537caf29377a8866656cfea1b143cf531a9b68",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/kharghar-dp-plan/panvel/": {
+  "hash": "a309430d43b00a8d02999eade8e953a521786594",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/kolhapur-dp-plan/": {
+  "hash": "8f491ee4fa9f3c3dae522467abafae184c18649b",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/kolhapur-dp-plan/gadhinglaj/": {
+  "hash": "9b4b2ea0decf647903d62db749655599ace1e2f4",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/kolhapur-dp-plan/ichalakranji-tal-hatkalangale/": {
+  "hash": "b73f97363c7aa53c4de71f9f5e3ca28a2fe843ce",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/kolhapur-dp-plan/ichalkaranji/": {
+  "hash": "bb907d612a1d6ca47d5c0721eda77d2831547b68",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/kolhapur-dp-plan/jaysingpur/": {
+  "hash": "ce73d63a50499b3d434689fe55d15ad58405208c",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/kolhapur-dp-plan/kagal-tal-kagal/": {
+  "hash": "979301cef6736aafcd43bcc12089281326ed5084",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/kolhapur-dp-plan/kolhapur-city/": {
+  "hash": "cbbd295004a317de82d8b54ffcb7b5ce8bff1c15",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/kolhapur-dp-plan/murgud/": {
+  "hash": "cafb6e5a7e2955c5b97ba104e90a3b2d469710df",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/kolhapur-dp-plan/shirol-tal-shirol/": {
+  "hash": "bd3c665c8c30e2fc58de494706211ca3a897167b",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/latur-region-dp-plan/": {
+  "hash": "0ce65755d982f75813713b72283f5b3c43879c71",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/latur-region-dp-plan/ahamadpur/": {
+  "hash": "ca6cd13ffad98ecc79590df5f5c1ee7807de27f6",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/latur-region-dp-plan/ausa/": {
+  "hash": "40410cac4081967612fd728baedc35c25ed6ca88",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/latur-region-dp-plan/latur/": {
+  "hash": "ffdf0faf59340e32b033b0be67fdd3ec0bd54ae6",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/latur-region-dp-plan/nilanga/": {
+  "hash": "23721672a8a3826ce6a4b82cb0d30d4c15325a79",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/latur-region-dp-plan/udgir/": {
+  "hash": "7714c98de661776c8ca92c119b8835dacc2aeacd",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/mahabaleshwar-msrdc-corridor/": {
+  "hash": "1455af19f3986e9990a195621d97f32670a90ea4",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/mira-bhayandar-dp-plan/": {
+  "hash": "65fcc7d65dab125d2ad3710179cb8b0ad2f9b743",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/mira-bhayandar-dp-plan/bhaindar-tal-thane/": {
+  "hash": "4db0079122f613e6b91a8013a9d52ed0e2e3df47",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/mira-bhayandar-dp-plan/ghodbunder/": {
+  "hash": "14444ccf8cbf2319f1bdf98823872a4bf45abdca",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/msrdc-development-plan/": {
+  "hash": "68bc7d769e84bf10c4d6bde0e77fe5676913edcb",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/mumbai-dp-2034/": {
+  "hash": "921eb7eebd00a43b5d4c38dd0b972a2b84217df5",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/mumbai-eastern-suburbs-dp-plan/": {
+  "hash": "ab6c86f55d8d4105e7304ea076432d596391b494",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/mumbai-internal-island-city-dp-plan/": {
+  "hash": "85ac91fef3aed95d8276ab289370c45e643d293d",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/mumbai-western-suburbs-dp-plan/": {
+  "hash": "b1ad854be10ee46955324a218661f4d06a843b7e",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/mysuru-dp-plan/": {
+  "hash": "cb04590d3928a9cb8c697e132f2ada5d1147fd63",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/nagpur-metropolitan-region-dp-plan/": {
+  "hash": "c5ef6636f15622e1fa1fecc757244260bf103172",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/nagpur-metropolitan-region-dp-plan/hingna-tal-hingna/": {
+  "hash": "a5ccedbd6bc1b58ecba5d526382e7ae15d2f9bac",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/nagpur-metropolitan-region-dp-plan/kanhan-tal-parseoni/": {
+  "hash": "bda072deb5964efddc40c6816d17557d5639db16",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/nagpur-metropolitan-region-dp-plan/koradi/": {
+  "hash": "3e3fd639ff355c3db65644ea1108ced57a82930c",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/nagpur-metropolitan-region-dp-plan/mauda-tal-hingna/": {
+  "hash": "3b5368d2d3b36d4973dadfc46b01298c5a360c48",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/nagpur-metropolitan-region-dp-plan/nagpur-metropolitan/": {
+  "hash": "e70658490c0ce5ac19b063dc75f182b80f2a62e0",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/naina-development-plan/": {
+  "hash": "1a0d5791acfc8392618a94cc1a870b2972acbe88",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/naina-development-plan/khalapur/": {
+  "hash": "e49de2989f56daac769a1b0e317681b707575565",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/naina-development-plan/mahad/": {
+  "hash": "6edb8698b4d2d052266b1c75c25d5e91eb8c9de0",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/nanded-dp-plan/": {
+  "hash": "2f952248738a32920cbd4d6e6a917468fe127c47",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/nanded-dp-plan/nanded-waghala-municipal-corporation/": {
+  "hash": "88127f999e504506bfeb55650c3326756a597109",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/nandurbar-region-dp-plan/": {
+  "hash": "b1bed08f50fbba8519268a3862940c8b0d83b7c4",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/nandurbar-region-dp-plan/nandurbar-tal-nandurbar/": {
+  "hash": "b164d6550f8644a03c27ac64fcae35b760b32bb2",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/nashik-dp-plan/": {
+  "hash": "142bd05e946b30f99b47eecb29421a901d1c3097",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/nashik-dp-plan/trimbak/": {
+  "hash": "0c9bad009c2f96bbaebbed17f2bce0921f8f2153",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/navi-mumbai-municipal-corporation-dp-plan/": {
+  "hash": "4e53a862c7438bb45d81f5b896a2b8e80ad91a34",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/navi-mumbai-municipal-corporation-dp-plan/airoli/": {
+  "hash": "3d465eb9b2649d799e9c7627d062bf3e6286b9bc",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/navi-mumbai-municipal-corporation-dp-plan/belapur/": {
+  "hash": "5d9f32decf5585e5a5ae055d9ea284c22d0328fe",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/navi-mumbai-municipal-corporation-dp-plan/ghansoli/": {
+  "hash": "2cf434506a2b2aa7a877877882ffa62e4cb3c9b1",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/navi-mumbai-municipal-corporation-dp-plan/koparkhairane/": {
+  "hash": "126de1cf0ce506d1098b3f8f572ef3739949044f",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/navi-mumbai-municipal-corporation-dp-plan/nerul/": {
+  "hash": "ac4e6ee94001334e60cb960516c7d55c3068aa0a",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/navi-mumbai-municipal-corporation-dp-plan/sanpada/": {
+  "hash": "c860cca92bc5e07182412246ccb635e20e102720",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/navi-mumbai-municipal-corporation-dp-plan/turbhe-tal-thane/": {
+  "hash": "91989b5dbfa7346e8e6cf78e7afe613a62d59f49",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/navi-mumbai-municipal-corporation-dp-plan/vashi/": {
+  "hash": "1707e6dcd4933e1aba447c4582761d225ac99824",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/osmanabad-dp-plan/": {
+  "hash": "dd70dd41a47c1f0820a5b6801c5c8f5f6f5ef717",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/osmanabad-dp-plan/bhoom/": {
+  "hash": "9055ebe3fb036663aed3ca6be850738893394215",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/osmanabad-dp-plan/murum/": {
+  "hash": "2a208bae2ebc5ed9b40246665b21cf08b8f7dc46",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/osmanabad-dp-plan/osmanabad-tal-osmanabad/": {
+  "hash": "a87be8f4be5eff090521053fab311e2d166c84c7",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/osmanabad-dp-plan/tuljapur/": {
+  "hash": "ca51ce4d3082299b716355ec86e0a2360c6c5db4",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/osmanabad-dp-plan/umarga/": {
+  "hash": "f7ac49b41ac6cee92c397f9168cddc3fe763bb3c",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/palghar-dp-plan/": {
+  "hash": "8fd94fb128c33348da591fa65fb85dc688ae8dbd",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/palghar-dp-plan/boisar-tal-palghar/": {
+  "hash": "eda08372d0b6b8474b32254a3c892401ef4ba439",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/palghar-dp-plan/dahanu/": {
+  "hash": "3cb2004ca3cbe39d9afbdafa06440a233f123d31",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/palghar-dp-plan/kasabe-dahanu-tal-dhanu/": {
+  "hash": "edc106b6f27d2517542a8fa27d93515286c8ee91",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/palghar-dp-plan/palghar-tal-palghar/": {
+  "hash": "49ab6efcd3534bf075cf2bd28434b2a9bc40da11",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/palghar-dp-plan/vasai-virar-nala-sopara/": {
+  "hash": "5e6a8b160c4060bb68bbf8d66f1c5395a0bb21ea",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/palghar-dp-plan/virar-wirar-tal-vasai/": {
+  "hash": "7b5d6880e39f753963da475c80f9292740578f6b",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/parbhani-region-dp-plan/": {
+  "hash": "fd32e364ba69117e02559a43b3d9c77720b59d44",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/parbhani-region-dp-plan/jintur/": {
+  "hash": "d4dde7b151ac8a32d6e405ce37831e5833f88b68",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/parbhani-region-dp-plan/parbhani/": {
+  "hash": "6c15ba497e828751016cada77b48b50e75fba817",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/parbhani-region-dp-plan/pathari/": {
+  "hash": "b9d036e688619644578e08a28efc4f16b201b13c",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pcmc-development-plan/": {
+  "hash": "3eced311a336b4bda69f5fdcdfa4e4941f1746a0",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pmrda-development-plan/": {
+  "hash": "a16320f91851a026622b5308c248d1387c704138",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pmrda-development-plan/alandi/": {
+  "hash": "3bb66715839b628c11c70007b91c2ba4b84e9f07",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pmrda-development-plan/bhor-tal-bhor/": {
+  "hash": "bc896afd6633994ed5b370299125d2c315c9fefe",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pmrda-development-plan/chakan/": {
+  "hash": "6d8dd16fbc59efbf69c5e7d04de397605bd747ac",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pmrda-development-plan/hinjewadi/": {
+  "hash": "90a20b5c49e815ffa1bc689563ba9b289de128f2",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pmrda-development-plan/jejuri/": {
+  "hash": "3a27cc08b5e092a636844e72661e2499c127c850",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pmrda-development-plan/rajgurunagar/": {
+  "hash": "1905b9d67dd06a415dc39adb130977c30919a3fa",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pmrda-development-plan/ranjangaon-midc/": {
+  "hash": "5fb197f1d7eb23a48b63e719f82c295cbf589498",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pmrda-development-plan/ranjangaon/": {
+  "hash": "62139dbdabde37ca8bbfb18d9576707ee9d6713f",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pmrda-development-plan/saswad/": {
+  "hash": "9ab0814fc24894a6df92e4c4404eb21b4ac87cd4",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pmrda-development-plan/shikrapur/": {
+  "hash": "835fa0e5b9bfa6407f1abf9399e78480123c4baf",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pmrda-development-plan/shirur-municipal-council/": {
+  "hash": "e84389e478ee17f5eb71a0223f6ee3f6d157adcd",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pmrda-development-plan/shirur-tal-shirur/": {
+  "hash": "0b635aa235753473ae4a1e9d210da79c2f97cdaf",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pmrda-development-plan/talegaon-midc/": {
+  "hash": "2b4cc7b232eb5e752b717a07dab525c360036d29",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pmrda-development-plan/talegaon/": {
+  "hash": "2cde4c94852cecd0e2d912532ad2a22f70722481",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pmrda-development-plan/urulikanchan/": {
+  "hash": "696685b3a3458bf9e209a1015d8a3ed9c3337da2",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pmrda-development-plan/wagholi/": {
+  "hash": "214fd8a987ed6b54ca8f1a9ffb119c362f1a74a1",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/": {
+  "hash": "fd344663e01b2a33cfdb5498b7eb6b810e6ddea7",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/ambegaon-bk-draft-dp-2026/": {
+  "hash": "0d1077f3a1e955bf2a472b8fedd09f31ff102f32",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/ambegaon-kh-draft-dp-2026/": {
+  "hash": "b27cec8c50e089603188121ce052ccd09f973abd",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/balewadi/": {
+  "hash": "23868fe639eccda5cac8d25bdce1083e66670ba9",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/baner/": {
+  "hash": "eaa464d8eb329504715c0438161f3b9ab5f74c01",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/baramati/": {
+  "hash": "b2f3e951eea2cf846411845b938cc1c83187224c",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/bavdhan/": {
+  "hash": "8d5010ec987981cdf8e2c1c3b8a9680dbd280528",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/daund/": {
+  "hash": "fa2fe569e8e8a4b9bd69f936769f75fab994d42d",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/dhankwadi/": {
+  "hash": "3b5772718450e1694f421c52b929af72ef4a171e",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/dhanori/": {
+  "hash": "ce13721b935f802ad94848ceaa8dd7713ded1c6e",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/dhayari-draft-dp-2026/": {
+  "hash": "a9b90d2261d56094b0398fd502f024ae01a8ed68",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/dhayari/": {
+  "hash": "2c06da7f2c8601e8c16513bd87b78abd2b8a372d",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/hadapsar-sade-satra-nali-draft-dp-2026/": {
+  "hash": "50320a92307ee65cedf8710edaae94b03c9ffdce",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/hadapsar/": {
+  "hash": "a2277e35096c541f4520f4d2db4c3de88f0a2b43",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/indapur/": {
+  "hash": "fdcc5e47e028c05bb3fe6afc32f86dccf4cd05c0",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/katraj/": {
+  "hash": "1ec52786d4f6d5c777393daaaabebdc000dab676",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/kharadi/": {
+  "hash": "fb379532a131115fcf352e38bccbaa7bbf55f107",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/kothrud/": {
+  "hash": "ab19bd75095b013eebc7b516fd57ca159fc8edb3",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/lohegaon-draft-dp-2026/": {
+  "hash": "5ddae343959d31c707c8b1d10f7ebdac1e4230dc",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/lohegaon/": {
+  "hash": "ac56c5431f97e5610db084d43ba704e36045b77a",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/lonavala/": {
+  "hash": "70101ea141b98f4ffe984df4b5f768a202524ed2",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/mundhwa-keshav-nagar-draft-dp-2026/": {
+  "hash": "6f96536ec775e2c5dbeb1a0a2c29149280448043",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/pashan/": {
+  "hash": "1c02a9b1720d8c547295edb421458e9133218bfd",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/pimpri-chinchwad-municipal-corporation/": {
+  "hash": "5a5006f9ad1bd25b26aaefeb7f8f660d79a09c6f",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/saswad/": {
+  "hash": "20ed800a41c45c7457550a0625ddcb31c025fba4",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/shivane-draft-dp-2026/": {
+  "hash": "7f1968f4d15960649d42773d19810fcd8fefc22f",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/undri-draft-dp-2026/": {
+  "hash": "173149da63742a722ec0144899273d7a0707d776",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/uttamnagar-draft-dp-2026/": {
+  "hash": "56fbdb9b8b2ef84082e2b4cd560b3877bb571367",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-dp-plan/wadgaon-sheri/": {
+  "hash": "5f4432002362274f34831e04e0f7afcdcfb60834",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/pune-mumbai-msrdc-corridor/": {
+  "hash": "2d7289b1204e2890f14e5ee041790052be137152",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/ratnagiri-region-dp-plan/": {
+  "hash": "093bfae0567d13cd12fdfa02b24c149cc152723c",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/sangli-dp-plan/": {
+  "hash": "25e87d42065dbaa4def772c15fb9b980956ec434",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/sangli-dp-plan/ashta/": {
+  "hash": "e4192e9ecd384f3f21f22b3fe23ac7320e5c14de",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/sangli-dp-plan/islampur/": {
+  "hash": "7ad6c803c7e5bcf0eba54eaa32c5c51a19db0712",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/sangli-dp-plan/jath/": {
+  "hash": "bd460b8dcbdbd7e778518efde64146b5a1b1736c",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/sangli-dp-plan/miraj/": {
+  "hash": "3fc0b1722f89452c78424e879ae8101a2f1ae5b3",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/sangli-dp-plan/tasgaon/": {
+  "hash": "22ed1983241e542ac0eb731c9a38c6f9641af900",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/sangli-dp-plan/vita/": {
+  "hash": "b5ce4c6a6d95b5d2d391be16c898d9ec564663c3",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/satara-region-dp-plan/": {
+  "hash": "00b7e908a47567664fb4acbb3f59a9a4994b7f32",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/satara-region-dp-plan/karad/": {
+  "hash": "ba2949e697231a3c502bc9eb05a78e9a40aa6b30",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/satara-region-dp-plan/khandala/": {
+  "hash": "2539d2a23e25aec6798e77652ff24b7701fb78b8",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/satara-region-dp-plan/mahabaleshwar/": {
+  "hash": "7e9a88b2c497e2443055d929b0e9ad9b3d6dc75d",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/satara-region-dp-plan/malakapur/": {
+  "hash": "d85e4e6ef9775aab8770622884543f997c059470",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/satara-region-dp-plan/mhaswad/": {
+  "hash": "b6eca7daf463b164a8d1166527f7588cfbcf168a",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/satara-region-dp-plan/panchgani/": {
+  "hash": "05727d8129aa1314fd2113739e770a33dad84ade",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/satara-region-dp-plan/phaltan/": {
+  "hash": "974bb3f1bd9ab84e3f29949cded5cbf2a6d2751d",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/satara-region-dp-plan/rahimatpur/": {
+  "hash": "ecb570f4001256e5d965ef740850607f9a9d8a59",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/satara-region-dp-plan/satara-municipal-council/": {
+  "hash": "d016e095903cd1410cca0a999566bc9dbe3bd24f",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/satara-region-dp-plan/shirwal/": {
+  "hash": "ba56b50cf4818f58dbfe26fd4776a1730e221542",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/satara-region-dp-plan/wai/": {
+  "hash": "bf07a288599a51cecbe1ec5ddec468273138d0f0",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/sindhudurg-region-dp-plan/": {
+  "hash": "dbc5d7908daeee1efb32b63c57d33ac1ad93b2bc",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/solapur-dp-plan/": {
+  "hash": "32257b58422a8d07ed6af425a9743463664ae5ba",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/solapur-dp-plan/akkalkot-tal-akkalkot/": {
+  "hash": "0f74dcc9b69d3795282cf253ba68bf34aa1e6db7",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/solapur-dp-plan/akluj-tal-malshiras/": {
+  "hash": "56023c47e097b5ce2d2baefbd7e7711538b7fe13",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/solapur-dp-plan/barshi/": {
+  "hash": "887c274901c79aa828d09db97f445a5e2e964e31",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/solapur-dp-plan/kurduwadi-tal-madha/": {
+  "hash": "06ae30843df0dbd9858861b5141227e318019e7c",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/solapur-dp-plan/madha/": {
+  "hash": "fe2d4300986c000a2e34f54d5a985a01c52d89d3",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/solapur-dp-plan/malshiras-tal-malshiras/": {
+  "hash": "e0dec22ac7f066f111ed74b883011d936a3f5408",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/solapur-dp-plan/mangalwedha/": {
+  "hash": "9a53ca02367f9529d5fb4998fedf9840367e6622",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/solapur-dp-plan/mohol/": {
+  "hash": "9f0524a3858b88627d12e399d9d5c1837080887a",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/solapur-dp-plan/pandharpur/": {
+  "hash": "74c696ac56279b10d667e6b037eb4c02cd784e80",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/solapur-dp-plan/vairag/": {
+  "hash": "ec6d9c496d9b768ec53835f7227ebf53512fb23e",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/thane-dp-plan/": {
+  "hash": "1a811f7efe9391521a734f8e128aafad74fbb8cf",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/thane-dp-plan/ambarnath-tal-ambarnath/": {
+  "hash": "92a5ac43a8e3e77ba6ce285e20377a8acc312e0f",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/thane-dp-plan/bhivandi-nizampur/": {
+  "hash": "55693a6d33a8cf08da6b00b3be28539c4f044eb8",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/thane-dp-plan/bhiwandi-bhivandi-tal-bhiwandi/": {
+  "hash": "d4831e7143b0ae3211a67cf2140d707f04bca176",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/thane-dp-plan/dombivali/": {
+  "hash": "996f851bda4b252305797dfcf735fc9ea7107b7a",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/thane-dp-plan/kalyan-dombivli/": {
+  "hash": "ff048e94b80de8ac28ea3eafd1cb8ae0a113b607",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/thane-dp-plan/shahapur-tal-shahapur/": {
+  "hash": "1c66b4fe4205aa2b83530a107f30206f420be8f8",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/thane-dp-plan/ulhasnagar-tal-ambarnath/": {
+  "hash": "28b38b27807a994892c7cb3fcde4bdfa5c6979c6",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/vijayapura-dp-plan/": {
+  "hash": "beef5283020a0308a206bfbb029cf44ddd38c2e4",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/vijayapura-dp-plan/vijayapura-city/": {
+  "hash": "04d0fe0348daea1f48cf5ff9b2bd93342f80052f",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/washim-region-dp-plan/": {
+  "hash": "5c1d68c0be3fe3f1e2b223d3862db699b5e92bad",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/washim-region-dp-plan/washim/": {
+  "hash": "8953685913b787d7f977a6aa5d207940e912d99c",
+  "lastmod": "2026-12-17"
+ },
+ "https://dpplans.com/yavatmal-region-dp-plan/": {
+  "hash": "f699cbf9d6cfbabb88cd1894d7d1b176341d3b8a",
+  "lastmod": "2026-12-17"
+ }
+}
