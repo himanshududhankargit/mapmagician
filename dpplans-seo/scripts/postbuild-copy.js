@@ -111,8 +111,8 @@ console.log('postbuild-copy: wrote out/CNAME = dpplans.com');
 // sub-location pages) to the new slug so indexed links and ranking carry over.
 const RENAMED_REGIONS = [
   // Nanded, 2026-12-17: "Nanded Waghala Municipal Corporation" -> "Nanded Region" -> page "Nanded District Plans"
-  ['nanded-waghala-municipal-corporation-dp-plan', 'nanded-district-dp-plan'],
-  ['nanded-region-dp-plan', 'nanded-district-dp-plan'],
+  ['nanded-waghala-municipal-corporation-dp-plan', 'nanded-dp-plan'],
+  ['nanded-region-dp-plan', 'nanded-dp-plan'],
 ];
 const redirects =
   'https://www.dpplans.com/* https://dpplans.com/:splat 301\n' +

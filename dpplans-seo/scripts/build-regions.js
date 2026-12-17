@@ -47,9 +47,10 @@ function normalizeState(raw) {
 const DISPLAY_NAME_ALIASES = {
   'beed region': 'Beed',
   // menuGIS renamed Nanded's row "Nanded Waghala Municipal Corporation" -> "Nanded Region" (2026-12-17); the
-  // owner wants the site page called "Nanded District Plans" (pageTitle in region-content.ts) -> slug
-  // nanded-district-dp-plan. The two earlier URLs 301 here (postbuild-copy.js RENAMED_REGIONS).
-  'nanded region': 'Nanded District',
+  // owner wants the site page called "Nanded District Plans": that is its pageTitle (region-content.ts); the
+  // short name stays "Nanded" because sub-pages say "<short> district". Slug nanded-dp-plan; the two earlier
+  // URLs 301 here (postbuild-copy.js RENAMED_REGIONS).
+  'nanded region': 'Nanded',
 };
 
 // Canonical overrides for specific messy sub-location names whose raw villagesJSON value

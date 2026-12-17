@@ -846,7 +846,7 @@ export const REGION_CONTENT: Record<string, RegionContent> = {
 
   // Sources: NWCMC, Wikipedia Nanded-Waghala Municipal Corporation; town DPs from the live layers (2026-12-17).
   // Was keyed nanded-waghala-municipal-corporation-dp-plan until menuGIS renamed the row (old URL 301s here).
-  'nanded-district-dp-plan': {
+  'nanded-dp-plan': {
     pageTitle: 'Nanded District Plans — Nanded Development Plan maps online & download',
     description:
       'View the Development Plans of Nanded district online: the Nanded-Waghala City Municipal Corporation DP and the town DPs of Ardhapur, Degloor, Kundalwadi, Hadgaon, Himayatnagar, Mahur and Naigaon, overlaid on satellite imagery; download any part as a print-ready map sheet.',

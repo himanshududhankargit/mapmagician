@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T12:56:49.451Z",
+  "generatedAt": "2026-12-17T13:01:58.020Z",
   "count": 45,
   "regions": [
     {
@@ -3382,9 +3382,9 @@
           "distanceKm": 140.3
         },
         {
-          "slug": "nanded-district-dp-plan",
-          "displayName": "Nanded District",
-          "shortName": "Nanded District",
+          "slug": "nanded-dp-plan",
+          "displayName": "Nanded",
+          "shortName": "Nanded",
           "distanceKm": 207.7
         },
         {
@@ -3890,9 +3890,9 @@
           "distanceKm": 58.2
         },
         {
-          "slug": "nanded-district-dp-plan",
-          "displayName": "Nanded District",
-          "shortName": "Nanded District",
+          "slug": "nanded-dp-plan",
+          "displayName": "Nanded",
+          "shortName": "Nanded",
           "distanceKm": 79.6
         },
         {
@@ -7952,9 +7952,9 @@
           "distanceKm": 106
         },
         {
-          "slug": "nanded-district-dp-plan",
-          "displayName": "Nanded District",
-          "shortName": "Nanded District",
+          "slug": "nanded-dp-plan",
+          "displayName": "Nanded",
+          "shortName": "Nanded",
           "distanceKm": 116.7
         },
         {
@@ -20071,12 +20071,12 @@
       ]
     },
     {
-      "slug": "nanded-district-dp-plan",
+      "slug": "nanded-dp-plan",
       "productPurchaseID": "nandeddistrict",
       "menuKey": "NandedMaharashtra",
-      "displayName": "Nanded District",
+      "displayName": "Nanded",
       "rawDistrictName": "Nanded Region",
-      "shortName": "Nanded District",
+      "shortName": "Nanded",
       "state": "Maharashtra",
       "iconUrl": "https://tiles.mapmagician.in/dpplans/0imagesGIS/icon_nanded.png",
       "stateIconUrl": "https://tiles.mapmagician.in/dpplans/0imagesGIS/maharashtra.png",
@@ -20438,33 +20438,33 @@
       ],
       "faqs": [
         {
-          "q": "Where can I view the Nanded District Development Plan online?",
-          "a": "You can view the Nanded District DP map on Map Magician’s interactive viewer. The plan is overlaid on satellite imagery so you can identify zones, reservations and road lines for any plot in Nanded District, Maharashtra."
+          "q": "Where can I view the Nanded Development Plan online?",
+          "a": "You can view the Nanded DP map on Map Magician’s interactive viewer. The plan is overlaid on satellite imagery so you can identify zones, reservations and road lines for any plot in Nanded, Maharashtra."
         },
         {
-          "q": "Is the Nanded District DP map official?",
-          "a": "The Development Plan referenced here mirrors the latest publication from the local planning authority for Nanded District."
+          "q": "Is the Nanded DP map official?",
+          "a": "The Development Plan referenced here mirrors the latest publication from the local planning authority for Nanded."
         },
         {
-          "q": "Can I see specific villages or sectors inside Nanded District?",
-          "a": "Yes — 30 sub-locations are indexed inside Nanded District, including Nanded Waghala Municipal Corporation, Ardhapur Nagar Panchayat, Degloor Municipal Council, Kundalwadi Municipal Council and more. Each can be opened directly from the search bar on the map."
+          "q": "Can I see specific villages or sectors inside Nanded?",
+          "a": "Yes — 30 sub-locations are indexed inside Nanded, including Nanded Waghala Municipal Corporation, Ardhapur Nagar Panchayat, Degloor Municipal Council, Kundalwadi Municipal Council and more. Each can be opened directly from the search bar on the map."
         },
         {
           "q": "Is access free?",
-          "a": "Browsing the Nanded District region is free up to zoom level 14. High-detail (zoom 15–19) imagery is unlocked with a 7-day access pass."
+          "a": "Browsing the Nanded region is free up to zoom level 14. High-detail (zoom 15–19) imagery is unlocked with a 7-day access pass."
         },
         {
-          "q": "What devices does the Nanded District DP viewer work on?",
+          "q": "What devices does the Nanded DP viewer work on?",
           "a": "The viewer runs in any modern browser — desktop, tablet, or mobile. There is also a native Android app."
         }
       ],
       "features": [
-        "Interactive zoom and pan over the entire Nanded District Development Plan area",
+        "Interactive zoom and pan over the entire Nanded Development Plan area",
         "Satellite + DP overlay so plot boundaries align with on-ground features",
-        "Search by survey number, village or landmark inside Nanded District",
-        "Measure distances and areas directly on the Nanded District map",
-        "Mobile-friendly — view Nanded District DP zones on the go",
-        "30 indexed sub-locations inside Nanded District"
+        "Search by survey number, village or landmark inside Nanded",
+        "Measure distances and areas directly on the Nanded map",
+        "Mobile-friendly — view Nanded DP zones on the go",
+        "30 indexed sub-locations inside Nanded"
       ]
     },
     {
@@ -24394,9 +24394,9 @@
           "distanceKm": 49
         },
         {
-          "slug": "nanded-district-dp-plan",
-          "displayName": "Nanded District",
-          "shortName": "Nanded District",
+          "slug": "nanded-dp-plan",
+          "displayName": "Nanded",
+          "shortName": "Nanded",
           "distanceKm": 92
         },
         {
