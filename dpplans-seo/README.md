@@ -84,6 +84,7 @@ npm run build
 ## Generated automatically
 
 - `app/sitemap.ts` → `sitemap.xml` listing home + every region page.
+  - Its `<lastmod>` values are rewritten by `scripts/postbuild-copy.js` → `scripts/sitemap-lastmod.js`. Each page's visible text is hashed and compared with `data/sitemap-lastmod.json`, and a page gets today's date only when its text changed. A local build updates that JSON; the Cloudflare build (`CF_PAGES=1`) only reads it. **After a content change, run a local build (`npx next build && node scripts/postbuild-copy.js`) and commit `data/sitemap-lastmod.json` with the change.** Otherwise the edited page keeps its old date.
 - `app/robots.ts` → `robots.txt` referencing the sitemap.
 
 ## Tech notes

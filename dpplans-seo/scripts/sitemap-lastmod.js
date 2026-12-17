@@ -31,6 +31,8 @@ function visibleText(html) {
     .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
     .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, ' ')
     .replace(/<template\b[\s\S]*?<\/template>/gi, ' ')
+    // Site-wide footer: its "© <current year>" would re-date every page on the first build of a year.
+    .replace(/<footer\b[\s\S]*?<\/footer>/gi, ' ')
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<[^>]+>/g, ' ');
   return [title, desc, body].join('\n').replace(/\s+/g, ' ').trim();
