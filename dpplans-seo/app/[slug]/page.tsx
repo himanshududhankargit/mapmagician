@@ -9,6 +9,7 @@ import { isCuratedSubLocation } from '@/data/sublocation-content';
 import { DOWNLOAD, SITE, type RegionFaq } from '@/lib/site';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Faq } from '@/components/Faq';
+import { NewsCards } from '@/components/NewsCards';
 import { JsonLd } from '@/components/JsonLd';
 import { MapEmbed } from '@/components/MapEmbed';
 import { DownloadSheet, downloadFaqs } from '@/components/DownloadSheet';
@@ -296,6 +297,7 @@ export default function RegionPage({ params }: Props) {
                   </ul>
                 </>
               )}
+              {regionContent.spotlight.news && <NewsCards items={regionContent.spotlight.news} />}
               {regionContent.spotlight.links.length > 0 && (
                 <>
                   <h3>{regionContent.spotlight.linksHeading ?? 'Pages in this plan'}</h3>

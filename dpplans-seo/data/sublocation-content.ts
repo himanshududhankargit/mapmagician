@@ -20,7 +20,7 @@
  * below ALWAYS takes precedence over the generated map at lookup time.
  */
 import { GENERATED_SUBLOCATION_CONTENT } from './sublocation-content.generated';
-import { JALGAON_DRAFT_2026_UPDATES, JALGAON_DRAFT_2026_FAQS, type RegionUpdate } from './region-content';
+import { JALGAON_DRAFT_2026_UPDATES, JALGAON_DRAFT_2026_NEWS, JALGAON_DRAFT_2026_FAQS, type RegionUpdate, type RegionNews } from './region-content';
 import type { RegionFaq } from '@/lib/site';
 
 export type SubLocationContent = {
@@ -36,7 +36,7 @@ export type SubLocationContent = {
   paragraphs?: string[];
   // Optional status box above "About …" (a draft's objection period): dated updates with
   // their source links, as in a region spotlight, and a link to the region's spotlight.
-  notice?: { id: string; heading: string; paragraphs?: string[]; updates?: RegionUpdate[]; link?: SubLocationLink };
+  notice?: { id: string; heading: string; paragraphs?: string[]; updates?: RegionUpdate[]; news?: RegionNews[]; link?: SubLocationLink };
   // Optional FAQs placed before the generic ones (also in the FAQPage schema).
   faqs?: RegionFaq[];
 };
@@ -598,6 +598,7 @@ export const SUBLOCATION_CONTENT: Record<string, SubLocationContent> = {
         'Jalgaon City Municipal Corporation published this draft under Section 26(1) of the MRTP Act in the Maharashtra Government Gazette of 22 November 2026. Suggestions and objections go in writing, with reasons, to the Commissioner, Jalgaon City Municipal Corporation, Sardar Vallabhbhai Patel Tower, Mahatma Gandhi Road, Nehru Chowk, Jalgaon 425 001, within 30 days of the notice: by 21 December 2026, as the local press counts it. The draft maps and report can be inspected at the Commissioner’s office and at the office of the Assistant Director, Town Planning, JCMC.',
       ],
       updates: JALGAON_DRAFT_2026_UPDATES,
+      news: JALGAON_DRAFT_2026_NEWS,
       link: { label: 'Jalgaon City Draft DP 2026: the full story on the Jalgaon region page', href: '/jalgaon-region-dp-plan/#draft-dp-2026' },
     },
     faqs: JALGAON_DRAFT_2026_FAQS,

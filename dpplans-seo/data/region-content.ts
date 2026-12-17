@@ -19,6 +19,11 @@ export type RegionQuickFact = { label: string; value: string };
 // `source` names the outlet or authority; news-only facts must be worded as "reported".
 export type RegionUpdate = { date: string; text: string; source?: string; href?: string };
 
+// A press article shown as a card (components/NewsCards.tsx). Newest first. `image` is the
+// article's own preview image (og:image) resized to 320x180 and kept in public/news/, so the
+// page never hotlinks the paper. `summary` keeps to what the article reports.
+export type RegionNews = { date: string; outlet: string; title: string; url: string; summary: string; image?: string };
+
 // A highlighted sub-plan inside a region page — e.g. the PMC Draft DP for the 9 villages
 // merged into Pune in 2017. Rendered as its own card with an anchor (`id`) so sub-location
 // pages can deep-link to it, a "Latest updates" list, and links to its village pages.
@@ -28,6 +33,8 @@ export type RegionSpotlight = {
   heading: string;
   paragraphs: string[];
   updates?: RegionUpdate[];
+  // Press coverage, shown as cards with thumbnails under the updates.
+  news?: RegionNews[];
   linksHeading?: string;
   links: { label: string; href: string }[];
 };
@@ -71,6 +78,33 @@ export const JALGAON_DRAFT_2026_UPDATES: RegionUpdate[] = [
   { date: '17 Dec 2026', text: 'The draft DP is on this map: all 10 sheets as one layer. The 2002 Development Plan stays on the old-plan layer.' },
   { date: '12 Dec 2026', text: 'Reported: the draft proposes 187 reservations — the most for gardens and open spaces (43), playgrounds (40) and municipal public purposes (19), besides markets, schools, health centres, fire stations, cremation grounds and parking. Standing Committee members were briefed on them, with nine days left for objections.', source: 'Sakal', href: 'https://www.esakal.com/uttar-maharashtra/nashik/jalgaon-development-plan-reserved-spaces' },
   { date: '22 Nov 2026', text: 'Draft DP (old limit + extended limit) published under Section 26(1) of the MRTP Act in the Maharashtra Government Gazette (Extraordinary Part II, No. 134); suggestions and objections invited for 30 days.', source: 'Gazette, JCMC website', href: 'https://jcmc.gov.in/pdf/town%20planing/Gazette.pdf' },
+];
+
+export const JALGAON_DRAFT_2026_NEWS: RegionNews[] = [
+  {
+    date: '12 Dec 2026',
+    outlet: 'Sakal',
+    title: 'कुठे कोणते आरक्षण? स्थायी सदस्यांनी घेतली माहिती',
+    url: 'https://www.esakal.com/uttar-maharashtra/nashik/jalgaon-development-plan-reserved-spaces',
+    summary: 'The draft’s 187 reservations explained to the Standing Committee: gardens and open spaces (43), playgrounds (40), municipal public purposes (19) and more, with nine days left for objections.',
+    image: '/news/sakal-nashik-banner.jpg',
+  },
+  {
+    date: '9 Dec 2026',
+    outlet: 'Sakal',
+    title: 'सागर पार्क बचाव',
+    url: 'https://www.esakal.com/uttar-maharashtra/nashik/save-sagar-park-jalgaon',
+    summary: 'The draft reserves the Sagar Park ground for municipal purposes; a Sagar Park Bachav Samiti planned a human chain and a signature campaign on 13 December, and an objection to the Corporation.',
+    image: '/news/sakal-nashik-banner.jpg',
+  },
+  {
+    date: '23 Nov 2026',
+    outlet: 'Loksatta',
+    title: 'जळगाव शहराची हद्दवाढ होणार की नाही..? विकास आराखडा प्रसिद्ध होताच चर्चेला उधाण!',
+    url: 'https://www.loksatta.com/nashik/jalgaon-city-limit-expansion-draft-development-plan-public-notice-css-98-6265684/',
+    summary: 'The draft for the old and extended limits is published, with 30 days for suggestions and objections; the maps and report can be seen at the Commissioner’s office and the Assistant Director of Town Planning’s office. Publishing it does not by itself extend the city limits.',
+    image: '/news/jalgaon-loksatta-2026-11-23.jpg',
+  },
 ];
 
 export const JALGAON_DRAFT_2026_FAQS: RegionFaq[] = [
@@ -1104,6 +1138,7 @@ export const REGION_CONTENT: Record<string, RegionContent> = {
       ],
       // Newest first. News-only facts are worded "Reported". Sources checked 2026-12-17.
       updates: JALGAON_DRAFT_2026_UPDATES,
+      news: JALGAON_DRAFT_2026_NEWS,
       linksHeading: 'Draft DP 2026 map page',
       links: [
         { label: 'Jalgaon City Draft DP 2026', href: '/jalgaon-region-dp-plan/jalgaon/' },

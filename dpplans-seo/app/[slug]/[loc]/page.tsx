@@ -6,6 +6,7 @@ import { subLocationContent, subLocationLinks, isCuratedSubLocation } from '@/da
 import { SITE } from '@/lib/site';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Faq } from '@/components/Faq';
+import { NewsCards } from '@/components/NewsCards';
 import { JsonLd } from '@/components/JsonLd';
 import { MapEmbed } from '@/components/MapEmbed';
 import { DownloadSheet, downloadFaqs } from '@/components/DownloadSheet';
@@ -233,6 +234,7 @@ export default function SubLocationPage({ params }: Props) {
                   </ul>
                 </>
               )}
+              {seo.notice.news && <NewsCards items={seo.notice.news} />}
               {seo.notice.link && (
                 <ul className="see-also">
                   <li>
