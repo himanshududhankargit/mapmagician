@@ -104,6 +104,9 @@ const LOCATION_ALIASES = [
   { test: /^umarga\s*\(m\s*cl\)/i, name: 'Umarga', slug: 'umarga' },
   // New in the 2026 Ahilyanagar upload — alias only to keep the URL short (no page yet).
   { test: /^jamkhed\b/i, name: 'Jamkhed' },
+  // "Jalgaon" -> "Jalgaon City Municipal Corporation (Draft 2026)" (Draft DP 2026 upload,
+  // 2026-12-17). Keep /jalgaon-region-dp-plan/jalgaon/ (indexed, curated entry).
+  { test: /^jalgaon city municipal corporation/i, name: 'Jalgaon City', slug: 'jalgaon' },
 ];
 function locationAlias(rawName) {
   const s = String(rawName || '');

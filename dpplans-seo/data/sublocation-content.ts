@@ -509,6 +509,32 @@ export const SUBLOCATION_CONTENT: Record<string, SubLocationContent> = {
     ],
   },
 
+  // --- Jalgaon City Draft DP 2026 (2026-12-17) ------------------------------------------
+  // The menuGIS headline behind this URL is renamed "Jalgaon" -> "Jalgaon City Municipal
+  // Corporation (Draft 2026)" in the same publish; the slug is pinned in build-regions.js so
+  // the indexed /jalgaon-region-dp-plan/jalgaon/ survives. Overrides the generated entry, which
+  // predates the draft. Sources as in region-content.ts (Gazette of 22 Nov 2026).
+  'jalgaon-region-dp-plan/jalgaon': {
+    pageTitle: 'Jalgaon City Draft Development Plan 2026 — JCMC DP map',
+    description:
+      'Jalgaon City Municipal Corporation’s Draft DP 2026 on satellite imagery: the proposed zone, reservation and road line for any plot. Objections until 21 Dec 2026.',
+    keywords: [
+      'jalgaon city development plan',
+      'jalgaon draft development plan 2026',
+      'jalgaon municipal corporation dp',
+      'jalgaon dp map online',
+      'jalgaon city zones land use',
+      'jalgaon dp reservations',
+      'जळगाव शहर विकास आराखडा',
+    ],
+    intro:
+      'Jalgaon is the district headquarters of Jalgaon district and the principal city of the Khandesh region in north Maharashtra, governed by the Jalgaon City Municipal Corporation (JCMC). This page opens the Corporation’s Draft Development Plan 2026, for its old and extended limits, as an interactive overlay on satellite imagery, so you can search a survey number or landmark and read the proposed zone, reservations and road lines for any plot in the city.',
+    paragraphs: [
+      'The draft was published under Section 26(1) of the MRTP Act in the Maharashtra Government Gazette of 22 November 2026. Suggestions and objections go in writing, with reasons, to the Commissioner, Jalgaon City Municipal Corporation, within 30 days of that notice — by 21 December 2026. Its 10 sheets are shown here as one layer.',
+      'The earlier Development Plan, sanctioned in 2002, has not been withdrawn from the map. It remains on the old-plan layer (the “Load Jalgaon 2002 Plan” button), which makes a before-and-after reading possible: locate a plot on the 2026 draft, then switch layers to see how the 2002 plan treated the same ground. A draft can still change at the hearings and when the State Government sanctions it, so confirm a plot with JCMC before any decision.',
+    ],
+  },
+
   // --- Ahilyanagar (Ahmednagar) 2026 upload -------------------------------------------
   // The menuGIS row behind this URL was renamed "Ahmednagar City (part)" -> "Ahilyanagar
   // Municipal Corporation 2026"; the slug is pinned in build-regions.js so the indexed URL

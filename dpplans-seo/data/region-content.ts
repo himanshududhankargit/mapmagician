@@ -1021,21 +1021,88 @@ export const REGION_CONTENT: Record<string, RegionContent> = {
     ],
   },
 
-  // Sources: JCMC, Wikipedia Jalgaon.
+  // Sources: JCMC, Wikipedia Jalgaon. Draft DP 2026 (added 2026-12-17): the Section 26(1)
+  // notice in the Maharashtra Government Gazette, Extraordinary Part II No. 134 of 22 Nov 2026
+  // (jcmc.gov.in/pdf/town planing/Gazette.pdf, also kept in the raw backup) - intention
+  // Res. 1223 of 23 Aug 2023, TPO Order 300 of 6 Jun 2024, handed over 17 Nov 2026, GB Res. 107
+  // of 22 Nov 2026, 30 days for objections. Last date 21 Dec 2026: 30 days counted as for
+  // Ahilyanagar (Gazette 10 Sep -> 9 Oct), and Sakal of 12 Dec 2026 reported "nine days left".
+  // The 187-reservation figure is press (Sakal 12 Dec; another report says 185): worded "Reported".
+  // The 2002 DP: sanctioned 11 Feb 2002 (Bombay HC judgments); its 12 sheets moved to the old-plan
+  // layer the day the draft went on the map (button "Load Jalgaon 2002 Plan").
   'jalgaon-region-dp-plan': {
+    pageTitle: 'Jalgaon Draft Development Plan 2026 — JCMC DP map & objections',
+    description:
+      'JCMC’s Draft DP 2026 for Jalgaon city on the map — published 22 Nov 2026, objections to the Commissioner by 21 Dec 2026. The 2002 DP is still viewable.',
+    keywords: [
+      'jalgaon development plan',
+      'jalgaon draft development plan 2026',
+      'jalgaon dp plan',
+      'jalgaon dp map',
+      'jalgaon city municipal corporation development plan',
+      'jcmc development plan',
+      'jalgaon draft dp objection last date',
+      'jalgaon development plan reservations',
+      'jalgaon development plan 2002',
+      'जळगाव विकास आराखडा',
+      'जळगाव प्रारूप विकास आराखडा',
+    ],
     paragraphs: [
-      'The Jalgaon Development Plan is administered by the Jalgaon City Municipal Corporation (JCMC), which was constituted on 21 March 2003. The municipal corporation governs an area of approximately 68 square kilometres of Jalgaon city in north-western Maharashtra, with the final-form Development Plan having come into force from 11 February 2002 (prior to the corporation’s establishment, under the predecessor council). The plan is governed by the Maharashtra Regional and Town Planning Act, 1966.',
+      'The Jalgaon Development Plan is administered by the Jalgaon City Municipal Corporation (JCMC), which was constituted on 21 March 2003. The municipal corporation governs an area of approximately 68 square kilometres of Jalgaon city in north-western Maharashtra. Its Development Plan in force was sanctioned on 11 February 2002, before the corporation was formed, under the predecessor council. The plan is governed by the Maharashtra Regional and Town Planning Act, 1966.',
+      'Since 17 December 2026 this map carries the Draft Development Plan that JCMC published under Section 26(1) on 22 November 2026 for its old and extended limits: its 10 sheets as one layer. Suggestions and objections are open until 21 December 2026. The 2002 Development Plan has not been removed — it is on the old-plan layer, so the same plot can be read on both.',
       'Jalgaon is colloquially known as the Banana City of India — farmers in Jalgaon district grow approximately two-thirds of Maharashtra’s banana crop, making it the country’s single largest banana-producing district. The wider district also hosts the railway-junction town of Bhusaval (a major Central Railway maintenance hub) and important industries including cotton ginning, oil milling, plastic pipe manufacturing and dal milling.',
-      'The DP overlay on this page reflects JCMC’s published zoning, reservation and road-line boundaries georeferenced over satellite imagery, covering the city core around Mehrun Lake, the railway-linked industrial belts, the Kavayitri Bahinabai Chaudhari North Maharashtra University campus, and the expanding residential peripheries.',
+      'The DP overlay on this page is georeferenced over satellite imagery and covers the city core around Mehrun Lake, the railway-linked industrial belts, the Kavayitri Bahinabai Chaudhari North Maharashtra University campus, and the expanding residential peripheries.',
     ],
     quickFacts: [
       { label: 'Planning authority', value: 'Jalgaon City Municipal Corporation (JCMC)' },
+      { label: 'Latest layer on this map', value: 'Draft Development Plan 2026, old + extended limit (on the map since 17 Dec 2026)' },
+      { label: 'Draft DP published', value: '22 November 2026, Section 26(1), Maharashtra Government Gazette' },
+      { label: 'Objections', value: 'Open until 21 December 2026 — in writing to the Commissioner, JCMC' },
+      { label: 'Earlier plan', value: 'DP sanctioned 11 February 2002 — on the old-plan layer' },
       { label: 'JCMC established', value: '21 March 2003' },
-      { label: 'Final DP enforced from', value: '11 February 2002' },
       { label: 'Governing Act', value: 'Maharashtra Regional and Town Planning Act, 1966' },
       { label: 'Approximate corporation area', value: '~68 sq km' },
       { label: 'Agricultural identity', value: 'Banana City of India (~2/3 of MH banana production)' },
       { label: 'Notable subsidiary town', value: 'Bhusaval (Central Railway maintenance hub)' },
+    ],
+    spotlight: {
+      id: 'draft-dp-2026',
+      heading: 'Jalgaon City Draft Development Plan 2026',
+      paragraphs: [
+        'मराठी: जळगाव शहर महानगरपालिकेचा प्रारूप विकास आराखडा (मूळ हद्द + वाढीव हद्द) महाराष्ट्र शासन राजपत्रात २२ नोव्हेंबर २०२६ रोजी कलम २६(१) अन्वये प्रसिद्ध झाला आहे. हरकती व सूचना कारणांसह लेखी स्वरूपात आयुक्त, जळगाव शहर महानगरपालिका यांच्याकडे ३० दिवसांच्या आत — म्हणजे २१ डिसेंबर २०२६ पर्यंत — द्याव्यात. हा प्रारूप आराखडा आता या नकाशावर पाहता येतो.',
+        'JCMC declared its intention to prepare a Development Plan for its old and extended limits by Resolution No. 1223 of 23 August 2023, and appointed its Assistant Director of Town Planning as Town Planning Officer on 6 June 2024. The draft was handed over to the Corporation on 17 November 2026; the General Body suggested changes by Resolution No. 107 of 22 November 2026, and the Corporation published the draft with those changes under Section 26(1) of the MRTP Act in the Maharashtra Government Gazette of 22 November 2026.',
+        'Suggestions and objections go in writing, with reasons, to the Commissioner, Jalgaon City Municipal Corporation, within 30 days of the Gazette notice — that is, by 21 December 2026. The notice says only those received within the 30 days will be considered. The draft maps and report can be inspected on working days at the offices of the Commissioner and of the Assistant Director, Town Planning, JCMC, where copies are also available for a fee.',
+        'A draft DP is not final. After the objection period come the hearings, and the plan comes into force only when the State Government sanctions it; until then zones, reservations and road lines can change. The 2002 Development Plan remains on this map’s old-plan layer (the “Load Jalgaon 2002 Plan” button), so you can see how the earlier plan treated the same ground.',
+      ],
+      // Newest first. News-only facts are worded "Reported". Sources checked 2026-12-17.
+      updates: [
+        { date: '21 Dec 2026', text: 'Last date for suggestions and objections — 30 days from the Gazette notice of 22 November 2026.', source: 'Gazette notice, JCMC', href: 'https://jcmc.gov.in/pdf/town%20planing/Gazette.pdf' },
+        { date: '17 Dec 2026', text: 'The draft DP is on this map: all 10 sheets as one layer. The 2002 Development Plan stays on the old-plan layer.' },
+        { date: '12 Dec 2026', text: 'Reported: the draft proposes 187 reservations — the most for gardens and open spaces (43), playgrounds (40) and municipal public purposes (19), besides markets, schools, health centres, fire stations, cremation grounds and parking. Standing Committee members were briefed on them, with nine days left for objections.', source: 'Sakal', href: 'https://www.esakal.com/uttar-maharashtra/nashik/jalgaon-development-plan-reserved-spaces' },
+        { date: '22 Nov 2026', text: 'Draft DP (old limit + extended limit) published under Section 26(1) of the MRTP Act in the Maharashtra Government Gazette (Extraordinary Part II, No. 134); suggestions and objections invited for 30 days.', source: 'Gazette, JCMC website', href: 'https://jcmc.gov.in/pdf/town%20planing/Gazette.pdf' },
+      ],
+      linksHeading: 'Draft DP 2026 map page',
+      links: [
+        { label: 'Jalgaon City Draft DP 2026', href: '/jalgaon-region-dp-plan/jalgaon/' },
+      ],
+    },
+    faqs: [
+      {
+        q: 'What is the last date for objections to the Jalgaon draft Development Plan?',
+        a: '21 December 2026. The notice, published in the Maharashtra Government Gazette on 22 November 2026, invites written suggestions and objections, with reasons, within 30 days of its publication, and says only those received within that period will be considered.',
+      },
+      {
+        q: 'Where do I file a suggestion or objection to the Jalgaon draft DP?',
+        a: 'In writing, with reasons, to the Commissioner, Jalgaon City Municipal Corporation, Sardar Vallabhbhai Patel Tower (Administrative Building), Mahatma Gandhi Road, Nehru Chowk, Jalgaon 425 001. The draft maps and report can be inspected at the Commissioner’s office and at the office of the Assistant Director, Town Planning, JCMC.',
+      },
+      {
+        q: 'Which Jalgaon Development Plan does this map show?',
+        a: 'The Draft Development Plan of Jalgaon City Municipal Corporation for its old and extended limits, published on 22 November 2026 — on the map since 17 December 2026, its 10 sheets as one layer. Being a draft, it can still change at the hearings and when the State sanctions it. The 2002 Development Plan is still on the map, on the old-plan layer (“Load Jalgaon 2002 Plan”).',
+      },
+      {
+        q: 'जळगाव प्रारूप विकास आराखड्यावर हरकती घेण्याची शेवटची तारीख कोणती?',
+        a: '२१ डिसेंबर २०२६. महाराष्ट्र शासन राजपत्रात २२ नोव्हेंबर २०२६ रोजी प्रसिद्ध झालेल्या सूचनेनुसार हरकती व सूचना ३० दिवसांच्या आत, कारणांसह लेखी स्वरूपात आयुक्त, जळगाव शहर महानगरपालिका यांच्याकडे द्याव्यात; त्या मुदतीत आलेल्या हरकतींचाच विचार केला जाईल.',
+      },
     ],
   },
 
