@@ -521,7 +521,7 @@ export const SUBLOCATION_CONTENT: Record<string, SubLocationContent> = {
   // plan", "road cutting plan map", "ulhasnagar dp plan 2026" and "… sector 1-5". Overrides
   // the generated entry (its "DP (2018)" and "26 km" were unsourced). The map layer is
   // d1 `UlhasNagarMunicipalCorporationEarthTileQgisTM` (Thane pass); its DP edition is not
-  // recorded, so no year is claimed. News facts: Times of India, 12 and 14 Dec 2026. UMC's
+  // recorded, so no year is claimed. News facts: Times of India, 12 and 14 Dec 2026 (24 roads); Newsband 11 Dec and Navbharat 13 Dec (18 roads). UMC's
   // sector sheets are listed on umc.gov.in (Town Planning) — not linked, see
   // seo-pages-no-official-download-links.
   'thane-dp-plan/ulhasnagar-tal-ambarnath': {
@@ -540,12 +540,12 @@ export const SUBLOCATION_CONTENT: Record<string, SubLocationContent> = {
       'उल्हासनगर विकास आराखडा',
     ],
     intro:
-      'Ulhasnagar is a municipal corporation city in Thane district, between Kalyan and Ambernath on the Central Railway, set up in 1949 on the site of the Kalyan military transit camp for people displaced by Partition. This page opens the Ulhasnagar Municipal Corporation (UMC) Development Plan as an interactive overlay on satellite imagery, so you can search a plot, shop or landmark in any of the city’s camps and see its zone, any reservation on it, and the proposed DP road lines that cross it.',
+      'Ulhasnagar is a municipal corporation city in Thane district, between Kalyan and Ambernath on the Central Railway, which grew from the resettlement of Sindhi families displaced by the Partition of India. This page opens the Ulhasnagar Municipal Corporation (UMC) Development Plan as an interactive overlay on satellite imagery, so you can search a plot, shop or landmark in any of the city’s camps and see its zone, any reservation on it, and the proposed DP road lines that cross it.',
     notice: {
       id: 'dp-road-widening',
       heading: 'DP road widening: UMC’s drive, December 2026',
       paragraphs: [
-        'In December 2026 Ulhasnagar Municipal Corporation began clearing structures to widen major roads to the widths shown in its Development Plan. The first stretch was the proposed DP Ring Road in Camp 1, where the existing road is about 40 feet wide and the DP width is 120 feet; the Times of India reported that UMC plans DP road widening on 24 major roads. Elected representatives have asked UMC to review some of the proposed widths, so the width finally enforced on a road can still change: confirm it with UMC’s Town Planning department before any decision.',
+        'In December 2026 Ulhasnagar Municipal Corporation began clearing structures to widen major roads to the widths shown in its Development Plan. The first stretch was the proposed DP Ring Road in Camp 1, where the existing road is about 40 feet wide and the DP width is 120 feet. Reports put the number of roads in the drive at 18 (local press) to 24 major roads (Times of India). Elected representatives have asked UMC to review some of the proposed widths, so the width finally enforced on a road can still change: confirm it with UMC’s Town Planning department before any decision.',
       ],
       updates: [
         { date: '14 Dec 2026', text: 'Reported: over 200 structures demolished so far across the drive; a civil court stayed one property’s demolition until 17 December; traders shut Camp 4’s Main Bazaar on Sunday and asked for a special general body meeting.', source: 'Times of India', href: 'https://timesofindia.indiatimes.com/city/mumbai/ulhasnagar-court-stays-property-demolition-directs-umc-to-maintain-status-quo/articleshow/136708060.cms' },
