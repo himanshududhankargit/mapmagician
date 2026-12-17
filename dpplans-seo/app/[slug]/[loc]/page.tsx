@@ -91,6 +91,7 @@ export default function SubLocationPage({ params }: Props) {
     : null;
 
   const faqs = [
+    ...(seo?.faqs ?? []),
     {
       q: `Where can I view the ${vname} development plan online?`,
       a: `The ${vname} area falls inside the ${region.displayName} Development Plan. On this page you can preview the section centred at ${vname} and click through to the full interactive map, which shows DP zones, road alignments and reservations overlaid on satellite imagery.`,
@@ -209,6 +210,38 @@ export default function SubLocationPage({ params }: Props) {
 
       <div className="container region-body">
         <div>
+          {seo?.notice && (
+            <section className="card text-block region-spotlight" id={seo.notice.id}>
+              <h2>{seo.notice.heading}</h2>
+              {seo.notice.paragraphs?.map((p, i) => (
+                <p key={`notice-${i}`}>{p}</p>
+              ))}
+              {seo.notice.updates && seo.notice.updates.length > 0 && (
+                <>
+                  <h3>Latest updates</h3>
+                  <ul className="region-updates">
+                    {seo.notice.updates.map((u, i) => (
+                      <li key={i}>
+                        <strong>{u.date}</strong> — {u.text}
+                        {u.href && (
+                          <>
+                            {' '}(<a href={u.href} target="_blank" rel="noopener nofollow">{u.source ?? 'source'}</a>)
+                          </>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {seo.notice.link && (
+                <ul className="see-also">
+                  <li>
+                    <Link href={seo.notice.link.href}>{seo.notice.link.label} →</Link>
+                  </li>
+                </ul>
+              )}
+            </section>
+          )}
           <section className="card text-block">
             <h2>About {vname} on the {region.shortName} DP map</h2>
             {seo?.intro && <p>{seo.intro}</p>}

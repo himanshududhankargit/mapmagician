@@ -64,6 +64,34 @@ export type RegionContent = {
   spotlight?: RegionSpotlight;
 };
 
+// Jalgaon City Draft DP 2026 - shared by the region page's spotlight and the Jalgaon city
+// sub-page (sublocation-content.ts), so the dates and sources are edited in one place.
+export const JALGAON_DRAFT_2026_UPDATES: RegionUpdate[] = [
+  { date: '21 Dec 2026', text: 'Last date for suggestions and objections: 30 days from the Gazette notice of 22 November 2026, as counted in the local press (nine days left on 12 December).', source: 'Sakal', href: 'https://www.esakal.com/uttar-maharashtra/nashik/jalgaon-development-plan-reserved-spaces' },
+  { date: '17 Dec 2026', text: 'The draft DP is on this map: all 10 sheets as one layer. The 2002 Development Plan stays on the old-plan layer.' },
+  { date: '12 Dec 2026', text: 'Reported: the draft proposes 187 reservations — the most for gardens and open spaces (43), playgrounds (40) and municipal public purposes (19), besides markets, schools, health centres, fire stations, cremation grounds and parking. Standing Committee members were briefed on them, with nine days left for objections.', source: 'Sakal', href: 'https://www.esakal.com/uttar-maharashtra/nashik/jalgaon-development-plan-reserved-spaces' },
+  { date: '22 Nov 2026', text: 'Draft DP (old limit + extended limit) published under Section 26(1) of the MRTP Act in the Maharashtra Government Gazette (Extraordinary Part II, No. 134); suggestions and objections invited for 30 days.', source: 'Gazette, JCMC website', href: 'https://jcmc.gov.in/pdf/town%20planing/Gazette.pdf' },
+];
+
+export const JALGAON_DRAFT_2026_FAQS: RegionFaq[] = [
+  {
+    q: 'What is the last date for objections to the Jalgaon draft Development Plan?',
+    a: '21 December 2026, counting 30 days from the notice in the Maharashtra Government Gazette of 22 November 2026, as the local press did (nine days left on 12 December). The notice invites written suggestions and objections, with reasons, within 30 days of its publication, and says only those received within that period will be considered.',
+  },
+  {
+    q: 'Where do I file a suggestion or objection to the Jalgaon draft DP?',
+    a: 'In writing, with reasons, to the Commissioner, Jalgaon City Municipal Corporation, Sardar Vallabhbhai Patel Tower (Administrative Building), Mahatma Gandhi Road, Nehru Chowk, Jalgaon 425 001. The draft maps and report can be inspected at the Commissioner’s office and at the office of the Assistant Director, Town Planning, JCMC.',
+  },
+  {
+    q: 'Which Jalgaon Development Plan does this map show?',
+    a: 'The Draft Development Plan of Jalgaon City Municipal Corporation for its old and extended limits, published on 22 November 2026 — on the map since 17 December 2026, its 10 sheets as one layer. Being a draft, it can still change at the hearings and when the State sanctions it. The 2002 Development Plan is still on the map, on the old-plan layer (“Load Jalgaon 2002 Plan”).',
+  },
+  {
+    q: 'जळगाव प्रारूप विकास आराखड्यावर हरकती घेण्याची शेवटची तारीख कोणती?',
+    a: '२१ डिसेंबर २०२६. महाराष्ट्र शासन राजपत्रात २२ नोव्हेंबर २०२६ रोजी प्रसिद्ध झालेल्या सूचनेनुसार हरकती व सूचना ३० दिवसांच्या आत, कारणांसह लेखी स्वरूपात आयुक्त, जळगाव शहर महानगरपालिका यांच्याकडे द्याव्यात; त्या मुदतीत आलेल्या हरकतींचाच विचार केला जाईल.',
+  },
+];
+
 export const REGION_CONTENT: Record<string, RegionContent> = {
   // ===========================================================================
   // PHASE 1 — Priority cities (sources: pmc.gov.in, mcgm.gov.in, nmc.gov.in,
@@ -1075,35 +1103,13 @@ export const REGION_CONTENT: Record<string, RegionContent> = {
         'A draft DP is not final. After the objection period come the hearings, and the plan comes into force only when the State Government sanctions it; until then zones, reservations and road lines can change. The 2002 Development Plan remains on this map’s old-plan layer (the “Load Jalgaon 2002 Plan” button), so you can see how the earlier plan treated the same ground.',
       ],
       // Newest first. News-only facts are worded "Reported". Sources checked 2026-12-17.
-      updates: [
-        { date: '21 Dec 2026', text: 'Last date for suggestions and objections: 30 days from the Gazette notice of 22 November 2026, as counted in the local press (nine days left on 12 December).', source: 'Sakal', href: 'https://www.esakal.com/uttar-maharashtra/nashik/jalgaon-development-plan-reserved-spaces' },
-        { date: '17 Dec 2026', text: 'The draft DP is on this map: all 10 sheets as one layer. The 2002 Development Plan stays on the old-plan layer.' },
-        { date: '12 Dec 2026', text: 'Reported: the draft proposes 187 reservations — the most for gardens and open spaces (43), playgrounds (40) and municipal public purposes (19), besides markets, schools, health centres, fire stations, cremation grounds and parking. Standing Committee members were briefed on them, with nine days left for objections.', source: 'Sakal', href: 'https://www.esakal.com/uttar-maharashtra/nashik/jalgaon-development-plan-reserved-spaces' },
-        { date: '22 Nov 2026', text: 'Draft DP (old limit + extended limit) published under Section 26(1) of the MRTP Act in the Maharashtra Government Gazette (Extraordinary Part II, No. 134); suggestions and objections invited for 30 days.', source: 'Gazette, JCMC website', href: 'https://jcmc.gov.in/pdf/town%20planing/Gazette.pdf' },
-      ],
+      updates: JALGAON_DRAFT_2026_UPDATES,
       linksHeading: 'Draft DP 2026 map page',
       links: [
         { label: 'Jalgaon City Draft DP 2026', href: '/jalgaon-region-dp-plan/jalgaon/' },
       ],
     },
-    faqs: [
-      {
-        q: 'What is the last date for objections to the Jalgaon draft Development Plan?',
-        a: '21 December 2026, counting 30 days from the notice in the Maharashtra Government Gazette of 22 November 2026, as the local press did (nine days left on 12 December). The notice invites written suggestions and objections, with reasons, within 30 days of its publication, and says only those received within that period will be considered.',
-      },
-      {
-        q: 'Where do I file a suggestion or objection to the Jalgaon draft DP?',
-        a: 'In writing, with reasons, to the Commissioner, Jalgaon City Municipal Corporation, Sardar Vallabhbhai Patel Tower (Administrative Building), Mahatma Gandhi Road, Nehru Chowk, Jalgaon 425 001. The draft maps and report can be inspected at the Commissioner’s office and at the office of the Assistant Director, Town Planning, JCMC.',
-      },
-      {
-        q: 'Which Jalgaon Development Plan does this map show?',
-        a: 'The Draft Development Plan of Jalgaon City Municipal Corporation for its old and extended limits, published on 22 November 2026 — on the map since 17 December 2026, its 10 sheets as one layer. Being a draft, it can still change at the hearings and when the State sanctions it. The 2002 Development Plan is still on the map, on the old-plan layer (“Load Jalgaon 2002 Plan”).',
-      },
-      {
-        q: 'जळगाव प्रारूप विकास आराखड्यावर हरकती घेण्याची शेवटची तारीख कोणती?',
-        a: '२१ डिसेंबर २०२६. महाराष्ट्र शासन राजपत्रात २२ नोव्हेंबर २०२६ रोजी प्रसिद्ध झालेल्या सूचनेनुसार हरकती व सूचना ३० दिवसांच्या आत, कारणांसह लेखी स्वरूपात आयुक्त, जळगाव शहर महानगरपालिका यांच्याकडे द्याव्यात; त्या मुदतीत आलेल्या हरकतींचाच विचार केला जाईल.',
-      },
-    ],
+    faqs: JALGAON_DRAFT_2026_FAQS,
   },
 
   // Sources: Parbhani district, VNMAU.

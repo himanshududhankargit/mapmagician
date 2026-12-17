@@ -20,6 +20,8 @@
  * below ALWAYS takes precedence over the generated map at lookup time.
  */
 import { GENERATED_SUBLOCATION_CONTENT } from './sublocation-content.generated';
+import { JALGAON_DRAFT_2026_UPDATES, JALGAON_DRAFT_2026_FAQS, type RegionUpdate } from './region-content';
+import type { RegionFaq } from '@/lib/site';
 
 export type SubLocationContent = {
   // Overrides <title>, OpenGraph/Twitter title, and the on-page <h1>.
@@ -32,6 +34,11 @@ export type SubLocationContent = {
   intro?: string;
   // Optional extra unique paragraphs appended after the intro.
   paragraphs?: string[];
+  // Optional status box above "About …" (a draft's objection period): dated updates with
+  // their source links, as in a region spotlight, and a link to the region's spotlight.
+  notice?: { id: string; heading: string; paragraphs?: string[]; updates?: RegionUpdate[]; link?: SubLocationLink };
+  // Optional FAQs placed before the generic ones (also in the FAQPage schema).
+  faqs?: RegionFaq[];
 };
 
 export const SUBLOCATION_CONTENT: Record<string, SubLocationContent> = {
@@ -509,6 +516,61 @@ export const SUBLOCATION_CONTENT: Record<string, SubLocationContent> = {
     ],
   },
 
+  // --- Ulhasnagar: UMC's DP road-widening drive (2026-12-17) ------------------------------
+  // GSC 2026-12-17: this page went from 533 to 10,449 impressions in 28 days on "ulhasnagar dp
+  // plan", "road cutting plan map", "ulhasnagar dp plan 2026" and "… sector 1-5". Overrides
+  // the generated entry (its "DP (2018)" and "26 km" were unsourced). The map layer is
+  // d1 `UlhasNagarMunicipalCorporationEarthTileQgisTM` (Thane pass); its DP edition is not
+  // recorded, so no year is claimed. News facts: Times of India, 12 and 14 Dec 2026. UMC's
+  // sector sheets are listed on umc.gov.in (Town Planning) — not linked, see
+  // seo-pages-no-official-download-links.
+  'thane-dp-plan/ulhasnagar-tal-ambarnath': {
+    pageTitle: 'Ulhasnagar DP Plan map — UMC road widening, DP roads & zones',
+    description:
+      'Ulhasnagar (UMC) Development Plan on satellite imagery: check whether a DP road widening line or a reservation crosses your plot, in any camp or sector sheet.',
+    keywords: [
+      'ulhasnagar dp plan',
+      'dp plan ulhasnagar',
+      'ulhasnagar road widening',
+      'ulhasnagar road cutting plan map',
+      'ulhasnagar dp road',
+      'ulhasnagar dp plan sector',
+      'umc dp plan',
+      'ulhasnagar development plan map',
+      'उल्हासनगर विकास आराखडा',
+    ],
+    intro:
+      'Ulhasnagar is a municipal corporation city in Thane district, between Kalyan and Ambernath on the Central Railway, set up in 1949 on the site of the Kalyan military transit camp for people displaced by Partition. This page opens the Ulhasnagar Municipal Corporation (UMC) Development Plan as an interactive overlay on satellite imagery, so you can search a plot, shop or landmark in any of the city’s camps and see its zone, any reservation on it, and the proposed DP road lines that cross it.',
+    notice: {
+      id: 'dp-road-widening',
+      heading: 'DP road widening: UMC’s drive, December 2026',
+      paragraphs: [
+        'In December 2026 Ulhasnagar Municipal Corporation began clearing structures to widen major roads to the widths shown in its Development Plan. The first stretch was the proposed DP Ring Road in Camp 1, where the existing road is about 40 feet wide and the DP width is 120 feet; the Times of India reported that UMC plans DP road widening on 24 major roads. Elected representatives have asked UMC to review some of the proposed widths, so the width finally enforced on a road can still change: confirm it with UMC’s Town Planning department before any decision.',
+      ],
+      updates: [
+        { date: '14 Dec 2026', text: 'Reported: over 200 structures demolished so far across the drive; a civil court stayed one property’s demolition until 17 December; traders shut Camp 4’s Main Bazaar on Sunday and asked for a special general body meeting.', source: 'Times of India', href: 'https://timesofindia.indiatimes.com/city/mumbai/ulhasnagar-court-stays-property-demolition-directs-umc-to-maintain-status-quo/articleshow/136708060.cms' },
+        { date: '12 Dec 2026', text: 'Reported: UMC demolished at least 147 structures along 700 m from Dr Babasaheb Ambedkar Chowk to Machhi Market in Camp 1, the first stretch of the DP Ring Road (existing road about 40 ft, DP width 120 ft). BJP MLA Kumar Ailani asked the Commissioner to reduce the proposed widths.', source: 'Times of India', href: 'https://timesofindia.indiatimes.com/city/thane/umc-demolishes-147-structures-on-first-day-of-dp-road-widening-drive-in-ulhasnagar-bjp-seeks-review/articleshow/136677753.cms' },
+      ],
+    },
+    paragraphs: [
+      'UMC issues its Development Plan as sector sheets (Sector 1, Sector 2 and so on), so finding a plot usually starts with working out which sheet it falls in. On this map the whole corporation area is one seamless layer: search the road, landmark or survey number and the map opens there, with the DP road line drawn over the buildings that stand on the ground today. That makes it quick to see whether a widening line runs through the front of a shop or stops short of it. Browsing is free up to zoom level 14; the detailed DP tiles (zoom 15 and beyond) unlock with a 7-day access pass for the Thane region.',
+    ],
+    faqs: [
+      {
+        q: 'Is my property affected by Ulhasnagar’s DP road widening?',
+        a: 'Open the map at your plot and switch the Development Plan overlay on: if a proposed DP road or widening line crosses the plot, you will see it over the satellite image. The width UMC finally enforces is its decision, and some widths are under review, so get a written DP remark (zone certificate) from UMC’s Town Planning department before buying, selling or rebuilding.',
+      },
+      {
+        q: 'Can I see the Ulhasnagar DP plan sector-wise?',
+        a: 'UMC publishes the plan as sector sheets. Here the whole city is one layer, so you do not need to know your sector: search the address, landmark or survey number and the map opens at the plot, whichever sheet it is on.',
+      },
+      {
+        q: 'Which plan does this map show for Ulhasnagar?',
+        a: 'The Ulhasnagar Municipal Corporation Development Plan, overlaid on satellite imagery as part of the Thane region on DPPlans. It shows the land-use zones, reservations and DP road lines; always verify the sanctioned position with UMC before relying on it for a legal or financial decision.',
+      },
+    ],
+  },
+
   // --- Jalgaon City Draft DP 2026 (2026-12-17) ------------------------------------------
   // The menuGIS headline behind this URL is renamed "Jalgaon" -> "Jalgaon City Municipal
   // Corporation (Draft 2026)" in the same publish; the slug is pinned in build-regions.js so
@@ -529,9 +591,18 @@ export const SUBLOCATION_CONTENT: Record<string, SubLocationContent> = {
     ],
     intro:
       'Jalgaon is the district headquarters of Jalgaon district and the principal city of the Khandesh region in north Maharashtra, governed by the Jalgaon City Municipal Corporation (JCMC). This page opens the Corporation’s Draft Development Plan 2026, for its old and extended limits, as an interactive overlay on satellite imagery, so you can search a survey number or landmark and read the proposed zone, reservations and road lines for any plot in the city.',
+    notice: {
+      id: 'draft-dp-2026',
+      heading: 'Draft DP 2026: objections until 21 December 2026',
+      paragraphs: [
+        'Jalgaon City Municipal Corporation published this draft under Section 26(1) of the MRTP Act in the Maharashtra Government Gazette of 22 November 2026. Suggestions and objections go in writing, with reasons, to the Commissioner, Jalgaon City Municipal Corporation, Sardar Vallabhbhai Patel Tower, Mahatma Gandhi Road, Nehru Chowk, Jalgaon 425 001, within 30 days of the notice: by 21 December 2026, as the local press counts it. The draft maps and report can be inspected at the Commissioner’s office and at the office of the Assistant Director, Town Planning, JCMC.',
+      ],
+      updates: JALGAON_DRAFT_2026_UPDATES,
+      link: { label: 'Jalgaon City Draft DP 2026: the full story on the Jalgaon region page', href: '/jalgaon-region-dp-plan/#draft-dp-2026' },
+    },
+    faqs: JALGAON_DRAFT_2026_FAQS,
     paragraphs: [
-      'The draft was published under Section 26(1) of the MRTP Act in the Maharashtra Government Gazette of 22 November 2026. Suggestions and objections go in writing, with reasons, to the Commissioner, Jalgaon City Municipal Corporation, within 30 days of that notice — by 21 December 2026. Its 10 sheets are shown here as one layer.',
-      'The earlier Development Plan, sanctioned in 2002, has not been withdrawn from the map. It remains on the old-plan layer (the “Load Jalgaon 2002 Plan” button), which makes a before-and-after reading possible: locate a plot on the 2026 draft, then switch layers to see how the 2002 plan treated the same ground. A draft can still change at the hearings and when the State Government sanctions it, so confirm a plot with JCMC before any decision.',
+      'The draft’s 10 sheets are shown here as one layer. The earlier Development Plan, sanctioned in 2002, has not been withdrawn from the map. It remains on the old-plan layer (the “Load Jalgaon 2002 Plan” button), which makes a before-and-after reading possible: locate a plot on the 2026 draft, then switch layers to see how the 2002 plan treated the same ground. A draft can still change at the hearings and when the State Government sanctions it, so confirm a plot with JCMC before any decision.',
     ],
   },
 
