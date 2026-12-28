@@ -22,5 +22,17 @@
         "A7:14:F8:AD:0B:5D:0F:7E:0E:18:A5:9C:81:70:13:28:62:84:60:E4:BA:FF:6F:A1:84:57:84:50:42:6A:DB:CC"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.himanshu.locationplanmaker",
+      "sha256_cert_fingerprints": [
+        "86:D1:2C:5F:F7:D0:B1:DA:EE:6B:01:0B:D7:CC:03:49:9A:CD:D8:F8:EF:0D:2D:0C:AD:25:8F:55:E5:1A:42:E4"
+      ]
+    }
   }
 ]
