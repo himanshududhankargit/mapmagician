@@ -392,9 +392,8 @@ function buildFaqs(region) {
     },
     {
       q: `Is the ${city} DP map official?`,
-      a: region.sourceLink
-        ? `The published Development Plan referenced here mirrors the source documents from ${stateName ? stateName + ' ' : ''}Town Planning. The official PDFs are linked from the source: ${region.sourceLink}`
-        : `The Development Plan referenced here mirrors the latest publication from the local planning authority for ${city}.`,
+      // Never print the authority's web address here (owner, 2026-12-30: don't send visitors away).
+      a: `The Development Plan shown here mirrors the plan published by the planning authority for ${city}. It is an online viewer, not a certified copy: for legal or financial use, get the certified extract from the planning authority's office.`,
     },
     {
       q: `Can I see specific villages or sectors inside ${city}?`,
@@ -464,7 +463,6 @@ async function main() {
       centroid: centroid ? { lat: centroid.lat, lng: centroid.lng, minZoom: centroid.minZoom, maxZoom: centroid.maxZoom } : null,
       bbox: centroid ? centroid.bbox : null,
       villages: parseVillages(row.villagesJSON),
-      sourceLink: row.links || '',
       price: row.price || '',
       // focal: the actual point we open the map at — prefer the village named after the
       // region (e.g. "Ahmednagar City (part)" for Ahmednagar) over the polygon centroid.

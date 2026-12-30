@@ -292,6 +292,7 @@ export default function RegionPage({ params }: Props) {
                             {' '}(<a href={u.href} target="_blank" rel="noopener nofollow">{u.source ?? 'source'}</a>)
                           </>
                         )}
+                        {!u.href && u.source && ` (${u.source})`}
                       </li>
                     ))}
                   </ul>

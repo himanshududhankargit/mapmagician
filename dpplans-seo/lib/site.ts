@@ -86,7 +86,6 @@ export type Region = {
   centroid: RegionCentroid | null;
   bbox: [number, number, number, number] | null;
   villages: RegionVillage[];
-  sourceLink: string;
   price: string;
   focal: RegionFocal | null;
   fullMapUrl: string;

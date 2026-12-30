@@ -93,7 +93,7 @@ export const SUBLOCATION_CONTENT: Record<string, SubLocationContent> = {
       'Lohegaon is a north-east Pune locality best known as the home of Pune International Airport (the Lohegaon airbase), on the Vishrantwadi–Dhanori side of the city within Pune Municipal Corporation (PMC) limits. This page opens the Pune DP map zoomed to Lohegaon as an interactive overlay on satellite imagery, so you can read the land-use zone, public reservations and proposed DP road lines for any plot here. The part of Lohegaon that was merged into PMC in 2017 is covered by PMC’s separate Draft Development Plan for the merged villages (Draft DP 2026), not by the sanctioned 2017 Pune DP — see the Lohegaon Draft DP 2026 page for that plan.',
     paragraphs: [
       'Lohegaon has grown quickly as a residential and rental belt around the airport and the Dhanori–Vishrantwadi corridor, which makes the DP road alignments and road-widening lines through the area particularly worth checking before any plot decision — search by survey or CTS number and toggle the overlay to confirm whether a proposed road, reservation or zone boundary falls on the plot.',
-      'PMC publishes its DP sheets as PDFs on pmc.gov.in; rather than downloading and scanning a large sheet, you can read the same zone and DP remark for a specific plot directly on this map. Browsing Lohegaon is free up to zoom level 14; the higher-detail DP tiles unlock with a 7-day Pune access pass.',
+      'PMC publishes its DP sheets as large PDF sheets; rather than downloading and scanning a large sheet, you can read the same zone and DP remark for a specific plot directly on this map. Browsing Lohegaon is free up to zoom level 14; the higher-detail DP tiles unlock with a 7-day Pune access pass.',
     ],
   },
   'pune-dp-plan/baner': {
@@ -113,7 +113,7 @@ export const SUBLOCATION_CONTENT: Record<string, SubLocationContent> = {
       'Baner is a fast-growing IT and residential suburb in north-west Pune, alongside Aundh, Balewadi and Pashan and close to the Mumbai–Bangalore Highway (old NH-4), within Pune Municipal Corporation (PMC) limits and below the Baner–Pashan biodiversity hill. This page opens the sanctioned Pune Development Plan zoomed to Baner as an interactive overlay on satellite imagery, so you can read the land-use zone, reservations and proposed DP road lines for any plot.',
     paragraphs: [
       'Rapid high-rise and office development along Baner Road and the highway service roads makes the DP zone and road-widening lines here worth confirming plot-by-plot — search a survey or CTS number and toggle the overlay to see the designated zone (residential, commercial, public-utility, green or no-development) and any reservation or DP road crossing it.',
-      'PMC publishes the sanctioned DP sheets covering Baner as PDFs on pmc.gov.in; instead of downloading a large sheet, you can read the same zone and DP remark for a specific plot here. Browsing Baner is free up to zoom level 14; the higher-detail DP tiles unlock with a 7-day Pune access pass.',
+      'PMC publishes the sanctioned DP sheets covering Baner as large PDF sheets; instead of downloading a large sheet, you can read the same zone and DP remark for a specific plot here. Browsing Baner is free up to zoom level 14; the higher-detail DP tiles unlock with a 7-day Pune access pass.',
     ],
   },
   'pune-dp-plan/kharadi': {
@@ -133,7 +133,7 @@ export const SUBLOCATION_CONTENT: Record<string, SubLocationContent> = {
       'Kharadi is a major east-Pune IT and commercial hub built around the EON Free Zone IT park and the World Trade Center, on the Nagar Road / Mundhwa–Kharadi corridor within Pune Municipal Corporation (PMC) limits, next to Wagholi and Chandan Nagar. This page opens the sanctioned Pune Development Plan zoomed to Kharadi as an interactive overlay on satellite imagery, so you can read the land-use zone, reservations and proposed DP road lines for any plot.',
     paragraphs: [
       'With dense IT-led office, hospitality and residential growth, Kharadi carries significant commercial zoning and several proposed road and road-widening lines — search a survey or CTS number and toggle the overlay to confirm the zone and whether a reservation or DP road falls on the plot before relying on it.',
-      'PMC publishes the sanctioned DP sheets covering Kharadi as PDFs on pmc.gov.in; rather than downloading a large sheet, you can read the same zone and DP remark for a specific plot here. Browsing Kharadi is free up to zoom level 14; the higher-detail DP tiles unlock with a 7-day Pune access pass.',
+      'PMC publishes the sanctioned DP sheets covering Kharadi as large PDF sheets; rather than downloading a large sheet, you can read the same zone and DP remark for a specific plot here. Browsing Kharadi is free up to zoom level 14; the higher-detail DP tiles unlock with a 7-day Pune access pass.',
     ],
   },
   'pune-dp-plan/dhanori': {
@@ -152,7 +152,7 @@ export const SUBLOCATION_CONTENT: Record<string, SubLocationContent> = {
       'Dhanori is a rapidly developing residential locality in north-east Pune, between Vishrantwadi, Lohegaon and Kalas, within Pune Municipal Corporation (PMC) limits. This page opens the sanctioned Pune Development Plan zoomed to Dhanori as an interactive overlay on satellite imagery, so you can read the land-use zone, reservations and proposed DP road lines for any plot.',
     paragraphs: [
       'Heavy new housing along the Dhanori–Lohegaon and Dhanori–Kalas roads makes the DP road alignments and reservations here important to verify before buying or building — search a survey or CTS number and toggle the overlay to confirm the zone and any proposed road or reservation on the plot.',
-      'PMC publishes the sanctioned DP sheets covering Dhanori as PDFs on pmc.gov.in; instead of downloading a large sheet, you can read the same zone and DP remark for a specific plot here. Browsing Dhanori is free up to zoom level 14; the higher-detail DP tiles unlock with a 7-day Pune access pass.',
+      'PMC publishes the sanctioned DP sheets covering Dhanori as large PDF sheets; instead of downloading a large sheet, you can read the same zone and DP remark for a specific plot here. Browsing Dhanori is free up to zoom level 14; the higher-detail DP tiles unlock with a 7-day Pune access pass.',
     ],
   },
   'pune-dp-plan/balewadi': {
@@ -172,7 +172,7 @@ export const SUBLOCATION_CONTENT: Record<string, SubLocationContent> = {
       'Balewadi is a north-west Pune locality known for the Shree Shiv Chhatrapati Sports Complex (Balewadi Stadium) and high-rise residential growth beside Baner and Wakad, within Pune Municipal Corporation (PMC) limits near the Mula river and the Mumbai–Bangalore highway. This page opens the sanctioned Pune Development Plan zoomed to Balewadi as an interactive overlay on satellite imagery, so you can read the land-use zone, reservations and proposed DP road lines for any plot.',
     paragraphs: [
       'Balewadi has seen extensive township and high-rise development, so checking the DP zone and the proposed road-widening lines plot-by-plot matters — search a survey or CTS number and toggle the overlay to confirm the zone and any reservation or DP road crossing it.',
-      'PMC publishes the sanctioned DP sheets covering Balewadi as PDFs on pmc.gov.in; rather than downloading a large sheet, you can read the same zone and DP remark for a specific plot here. Browsing Balewadi is free up to zoom level 14; the higher-detail DP tiles unlock with a 7-day Pune access pass.',
+      'PMC publishes the sanctioned DP sheets covering Balewadi as large PDF sheets; rather than downloading a large sheet, you can read the same zone and DP remark for a specific plot here. Browsing Balewadi is free up to zoom level 14; the higher-detail DP tiles unlock with a 7-day Pune access pass.',
     ],
   },
   'pune-dp-plan/bavdhan': {
@@ -211,7 +211,7 @@ export const SUBLOCATION_CONTENT: Record<string, SubLocationContent> = {
       'Hadapsar is a large south-east Pune locality on the Solapur Road corridor, home to Magarpatta City, Amanora and the Hadapsar Industrial Estate, within Pune Municipal Corporation (PMC) limits. This page opens the sanctioned Pune Development Plan zoomed to Hadapsar as an interactive overlay on satellite imagery, so you can read the land-use zone, reservations and proposed DP road lines for any plot.',
     paragraphs: [
       'Hadapsar mixes industrial, IT-township, commercial and residential land, so the DP zone and the proposed road-widening lines vary sharply across the area — search a survey or CTS number and toggle the overlay to confirm the designated zone and whether a reservation or DP road falls on the plot.',
-      'PMC publishes the sanctioned DP sheets covering Hadapsar as PDFs on pmc.gov.in; rather than downloading a large sheet, you can read the same zone and DP remark for a specific plot here. Browsing Hadapsar is free up to zoom level 14; the higher-detail DP tiles unlock with a 7-day Pune access pass.',
+      'PMC publishes the sanctioned DP sheets covering Hadapsar as large PDF sheets; rather than downloading a large sheet, you can read the same zone and DP remark for a specific plot here. Browsing Hadapsar is free up to zoom level 14; the higher-detail DP tiles unlock with a 7-day Pune access pass.',
     ],
   },
   'pune-dp-plan/wadgaon-sheri': {
@@ -230,7 +230,7 @@ export const SUBLOCATION_CONTENT: Record<string, SubLocationContent> = {
       'Vadgaon Sheri (also spelt Wadgaon Sheri) is an east-central Pune locality next to Kalyani Nagar, Viman Nagar and Kharadi, within Pune Municipal Corporation (PMC) limits. This page opens the sanctioned Pune Development Plan zoomed to Vadgaon Sheri as an interactive overlay on satellite imagery, so you can read the land-use zone, reservations and proposed DP road lines for any plot.',
     paragraphs: [
       'Sitting between established residential pockets and the IT belt, Vadgaon Sheri carries a mix of residential and commercial zoning with several proposed road lines — search a survey or CTS number and toggle the overlay to confirm the zone and any reservation or DP road on the plot.',
-      'PMC publishes the sanctioned DP sheets covering Vadgaon Sheri as PDFs on pmc.gov.in; rather than downloading a large sheet, you can read the same zone and DP remark for a specific plot here. Browsing the area is free up to zoom level 14; the higher-detail DP tiles unlock with a 7-day Pune access pass.',
+      'PMC publishes the sanctioned DP sheets covering Vadgaon Sheri as large PDF sheets; rather than downloading a large sheet, you can read the same zone and DP remark for a specific plot here. Browsing the area is free up to zoom level 14; the higher-detail DP tiles unlock with a 7-day Pune access pass.',
     ],
   },
   'pune-dp-plan/katraj': {
@@ -250,7 +250,7 @@ export const SUBLOCATION_CONTENT: Record<string, SubLocationContent> = {
       'Katraj is a south-Pune locality known for Katraj Lake, the Rajiv Gandhi Zoological Park, the Katraj Dairy and the Katraj ghat on the old Pune–Satara road (NH-48), within Pune Municipal Corporation (PMC) limits next to Dhankwadi and Kondhwa. This page opens the sanctioned Pune Development Plan zoomed to Katraj as an interactive overlay on satellite imagery, so you can read the land-use zone, reservations and proposed DP road lines for any plot.',
     paragraphs: [
       'Katraj rises into hill slopes towards the ghat and the inner ring road, so zones shift between developable, green and hill / no-development bands across short distances — search a survey or CTS number and toggle the overlay to confirm the exact zone and any reservation or DP road on the plot before relying on it.',
-      'PMC publishes the sanctioned DP sheets covering Katraj as PDFs on pmc.gov.in; rather than downloading a large sheet, you can read the same zone and DP remark for a specific plot here. Browsing Katraj is free up to zoom level 14; the higher-detail DP tiles unlock with a 7-day Pune access pass.',
+      'PMC publishes the sanctioned DP sheets covering Katraj as large PDF sheets; rather than downloading a large sheet, you can read the same zone and DP remark for a specific plot here. Browsing Katraj is free up to zoom level 14; the higher-detail DP tiles unlock with a 7-day Pune access pass.',
     ],
   },
   'pune-dp-plan/dhayari': {
@@ -269,7 +269,7 @@ export const SUBLOCATION_CONTENT: Record<string, SubLocationContent> = {
       'Dhayari is a south-west Pune residential locality off Sinhagad Road, near Narhe and on the approach towards Sinhagad fort, within Pune Municipal Corporation (PMC) limits. Dhayari is one of the villages merged into PMC limits in 2017, so the plan shown here is PMC’s Draft Development Plan for the merged villages (Draft DP 2026), not the sanctioned 2017 Pune DP. This page opens it zoomed to Dhayari as an interactive overlay on satellite imagery, so you can read the proposed land-use zone, reservations and DP road lines for any plot.',
     paragraphs: [
       'Dhayari has filled in rapidly with residential development off Sinhagad Road, which makes the proposed DP road and road-widening lines worth checking plot-by-plot — search a survey or CTS number and toggle the overlay to confirm the zone and any reservation or DP road on the plot.',
-      'PMC publishes its DP sheets as PDFs on pmc.gov.in; rather than downloading a large sheet, you can read the same zone and DP remark for a specific plot here. Browsing Dhayari is free up to zoom level 14; the higher-detail DP tiles unlock with a 7-day Pune access pass.',
+      'PMC publishes its DP sheets as large PDF sheets; rather than downloading a large sheet, you can read the same zone and DP remark for a specific plot here. Browsing Dhayari is free up to zoom level 14; the higher-detail DP tiles unlock with a 7-day Pune access pass.',
     ],
   },
 
@@ -290,7 +290,7 @@ export const SUBLOCATION_CONTENT: Record<string, SubLocationContent> = {
       'Kothrud is a large, densely built residential suburb in west Pune along Karve Road and Paud Road — one of the city’s fastest-developed areas — within Pune Municipal Corporation (PMC) limits and adjoining Erandwane, Bavdhan and Warje. This page opens the sanctioned Pune Development Plan zoomed to Kothrud as an interactive overlay on satellite imagery, so you can read the land-use zone, reservations and proposed DP road lines for any plot.',
     paragraphs: [
       'With little open land left, Kothrud is dominated by residential and commercial zoning and several proposed road-widening lines along Karve Road, Paud Road and the Kothrud–Bavdhan link — search a survey or CTS number and toggle the overlay to confirm the zone and any reservation or DP road on the plot before relying on it.',
-      'PMC publishes the sanctioned DP sheets covering Kothrud as PDFs on pmc.gov.in; rather than downloading a large sheet, you can read the same zone and DP remark for a specific plot here. Browsing Kothrud is free up to zoom level 14; the higher-detail DP tiles unlock with a 7-day Pune access pass.',
+      'PMC publishes the sanctioned DP sheets covering Kothrud as large PDF sheets; rather than downloading a large sheet, you can read the same zone and DP remark for a specific plot here. Browsing Kothrud is free up to zoom level 14; the higher-detail DP tiles unlock with a 7-day Pune access pass.',
     ],
   },
   'pune-dp-plan/pashan': {
@@ -309,7 +309,7 @@ export const SUBLOCATION_CONTENT: Record<string, SubLocationContent> = {
       'Pashan is a north-west Pune locality known for Pashan Lake and the research and IT institutions nearby, below the Baner–Pashan biodiversity hill and adjoining Baner, Bavdhan and Sus, within Pune Municipal Corporation (PMC) limits. This page opens the sanctioned Pune Development Plan zoomed to Pashan as an interactive overlay on satellite imagery, so you can read the land-use zone, reservations and proposed DP road lines for any plot.',
     paragraphs: [
       'Pashan carries a mix of residential, institutional and green / hill-slope (BDP) zoning, so confirming the designated zone and any biodiversity-park or no-development boundary plot-by-plot matters here — search a survey or CTS number and toggle the overlay to read the zone and any reservation or DP road on the plot.',
-      'PMC publishes the sanctioned DP sheets covering Pashan as PDFs on pmc.gov.in; rather than downloading a large sheet, you can read the same zone and DP remark for a specific plot here. Browsing Pashan is free up to zoom level 14; the higher-detail DP tiles unlock with a 7-day Pune access pass.',
+      'PMC publishes the sanctioned DP sheets covering Pashan as large PDF sheets; rather than downloading a large sheet, you can read the same zone and DP remark for a specific plot here. Browsing Pashan is free up to zoom level 14; the higher-detail DP tiles unlock with a 7-day Pune access pass.',
     ],
   },
 

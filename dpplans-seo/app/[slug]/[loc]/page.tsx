@@ -103,9 +103,8 @@ export default function SubLocationPage({ params }: Props) {
     },
     {
       q: `Is the ${vname} map official?`,
-      a: region.sourceLink
-        ? `The Development Plan referenced here mirrors the published documents from ${region.state ? region.state + ' ' : ''}Town Planning. The official source PDFs are linked at: ${region.sourceLink}`
-        : `The Development Plan layer mirrors the latest publication from the local planning authority for ${region.shortName}.`,
+      // Never print the authority's web address here (owner, 2026-12-30: don't send visitors away).
+      a: `The Development Plan layer mirrors the plan published by the planning authority for ${region.shortName}. It is an online viewer, not a certified copy: for legal or financial use, get the certified extract from the planning authority's office.`,
     },
     {
       q: `Is access to ${vname} on the map free?`,
@@ -229,6 +228,7 @@ export default function SubLocationPage({ params }: Props) {
                             {' '}(<a href={u.href} target="_blank" rel="noopener nofollow">{u.source ?? 'source'}</a>)
                           </>
                         )}
+                        {!u.href && u.source && ` (${u.source})`}
                       </li>
                     ))}
                   </ul>
